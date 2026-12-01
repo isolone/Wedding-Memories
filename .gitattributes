@@ -1,0 +1,5 @@
+* text=auto
+docs/assets/vendor/** -text
+docs/assets/fonts/*-OFL.txt -text
+*.woff2 binary
+*.png binary

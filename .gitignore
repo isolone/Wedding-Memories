@@ -1,0 +1,9 @@
+.local-audit/
+node_modules/
+.playwright-cli/
+.local-preview/
+__pycache__/
+.env
+.env.*
+Thumbs.db
+.DS_Store

@@ -1,0 +1,254 @@
+[
+  {
+    "name": "home",
+    "iteration": 1,
+    "url": "http://127.0.0.1:8765/",
+    "time": "2026-12-01T07:10:42.290Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 2404,
+      "cls": 0.003226543929702774
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "home",
+    "iteration": 2,
+    "url": "http://127.0.0.1:8765/",
+    "time": "2026-12-01T07:10:53.611Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 2405,
+      "cls": 0.0031108754608890864
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "home",
+    "iteration": 3,
+    "url": "http://127.0.0.1:8765/",
+    "time": "2026-12-01T07:11:04.890Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 2405,
+      "cls": 0.003127386609792688
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "gallery",
+    "iteration": 1,
+    "url": "http://127.0.0.1:8765/gallery.html",
+    "time": "2026-12-01T07:11:16.246Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 99,
+      "accessibility": 100,
+      "lcpMs": 2256,
+      "cls": 0.000295157097617029
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "gallery",
+    "iteration": 2,
+    "url": "http://127.0.0.1:8765/gallery.html",
+    "time": "2026-12-01T07:11:27.587Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 99,
+      "accessibility": 100,
+      "lcpMs": 2256,
+      "cls": 0.001597178989464284
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "gallery",
+    "iteration": 3,
+    "url": "http://127.0.0.1:8765/gallery.html",
+    "time": "2026-12-01T07:11:38.788Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 99,
+      "accessibility": 100,
+      "lcpMs": 2267,
+      "cls": 0.000295157097617029
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "galleryFixture",
+    "iteration": 1,
+    "url": "http://127.0.0.1:8766/Wedding-Memories/gallery.html",
+    "time": "2026-12-01T07:11:50.107Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 2476,
+      "cls": 0.001067574674957905
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "galleryFixture",
+    "iteration": 2,
+    "url": "http://127.0.0.1:8766/Wedding-Memories/gallery.html",
+    "time": "2026-12-01T07:12:01.381Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 2476,
+      "cls": 0.001067574674957905
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "name": "galleryFixture",
+    "iteration": 3,
+    "url": "http://127.0.0.1:8766/Wedding-Memories/gallery.html",
+    "time": "2026-12-01T07:12:12.514Z",
+    "version": "13.6.0",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "emulation": "mobile",
+    "throttlingMethod": "simulate",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "metrics": {
+      "performance": 98,
+      "accessibility": 100,
+      "lcpMs": 2476,
+      "cls": 0.001067574674957905
+    },
+    "warnings": [],
+    "accessibilityFindings": [
+      "label-content-name-mismatch"
+    ]
+  }
+]

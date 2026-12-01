@@ -1,0 +1,129 @@
+// All paths in the catalogues are relative to the HTML page, including on Pages.
+export function text(value) {
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+export function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+export async function readCatalog(name, valid) {
+  try {
+    const response = await fetch(new URL('data/' + name + '.json', document.baseURI));
+    if (!response.ok) return null;
+    const value = await response.json();
+    return valid(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function localFile(value, extension, base) {
+  const path = text(value);
+  if (!path || /^[a-z][\w+.-]*:|^\/|[\\?#\u0000-\u001f]|%(?:2f|5c|25)/i.test(path)) return null;
+  try {
+    const decoded = decodeURIComponent(path);
+    if (decoded.split('/').includes('..') || !extension.test(decoded)) return null;
+    const root = new URL('./', base);
+    const url = new URL(path, root);
+    return url.origin === root.origin && url.pathname.startsWith(root.pathname) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export function imageURL(value, base = document.baseURI) {
+  return localFile(value, /\.(?:avif|gif|jpe?g|png|svg|webp)$/i, base);
+}
+
+export function downloadURL(value, allowedHosts, base = document.baseURI) {
+  const local = localFile(value, /\.(?:avif|gif|heic|heif|jpe?g|png|tiff?|webp|m4v|mkv|mov|mp4|webm|7z|zip)$/i, base);
+  if (local) return local;
+  const raw = text(value);
+  if (!/^https:\/\//i.test(raw) || /[\\\u0000-\u001f]/.test(raw) || !Array.isArray(allowedHosts)) return null;
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
+    return allowedHosts.some(host => text(host).toLowerCase() === url.hostname) ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setOriginalLink(link, url) {
+  link.href = url;
+  if (new URL(url).origin === location.origin) {
+    link.download = '';
+  } else {
+    link.removeAttribute('download');
+  }
+}
+
+export function validSize(value) {
+  return Number.isSafeInteger(value) && value > 0;
+}
+
+export function photoCatalog(rows, allowedHosts) {
+  const photos = new Map();
+  for (const row of rows ?? []) {
+    if (!isRecord(row)) continue;
+    const id = text(row.id);
+    const src = imageURL(row.src);
+    const alt = text(row.alt);
+    if (!id || photos.has(id) || !src || !alt || !validSize(row.width) || !validSize(row.height)) continue;
+    photos.set(id, {
+      id, src, alt, width: row.width, height: row.height, thumb: imageURL(row.thumb) || src,
+      albumIds: Array.isArray(row.albumIds) ? row.albumIds.map(text).filter(Boolean) : [],
+      originalUrl: downloadURL(row.originalUrl, allowedHosts)
+    });
+  }
+  return photos;
+}
+
+export function albumCatalog(rows) {
+  const albums = new Map();
+  for (const row of rows ?? []) {
+    const id = text(row?.id);
+    const title = text(row?.title);
+    if (id && title && !albums.has(id)) albums.set(id, title);
+  }
+  return albums;
+}
+
+export function element(tag, className = '', label = '') {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (label) node.textContent = label;
+  return node;
+}
+
+export function showIssue(container, message) {
+  const note = element('p', 'catalog-notice', message);
+  note.setAttribute('role', 'status');
+  container.replaceChildren(note);
+}
+
+export function thumbnail(photo, firstOnScreen = false) {
+  const img = element('img');
+  img.width = photo.width;
+  img.height = photo.height;
+  img.alt = photo.alt;
+  img.loading = firstOnScreen ? 'eager' : 'lazy';
+  if (firstOnScreen) img.fetchPriority = 'high';
+  img.decoding = 'async';
+  img.addEventListener('error', () => {
+    const missing = element('span', 'missing-photo', 'Миниатюра недоступна');
+    missing.setAttribute('role', 'img');
+    missing.setAttribute('aria-label', 'Миниатюра недоступна. ' + photo.alt);
+    missing.style.aspectRatio = photo.width + ' / ' + photo.height;
+    img.replaceWith(missing);
+  }, { once: true });
+  img.src = photo.thumb;
+  return img;
+}
+
+const plurals = new Intl.PluralRules('ru');
+export function counted(number, one, few, many) {
+  const category = plurals.select(number);
+  return number + ' ' + ({ one, few, many }[category] || many);
+}

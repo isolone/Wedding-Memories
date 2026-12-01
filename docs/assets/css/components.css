@@ -1,0 +1,238 @@
+.catalog-notice,
+.video-size-note {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.preview-grid,
+#photo-grid {
+  columns: 3;
+  column-gap: clamp(12px, 2vw, 26px);
+}
+
+#photo-grid:not(:empty) {
+  margin-top: clamp(18px, 2.4vw, 36px);
+}
+
+.preview-grid a,
+#photo-grid .photo-link {
+  display: block;
+  width: 100%;
+  margin-bottom: clamp(12px, 2vw, 26px);
+  break-inside: avoid;
+  color: #442830;
+  background-color: #e9dfca;
+  text-decoration: none;
+  scroll-margin-block: 6rem;
+}
+
+.preview-grid img,
+.photo-link img,
+.timeline-event img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.missing-photo {
+  display: grid;
+  width: 100%;
+  min-height: 48px;
+  place-content: center;
+  padding: 8px;
+  background: #e9dfca;
+  color: #442830;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.video-card,
+.video-stage,
+.timeline-event,
+.download-list li {
+  min-width: 0;
+}
+
+.video-stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  place-items: center;
+  background: #211719;
+  outline: 1px solid #554349;
+  outline-offset: -1px;
+}
+
+.video-stage::before {
+  content: "";
+  position: absolute;
+  inset: 9% 5%;
+  border: 1px solid #554349;
+  pointer-events: none;
+}
+
+.video-poster,
+.video-stage iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-poster {
+  object-fit: cover;
+}
+
+.video-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 24px;
+  border: 1px solid #e7d8ad;
+  background: #211719;
+  color: #fffaf0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.video-play::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
+}
+
+.video-details {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 22px;
+  padding-block: 15px;
+}
+
+.video-title,
+.event-title {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.video-alternate,
+.event-album,
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  overflow-wrap: anywhere;
+}
+
+.video-size-note {
+  flex-basis: 100%;
+  color: #e7d8ad;
+}
+
+#videos-content .video-card + .video-card {
+  margin-top: 32px;
+}
+
+.timeline-list,
+.download-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-event {
+  border-left: 1px solid #a18c77;
+  padding: 0 0 32px 22px;
+  overflow-wrap: anywhere;
+}
+
+.timeline-event:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-event p {
+  margin-block: 10px;
+}
+
+.timeline-event img {
+  margin-top: 18px;
+  max-width: 30rem;
+}
+
+.event-time {
+  display: block;
+  margin-bottom: .35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.download-list li + li {
+  margin-top: 5px;
+}
+
+html.viewer-open {
+  overflow: hidden;
+}
+
+.gallery-page .pswp :focus-visible {
+  transition: none;
+  outline: 3px solid #fffaf0;
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px #211719;
+}
+
+.pswp__original {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: #fffaf0;
+  text-underline-offset: 3px;
+}
+
+.pswp__photo-caption {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: 25%;
+  overflow: auto;
+  padding: 8px 14px max(8px, env(safe-area-inset-bottom));
+  background: #141113;
+  color: #fffaf0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.pswp [hidden],
+.video-card [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 800px) {
+  .preview-grid,
+  #photo-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .preview-grid,
+  #photo-grid {
+    columns: 1;
+  }
+}

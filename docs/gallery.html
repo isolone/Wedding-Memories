@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f0e1">
+  <meta name="description" content="Фотогалерея свадебного дня Виталия и Дарьи.">
+  <title>Фотогалерея — Виталий &amp; Дарья</title>
+  <link rel="preload" href="data/photos.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/albums.json" as="fetch" crossorigin>
+  <link rel="preload" href="data/site.json" as="fetch" crossorigin>
+  <link rel="modulepreload" href="assets/js/catalog.js">
+  <link rel="modulepreload" href="assets/js/calendar.js">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/photoswipe/photoswipe.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <script type="module" src="assets/js/nav.js"></script>
+  <script type="module" src="assets/js/gallery.js"></script>
+</head>
+<body class="gallery-page">
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="signature" href="index.html" aria-label="Виталий и Дарья — главная"><span class="monogram">В <i>&amp;</i> Д</span><span class="wordmark" lang="en">Wedding Memories</span></a>
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Меню <span class="menu-icon" aria-hidden="true"></span></button>
+      <nav class="site-nav" id="main-nav" aria-label="Главная навигация">
+        <a href="index.html">Главная</a>
+        <a href="index.html#film">Фильм</a>
+        <a href="gallery.html" aria-current="page">Фотографии</a>
+        <a href="index.html#story">История</a>
+        <a href="index.html#videos">Видео</a>
+        <a href="index.html#downloads">Скачивание</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="gallery-main wrap" tabindex="-1">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> К архиву</a>
+    <header class="gallery-heading">
+      <h1>Фотогалерея</h1>
+      <p class="gallery-dateline">Виталий <i>&amp;</i> Дарья<br><time datetime="2026-09-11">11 сентября 2026</time></p>
+    </header>
+    <div class="gallery-toolbar">
+      <div id="album-filters" role="group" aria-label="Альбомы"><button type="button" aria-pressed="true">Все фотографии</button></div>
+      <p class="count" id="photo-count"></p>
+    </div>
+    <p id="gallery-status" role="status" aria-live="polite"></p>
+    <div id="photo-grid" aria-busy="true"></div>
+    <noscript><p>Для открытия фотокаталога включите JavaScript в браузере.</p></noscript>
+    <div class="gallery-empty" id="gallery-empty" hidden>
+      <div class="album-plate"><img src="assets/images/album-study.svg" alt="" width="360" height="230"></div>
+      <div><h2>Пока нет фотографий</h2><p>Здесь появятся кадры нашего свадебного дня.</p></div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top"><a class="signature" href="index.html"><span class="monogram">В <i>&amp;</i> Д</span><span class="wordmark" lang="en">Wedding Memories</span></a></div>
+      <div class="footer-bottom"><time datetime="2026-09-11">11 сентября 2026</time><nav aria-label="Навигация в подвале"><a href="index.html#film">Фильм</a><a href="gallery.html">Галерея</a><a href="https://isolone.github.io/Wedding-Invitation/">Свадебное приглашение <span aria-hidden="true">↗</span></a></nav></div>
+    </div>
+  </footer>
+</body>
+</html>

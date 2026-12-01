@@ -1,0 +1,1209 @@
+{
+  "finishedUtc": "2026-12-01T07:16:31.902Z",
+  "node": "v26.13.1",
+  "browsers": {
+    "chrome": "158.0.8127.37",
+    "msedge": "158.0.4370.45"
+  },
+  "playwright": "1.66.0-alpha-1794252756000",
+  "passed": 128,
+  "failed": 0,
+  "cases": [
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "404 page links and nested navigation",
+      "passed": true,
+      "details": {
+        "checkedLocalLinks": 1,
+        "missingDocument": 404,
+        "missingAsset": 404
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Desktop section navigation",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "404 page links and nested navigation",
+      "passed": true,
+      "details": {
+        "checkedLocalLinks": 1,
+        "missingDocument": 404,
+        "missingAsset": 404
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Desktop section navigation",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Mobile keyboard navigation",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Mobile keyboard navigation",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Home selection, timeline, and original links",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Home selection, timeline, and original links",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Configured cover and selected-photo deep link",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Album filters, viewer, keyboard, zoom, focus, scroll, originals",
+      "passed": true,
+      "details": {
+        "focusRingContrast": 16.8,
+        "focusOutline": "rgb(255, 250, 240)",
+        "focusShadow": "rgb(33, 23, 25) 0px 0px 0px 6px inset",
+        "zoomBefore": 0.7111111111111111,
+        "zoomAfter": 1,
+        "scrollBefore": 897,
+        "scrollRestored": 897
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Configured cover and selected-photo deep link",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Album filters, viewer, keyboard, zoom, focus, scroll, originals",
+      "passed": true,
+      "details": {
+        "focusRingContrast": 16.8,
+        "focusOutline": "rgb(255, 250, 240)",
+        "focusShadow": "rgb(33, 23, 25) 0px 0px 0px 6px inset",
+        "zoomBefore": 0.7111111111111111,
+        "zoomAfter": 1,
+        "scrollBefore": 897,
+        "scrollRestored": 897
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Touch swipe and pinch",
+      "passed": true,
+      "details": {
+        "simulatedTouchSwipe": "1 → 2",
+        "pinchBefore": 0.43333333333333335,
+        "pinchAfter": 1.1111111111111112
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "RUTUBE facade and local player at 320",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 0
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Touch swipe and pinch",
+      "passed": true,
+      "details": {
+        "simulatedTouchSwipe": "1 → 2",
+        "pinchBefore": 0.43333333333333335,
+        "pinchAfter": 1.1111111111111112
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "RUTUBE facade and local player at 1024",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 2
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "RUTUBE facade and local player at 320",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 0
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Samara midnight from a Los Angeles client",
+      "passed": true,
+      "details": {
+        "atWedding": "Сегодня день нашей свадьбы",
+        "afterMidnight": "Мы женаты 1 день"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "RUTUBE facade and local player at 1024",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 2
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Future wedding date",
+      "passed": true,
+      "details": {
+        "content": "До свадьбы 10 дней"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Samara midnight from a Los Angeles client",
+      "passed": true,
+      "details": {
+        "atWedding": "Сегодня день нашей свадьбы",
+        "afterMidnight": "Мы женаты 1 день"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "photos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Future wedding date",
+      "passed": true,
+      "details": {
+        "content": "До свадьбы 10 дней"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "albums.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "photos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "timeline.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "albums.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "videos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "timeline.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "site.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "videos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "photos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "site.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "albums.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "photos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "timeline.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "albums.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "videos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "timeline.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "site.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "videos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/",
+      "check": "Missing thumbnail and full-size image",
+      "passed": true
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "site.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "chrome",
+      "basePath": "/Wedding-Memories/",
+      "check": "Missing thumbnail and full-size image",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 320",
+      "passed": true,
+      "details": {
+        "width": 320,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 390",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 768",
+      "passed": true,
+      "details": {
+        "width": 768,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 1024",
+      "passed": true,
+      "details": {
+        "width": 1024,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Public pages, empty catalogues, links and layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Public pages, empty catalogues, links and layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "homeLinks": 8,
+        "galleryLinks": 7
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Filled gallery and home layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Filled gallery and home layout at 1440",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "uniquePhotos": 14
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "404 page links and nested navigation",
+      "passed": true,
+      "details": {
+        "checkedLocalLinks": 1,
+        "missingDocument": 404,
+        "missingAsset": 404
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "404 page links and nested navigation",
+      "passed": true,
+      "details": {
+        "checkedLocalLinks": 1,
+        "missingDocument": 404,
+        "missingAsset": 404
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Desktop section navigation",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Desktop section navigation",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Mobile keyboard navigation",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Mobile keyboard navigation",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Home selection, timeline, and original links",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Home selection, timeline, and original links",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Configured cover and selected-photo deep link",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Configured cover and selected-photo deep link",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Album filters, viewer, keyboard, zoom, focus, scroll, originals",
+      "passed": true,
+      "details": {
+        "focusRingContrast": 16.8,
+        "focusOutline": "rgb(255, 250, 240)",
+        "focusShadow": "rgb(33, 23, 25) 0px 0px 0px 6px inset",
+        "zoomBefore": 0.7111111111111111,
+        "zoomAfter": 1,
+        "scrollBefore": 897,
+        "scrollRestored": 897
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Album filters, viewer, keyboard, zoom, focus, scroll, originals",
+      "passed": true,
+      "details": {
+        "focusRingContrast": 16.8,
+        "focusOutline": "rgb(255, 250, 240)",
+        "focusShadow": "rgb(33, 23, 25) 0px 0px 0px 6px inset",
+        "zoomBefore": 0.7111111111111111,
+        "zoomAfter": 1,
+        "scrollBefore": 897,
+        "scrollRestored": 897
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Touch swipe and pinch",
+      "passed": true,
+      "details": {
+        "simulatedTouchSwipe": "1 → 2",
+        "pinchBefore": 0.43333333333333335,
+        "pinchAfter": 1.1111111111111112
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Touch swipe and pinch",
+      "passed": true,
+      "details": {
+        "simulatedTouchSwipe": "1 → 2",
+        "pinchBefore": 0.43333333333333335,
+        "pinchAfter": 1.1111111111111112
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "RUTUBE facade and local player at 320",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 0
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "RUTUBE facade and local player at 320",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 0
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "RUTUBE facade and local player at 1024",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 2
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "RUTUBE facade and local player at 1024",
+      "passed": true,
+      "details": {
+        "mockedFrameRequests": 2
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Samara midnight from a Los Angeles client",
+      "passed": true,
+      "details": {
+        "atWedding": "Сегодня день нашей свадьбы",
+        "afterMidnight": "Мы женаты 1 день"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Samara midnight from a Los Angeles client",
+      "passed": true,
+      "details": {
+        "atWedding": "Сегодня день нашей свадьбы",
+        "afterMidnight": "Мы женаты 1 день"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Future wedding date",
+      "passed": true,
+      "details": {
+        "content": "До свадьбы 10 дней"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Future wedding date",
+      "passed": true,
+      "details": {
+        "content": "До свадьбы 10 дней"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "photos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "photos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "albums.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "albums.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "timeline.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "timeline.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "videos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "videos.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "site.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "site.json invalid",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "photos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "photos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить каталог фотографий."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "albums.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "albums.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Список альбомов недоступен."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "timeline.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "timeline.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить историю свадебного дня."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "videos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "videos.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Не удалось загрузить сведения о свадебном фильме."
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "site.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "site.json 404",
+      "passed": true,
+      "details": {
+        "displayed": "Виталий\n& Дарья"
+      }
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/",
+      "check": "Missing thumbnail and full-size image",
+      "passed": true
+    },
+    {
+      "browser": "msedge",
+      "basePath": "/Wedding-Memories/",
+      "check": "Missing thumbnail and full-size image",
+      "passed": true
+    }
+  ]
+}
