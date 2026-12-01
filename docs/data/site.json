@@ -26,6 +26,11 @@
     "photo-292",
     "photo-300"
   ],
-  "allowedDownloadHosts": [],
-  "downloads": []
+  "allowedDownloadHosts": ["disk.yandex.ru"],
+  "downloads": [
+    {
+      "title": "Скачать фотографии в оригинальном качестве (332 фото)",
+      "url": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q"
+    }
+  ]
 }
