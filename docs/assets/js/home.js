@@ -117,8 +117,18 @@ function renderVideos(catalog) {
     showIssue(archive, 'Не удалось загрузить видеоархив.');
     return;
   }
-  const cards = catalog.videos.map(row => videoRecord(row)).filter(Boolean).map(videoCard);
-  if (cards.length) archive.replaceChildren(...cards);
+  const videos = catalog.videos.map(row => videoRecord(row)).filter(Boolean);
+  if (videos.length) {
+    archive.replaceChildren();
+    for (const short of [false, true]) {
+      const group = videos.filter(video => video.short === short);
+      if (!group.length) continue;
+      const heading = element('h3', 'video-group-title', short ? 'Короткие моменты' : 'Свадебные видео');
+      const grid = element('div', short ? 'short-video-grid' : 'wedding-video-grid');
+      grid.append(...group.map(videoCard));
+      archive.append(heading, grid);
+    }
+  }
   else if (catalog.videos.length) showIssue(archive, 'Ссылки на видеозаписи недоступны.');
 }
 

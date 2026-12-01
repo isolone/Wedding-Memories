@@ -246,3 +246,17 @@ html.viewer-open {
   #album-filters button:first-child { grid-column: 1 / -1; }
   #album-filters img { width: 32px; height: 38px; }
 }
+
+.video-group-title { margin: 0 0 1rem; font: inherit; font-size: 1.5rem; }
+.video-group-title:not(:first-child) { margin-top: 3rem; }
+.wedding-video-grid, .short-video-grid { display: grid; gap: 1.5rem; align-items: start; }
+.short-video-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+#videos-content .video-card + .video-card { margin-top: 0; }
+.short-video .video-stage { aspect-ratio: 9 / 16; }
+.short-video.is-playing { grid-column: 1 / -1; }
+.short-video.is-playing .video-stage { aspect-ratio: 16 / 9; }
+.short-video .video-details { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .short-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .short-video .video-play { padding-inline: .5rem; }
+}

@@ -1,4 +1,39 @@
 {
-  "film": null,
-  "videos": []
+  "film": {
+    "watchUrl": "https://rutube.ru/video/private/2aa8a0e6826bf3e46045eecb71bd5c79/?p=2T6hMV1kNdzs5h8yoG8tPg",
+    "embedUrl": "https://rutube.ru/play/embed/2aa8a0e6826bf3e46045eecb71bd5c79/?p=2T6hMV1kNdzs5h8yoG8tPg",
+    "title": "Свадебный фильм",
+    "short": false,
+    "poster": "assets/images/video/2aa8a0e6826bf3e46045eecb71bd5c79.webp"
+  },
+  "videos": [
+    {
+      "watchUrl": "https://rutube.ru/video/private/dce3791858a8c4f4d45240bd0546f831/?p=YX0tUQ8MTLNOIbKh6Q9R7A",
+      "embedUrl": "https://rutube.ru/play/embed/dce3791858a8c4f4d45240bd0546f831/?p=YX0tUQ8MTLNOIbKh6Q9R7A",
+      "title": "Свадебный клип",
+      "short": false,
+      "poster": "assets/images/video/dce3791858a8c4f4d45240bd0546f831.webp"
+    },
+    {
+      "watchUrl": "https://rutube.ru/video/private/c7563d3c6c86b63c31e29658ef85e551/?p=9ifhGagDfUUfiSYWgFxcxw",
+      "embedUrl": "https://rutube.ru/play/embed/c7563d3c6c86b63c31e29658ef85e551/?p=9ifhGagDfUUfiSYWgFxcxw",
+      "title": "Первый свадебный танец",
+      "short": false,
+      "poster": "assets/images/video/c7563d3c6c86b63c31e29658ef85e551.webp"
+    },
+    {
+      "watchUrl": "https://rutube.ru/video/private/9c8903c5fa380444d83aa0aaed02d818/?p=OIFnXUEJLtyVrqt_LjCneg",
+      "embedUrl": "https://rutube.ru/play/embed/9c8903c5fa380444d83aa0aaed02d818/?p=OIFnXUEJLtyVrqt_LjCneg",
+      "title": "Любовь объединяет",
+      "short": true,
+      "poster": "assets/images/video/9c8903c5fa380444d83aa0aaed02d818.webp"
+    },
+    {
+      "watchUrl": "https://rutube.ru/video/private/2720e16fc9133e65e72b248e61561d9a/?p=BSexHC65Uci29ZbSzzI4qA",
+      "embedUrl": "https://rutube.ru/play/embed/2720e16fc9133e65e72b248e61561d9a/?p=BSexHC65Uci29ZbSzzI4qA",
+      "title": "Love Me",
+      "short": true,
+      "poster": "assets/images/video/2720e16fc9133e65e72b248e61561d9a.webp"
+    }
+  ]
 }

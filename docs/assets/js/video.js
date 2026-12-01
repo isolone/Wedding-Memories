@@ -41,13 +41,13 @@ export function videoRecord(row, base = document.baseURI) {
     const path = embed.url.searchParams.has('p') ? 'video/private/' : 'video/';
     watchUrl = 'https://rutube.ru/' + path + embed.id + '/' + embed.url.search;
   }
-  return { title, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
+  return { title, short: row.short === true, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
 }
 
 let stopActivePlayer;
 
 export function videoCard(video) {
-  const card = element('article', 'video-card');
+  const card = element('article', video.short ? 'video-card short-video' : 'video-card');
   const stage = element('div', 'video-stage');
   const details = element('div', 'video-details');
   const title = element('h3', 'video-title', video.title);
@@ -62,7 +62,7 @@ export function videoCard(video) {
     const img = element('img', 'video-poster');
     img.alt = '';
     img.width = 1280;
-    img.height = 720;
+    img.height = video.short ? 2276 : 720;
     img.loading = 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', () => img.remove(), { once: true });
@@ -82,6 +82,7 @@ export function videoCard(video) {
   let frame;
 
   function fits() {
+    if (video.short && !frame) return card.parentElement?.clientWidth >= 320;
     const rect = stage.getBoundingClientRect();
     return rect.width >= 320 && rect.height >= 180;
   }
@@ -98,6 +99,7 @@ export function videoCard(video) {
   function stop() {
     frame?.remove();
     frame = null;
+    card.classList.remove('is-playing');
     play.hidden = !fits();
     if (stopActivePlayer === stop) stopActivePlayer = null;
   }
@@ -109,6 +111,7 @@ export function videoCard(video) {
     }
     stopActivePlayer?.();
     stopActivePlayer = stop;
+    card.classList.add('is-playing');
     frame = element('iframe');
     frame.title = video.title + ' — RUTUBE';
     frame.allow = 'autoplay; clipboard-write; picture-in-picture';
@@ -119,6 +122,7 @@ export function videoCard(video) {
     frame.src = source.href;
     play.hidden = true;
     stage.append(frame);
+    if (video.short) card.scrollIntoView({ block: 'nearest' });
     frame.focus({ preventScroll: true });
   });
   new ResizeObserver(updateSize).observe(stage);
