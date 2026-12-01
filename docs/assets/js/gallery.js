@@ -162,7 +162,17 @@ async function start() {
     return button;
   }
   const all = filterButton(null, 'Все фотографии');
-  filters.replaceChildren(all, ...[...albums].map(([id, title]) => filterButton(id, title)));
+  const albumButtons = (albumRows ?? []).filter(row => albums.has(row?.id)).map(row => {
+    const button = filterButton(row.id, albums.get(row.id));
+    const cover = photos.get(row.coverPhotoId);
+    if (cover) {
+      const image = thumbnail(cover);
+      image.alt = '';
+      button.prepend(image);
+    }
+    return button;
+  });
+  filters.replaceChildren(all, ...albumButtons);
   count.setAttribute('aria-live', 'polite');
   render();
   window.addEventListener('popstate', render);

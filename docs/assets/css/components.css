@@ -231,8 +231,18 @@ html.viewer-open {
 }
 
 @media (max-width: 480px) {
-  .preview-grid,
-  #photo-grid {
-    columns: 1;
-  }
+  .preview-grid, #photo-grid { columns: 2; column-gap: 10px; }
+}
+
+.gallery-toolbar { align-items: flex-start; }
+#album-filters button { display: inline-flex; align-items: center; gap: 8px; }
+#album-filters button:has(img) { padding: 4px 12px 4px 5px; }
+#album-filters img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.gallery-toolbar .count { white-space: nowrap; }
+@media (max-width: 760px) {
+  .gallery-toolbar { display: grid; gap: 8px; }
+  #album-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #album-filters button { text-align: left; line-height: 1.2; }
+  #album-filters button:first-child { grid-column: 1 / -1; }
+  #album-filters img { width: 32px; height: 38px; }
 }

@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "title": "Регистрация брака",
+    "photoId": "photo-054",
+    "albumId": "registration"
+  },
+  {
+    "title": "Поздравления и общие фото",
+    "photoId": "photo-083",
+    "albumId": "congratulations"
+  },
+  {
+    "title": "Выход из дворца бракосочетания",
+    "photoId": "photo-119",
+    "albumId": "registration"
+  },
+  {
+    "title": "Прогулка вдвоём",
+    "photoId": "photo-150",
+    "albumId": "couple-walk"
+  },
+  {
+    "title": "Гости на прогулке",
+    "photoId": "photo-178",
+    "albumId": "guests-walk"
+  },
+  {
+    "title": "Весёлые моменты в парке",
+    "photoId": "photo-259",
+    "albumId": "park-moments"
+  },
+  {
+    "title": "Совместные портреты в парке",
+    "photoId": "photo-300",
+    "albumId": "park-portraits"
+  },
+  {
+    "title": "Портрет у окна",
+    "photoId": "photo-001",
+    "albumId": "portraits-details"
+  }
+]

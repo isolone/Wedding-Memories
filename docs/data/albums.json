@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "id": "portraits-details",
+    "title": "Портреты и детали",
+    "coverPhotoId": "photo-005"
+  },
+  {
+    "id": "registration",
+    "title": "Регистрация брака",
+    "coverPhotoId": "photo-054"
+  },
+  {
+    "id": "congratulations",
+    "title": "Поздравления и общие фото",
+    "coverPhotoId": "photo-083"
+  },
+  {
+    "id": "couple-walk",
+    "title": "Прогулка вдвоём",
+    "coverPhotoId": "photo-150"
+  },
+  {
+    "id": "guests-walk",
+    "title": "Гости на прогулке",
+    "coverPhotoId": "photo-178"
+  },
+  {
+    "id": "park-moments",
+    "title": "Весёлые моменты в парке",
+    "coverPhotoId": "photo-259"
+  },
+  {
+    "id": "park-portraits",
+    "title": "Совместные портреты в парке",
+    "coverPhotoId": "photo-300"
+  }
+]

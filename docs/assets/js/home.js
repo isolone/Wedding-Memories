@@ -27,8 +27,11 @@ function renderSite(site) {
     img.width = cover.width;
     img.height = cover.height;
     img.alt = text(cover.alt);
-    img.addEventListener('load', () => { img.hidden = false; }, { once: true });
-    img.src = src;
+    if (img.src !== src) {
+      img.removeAttribute('srcset');
+      img.removeAttribute('sizes');
+      img.src = src;
+    }
   }
 }
 

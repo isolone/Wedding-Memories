@@ -1,9 +1,31 @@
 {
-  "names": ["Виталий", "Дарья"],
+  "names": [
+    "Виталий",
+    "Дарья"
+  ],
   "weddingDate": "2026-09-11",
   "subtitle": "Самые дорогие моменты нашего свадебного дня",
-  "cover": null,
-  "previewPhotoIds": [],
+  "cover": {
+    "id": "photo-243",
+    "src": "assets/photos/243.webp",
+    "width": 1707,
+    "height": 2560,
+    "alt": "Поцелуй жениха и невесты под колоннами"
+  },
+  "previewPhotoIds": [
+    "photo-001",
+    "photo-004",
+    "photo-043",
+    "photo-054",
+    "extra-010",
+    "photo-127",
+    "photo-150",
+    "photo-170",
+    "photo-193",
+    "photo-259",
+    "photo-292",
+    "photo-300"
+  ],
   "allowedDownloadHosts": [],
   "downloads": []
 }

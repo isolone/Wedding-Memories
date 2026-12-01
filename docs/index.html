@@ -6,8 +6,7 @@
   <meta name="theme-color" content="#161214">
   <meta name="description" content="Семейный архив свадьбы Виталия и Дарьи. Фильм, фотографии и история 11 сентября 2026 года.">
   <title>Виталий &amp; Дарья — Wedding Memories</title>
-  <link rel="preload" as="image" href="assets/images/cover-rings-mobile.webp" media="(max-width: 520px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/images/cover-rings.svg" media="(min-width: 521px)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/thumbs/243.webp 427w, assets/images/cover-243-520.webp 520w, assets/images/cover-243-840.webp 840w, assets/images/cover-243-1200.webp 1200w, assets/photos/243.webp 1707w" imagesizes="(max-width: 560px) min(89vw, 39.5svh), min(47vw, 49svh, 510px)" fetchpriority="high">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
@@ -44,16 +43,9 @@
           </div>
         </div>
         <figure class="cover">
-          <div class="cover-print">
-            <span class="print-border" aria-hidden="true"></span>
-            <picture>
-              <source media="(max-width: 520px)" srcset="assets/images/cover-rings-mobile.webp" type="image/webp">
-              <img class="ring-art" src="assets/images/cover-rings.svg" width="600" height="428" alt="" fetchpriority="high">
-            </picture>
-            <img id="hero-cover" width="600" height="460" alt="" hidden>
-            <span class="register register-top" aria-hidden="true"></span><span class="register register-bottom" aria-hidden="true"></span>
-          </div>
-          <figcaption class="plate-caption"><span class="plate-sign" aria-hidden="true"></span><span class="fallback-caption">Графическая обложка</span><span class="photo-caption">Обложка архива</span></figcaption>
+          <img id="hero-cover" src="assets/photos/243.webp" srcset="assets/thumbs/243.webp 427w, assets/images/cover-243-520.webp 520w, assets/images/cover-243-840.webp 840w, assets/images/cover-243-1200.webp 1200w, assets/photos/243.webp 1707w"
+               sizes="(max-width: 560px) min(89vw, 39.5svh), min(47vw, 49svh, 510px)" width="1707" height="2560"
+               alt="Поцелуй жениха и невесты под колоннами" loading="eager" fetchpriority="high">
         </figure>
       </div>
     </section>
