@@ -1,23 +1,19 @@
 'use strict';
 
-// Run after the browser suite. Start the two loopback previews described in project/TESTING.md.
+// The benchmark starts an isolated loopback server and saves results outside docs.
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const auditDir = path.join(root, '.local-audit');
-const cli = path.join(auditDir, 'node_modules/lighthouse/cli/index.js');
-const cases = {
-  home: 'http://127.0.0.1:8765/',
-  gallery: 'http://127.0.0.1:8765/gallery.html',
-  galleryFixture: 'http://127.0.0.1:8766/Wedding-Memories/gallery.html'
-};
+const cli = process.env.WM_LIGHTHOUSE_CLI || path.join(auditDir, 'node_modules/lighthouse/cli/index.js');
+const {serve} = require('./host.cjs');
 
-async function measure(name, url, iteration) {
-  const file = path.join(auditDir, name + '-' + iteration + '.json');
+async function measure(name, url, iteration, profile) {
+  const file = path.join(auditDir, name + '-' + profile + '-' + iteration + '.json');
   await new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [cli, url, '--only-categories=performance,accessibility',
+    const child = spawn(process.execPath, [cli, url, ...(profile === 'desktop' ? ['--preset=desktop'] : []), '--only-categories=performance,accessibility',
       '--chrome-flags=--headless=new --disable-extensions --disable-background-networking',
       '--quiet', '--output=json', '--output-path=' + file], { stdio: 'inherit' });
     child.on('error', reject);
@@ -45,11 +41,17 @@ async function measure(name, url, iteration) {
 }
 
 (async () => {
+  await fs.mkdir(auditDir, {recursive: true});
+  const server = await serve('/Wedding-Memories/');
   const results = [];
-  for (const [name, url] of Object.entries(cases)) {
-    for (let iteration = 1; iteration <= 3; iteration++) {
-      results.push(await measure(name, url, iteration));
+  try {
+    for (const [name, url] of [['home',server.base],['gallery',server.base+'gallery.html']]) {
+      for (const profile of ['mobile','desktop']) {
+        for (let iteration = 1; iteration <= 3; iteration++) {
+          results.push(await measure(name, url, iteration, profile));
+        }
+      }
     }
-  }
-  await fs.writeFile(path.join(root, 'project/lighthouse-results.json'), JSON.stringify(results, null, 2) + '\n');
+    await fs.writeFile(path.join(auditDir, 'summary.json'), JSON.stringify(results, null, 2));
+  } finally { await server.close(); }
 })().catch(err => { console.error(err); process.exitCode = 1; });

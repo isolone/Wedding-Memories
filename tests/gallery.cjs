@@ -32,10 +32,18 @@ async function activePhoto(page, photo) {
 async function checkGallery(page, base, data, open, files) {
   await open(page, base + 'gallery.html');
   const filters = page.locator('#album-filters');
+  const toggle = page.getByRole('button', { name: 'Выбрать альбом' });
   const cards = page.locator('#photo-grid a.photo-link');
   const count = page.locator('#photo-count');
+  assert.ok(!(await filters.isVisible()));
+  await toggle.focus();
+  await page.keyboard.press('Enter');
   const all = filters.getByRole('button', { name: /Все фотографии/i });
   assert.equal(await all.getAttribute('aria-pressed'), 'true');
+  assert.ok(await all.evaluate(button => button === document.activeElement));
+  await page.keyboard.press('Escape');
+  assert.ok(await toggle.evaluate(button => button === document.activeElement));
+  assert.ok(!(await filters.isVisible()));
   assert.match(await count.innerText(), /14/);
   const images = await cards.locator('img').evaluateAll(items => items.map(img => ({
     alt: img.alt, loading: img.loading, ratio: Number(img.getAttribute('width')) / Number(img.getAttribute('height'))
@@ -47,16 +55,20 @@ async function checkGallery(page, base, data, open, files) {
     assert.ok(Math.abs(images[i].ratio - data.photos[i].width / data.photos[i].height) < 0.01);
   }
   for (const album of data.albums) {
+    await toggle.click();
     const button = filters.getByRole('button', { name: new RegExp(album.title, 'i') });
     await button.focus();
     await page.keyboard.press('Enter');
-    assert.equal(await button.getAttribute('aria-pressed'), 'true');
+    assert.ok(!(await filters.isVisible()));
+    assert.ok(await toggle.evaluate(button => button === document.activeElement));
+    assert.equal(await page.locator('#album-title').innerText(), album.title);
     const expected = data.photos.filter(p => p.albumIds.includes(album.id));
     assert.equal(await cards.count(), expected.length);
     assert.ok((await count.innerText()).includes(String(expected.length)));
     assert.deepEqual(new Set(await cards.evaluateAll(items => items.map(item => item.href))),
       new Set(expected.map(photo => base + photo.src)));
   }
+  await toggle.click();
   await all.click();
   const opener = cards.first();
   await opener.scrollIntoViewIfNeeded();
@@ -110,6 +122,8 @@ async function checkGallery(page, base, data, open, files) {
   const after = await changedScale(page, before);
   await page.keyboard.press('ArrowRight');
   await activePhoto(page, data.photos[1]);
+  assert.equal(new URL(page.url()).hash, '#' + data.photos[1].id);
+  assert.equal(await dialog.locator('.frame-id').innerText(), data.photos[1].id);
   assert.equal(await original.evaluate(a => a.href), data.photos[1].originalUrl);
   assert.equal(await original.getAttribute('download'), null);
   await page.keyboard.press('ArrowRight');
@@ -168,4 +182,77 @@ async function checkTouch(page, base, ctx, open) {
   return { simulatedTouchSwipe: '1 → 2', pinchBefore: before, pinchAfter: after };
 }
 
-module.exports = { checkGallery, checkTouch };
+async function checkReleaseGallery(page, base) {
+  const photos = require('../docs/data/photos.json');
+  const requests = [];
+  const recordRequest = req => requests.push(new URL(req.url()).pathname);
+  page.on('request', recordRequest);
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + 'gallery.html', { waitUntil: 'networkidle' });
+    await page.locator('#photo-grid[aria-busy="false"]').waitFor();
+    const first = page.locator('#photo-grid > a').first();
+    const opening = await first.locator('img').evaluate(img => new URL(img.currentSrc).pathname);
+    assert.ok(opening.endsWith('001-240.webp') || opening.endsWith('/001.webp'));
+    assert.equal(requests.filter(path => path === opening).length, 1, 'Opening frame fetched exactly once');
+    assert.ok(!requests.some(path => path.includes('photoswipe')), 'Viewer stays deferred');
+    const loadedThumbs = requests.filter(url => url.includes('/thumbs/'));
+    assert.ok(loadedThumbs.length <= 12, 'Cold visible thumbnails: ' + loadedThumbs.length);
+    const rowY = Math.round((await first.boundingBox()).y);
+    assert.ok(rowY < 360, 'First mobile row at y=' + rowY);
+    const toggle = page.locator('#jump-toggle');
+    const number = page.locator('#jump-number');
+    await toggle.click();
+    await number.fill('999');
+    await number.press('Enter');
+    assert.match(await page.locator('#jump-result').innerText(), /не найдена/);
+    await number.press('Escape');
+    assert.ok(await toggle.evaluate(el => el === document.activeElement));
+    for (const [value, id] of [['119', 'photo-119'], ['EXTRA-010', 'extra-010'], ['photo-315', 'photo-315'], ['036', 'photo-036']]) {
+      const photo = photos.find(row => row.id === id);
+      await toggle.click();
+      await number.fill(value);
+      await number.press('Enter');
+      const url = new URL(page.url());
+      assert.equal(url.hash, '#' + id);
+      assert.equal(url.searchParams.get('album'), photo.albumIds[0]);
+      assert.ok(await page.locator('#' + id).evaluate(el => el === document.activeElement));
+      await page.keyboard.press('Enter');
+      await activePhoto(page, photo);
+      const viewer = page.getByRole('dialog');
+      assert.equal(await viewer.locator('.frame-id').innerText(), id);
+      const details = viewer.locator('.pswp__photo-caption details');
+      const original = viewer.locator('.pswp__original');
+      assert.equal(await original.isVisible(), Boolean(photo.originalUrl));
+      if (photo.originalUrl) assert.equal(await original.getAttribute('href'), photo.originalUrl);
+      assert.equal(await details.isVisible(), Boolean(photo.originalName));
+      if (photo.originalName) {
+        await details.locator('summary').click();
+        assert.equal(await details.locator('.original-name').innerText(), photo.originalName);
+        assert.equal(await details.locator('a').getAttribute('href'), 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
+        await page.evaluate(() => {
+          // Keep the workstation clipboard untouched, while inspecting the exact value sent by the control.
+          Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+            writeText(value) { window.galleryCopiedName = value; return Promise.resolve(); }
+          } });
+        });
+        await details.getByRole('button').click();
+        assert.equal(await page.evaluate(() => window.galleryCopiedName), photo.originalName);
+        if (id === 'photo-315') assert.equal(photo.originalName, '320');
+      }
+      await page.keyboard.press('Escape');
+      await viewer.waitFor({ state: 'detached' });
+    }
+    requests.length = 0;
+    await page.goto(base + 'gallery.html?album=park-portraits#photo-photo-119', { waitUntil: 'networkidle' });
+    assert.equal(new URL(page.url()).hash, '#photo-119');
+    assert.ok(await page.locator('#photo-119').evaluate(el => el === document.activeElement));
+    assert.equal(new URL(page.url()).searchParams.get('album'), photos.find(p => p.id === 'photo-119').albumIds[0]);
+    assert.ok(!requests.some(path => /\/001(?:-240)?\.webp$/.test(path)), 'Deep link fetched default portrait');
+    console.log('Gallery', base, 'mobile row y=' + rowY, 'cold thumbs=' + loadedThumbs.length, 'opening=' + opening);
+  } finally {
+    page.off('request', recordRequest);
+  }
+}
+
+module.exports = { checkGallery, checkTouch, checkReleaseGallery };

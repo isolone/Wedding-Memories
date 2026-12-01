@@ -1,0 +1,65 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const { serve } = require('./host.cjs');
+
+async function run(browser, base) {
+  const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.route('https://rutube.ru/**', route => route.fulfill({ contentType: 'text/html', body: 'Test player' }));
+  try {
+    await page.goto(base);
+    assert.equal(await page.locator('iframe').count(), 0);
+    for (const id of ['film','photos','story','videos','downloads']) {
+      const section = page.locator('#' + id);
+      await section.scrollIntoViewIfNeeded();
+      await section.locator(id === 'photos' || id === 'story' || id === 'downloads' ? 'a' : 'button.video-play').first().waitFor({state:'attached'});
+    }
+    assert.equal(await page.locator('#preview-content img').count(), 12);
+    const events = await page.locator('#timeline-content a').evaluateAll(as => as.map(a => a.href));
+    assert.equal(events.length,8);
+    assert.match(events[2], /119$/);
+    for (const href of events) {
+      const u = new URL(href);
+      assert.ok(u.searchParams.get('album') && u.hash);
+    }
+    assert.equal(await page.locator('#downloads-content a').first().getAttribute('href'), 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
+    const play = page.locator('#film .video-play');
+    for (const width of [320,360,390,430,560,561,600,710,760,761,768,1024,1280,1440,1920,2560,844]) {
+      await page.setViewportSize({width,height:width===844?390:900});
+      await play.click();
+      const f = page.locator('iframe');
+      assert.equal(await f.count(),1);
+      const box = await f.boundingBox();
+      assert.ok(box.width>=319.9 && box.height>=179.9,JSON.stringify({width,box}));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.locator('.video-close:visible').click();
+      await f.waitFor({state:'detached'});
+    }
+    await page.goto(events[2]);
+    await page.waitForFunction(()=>document.querySelector('#photo-grid [data-photo-id="photo-119"]'));
+    await page.goto(base+'gallery.html');
+    await page.waitForFunction(()=>document.querySelectorAll('#photo-grid a').length===338);
+    for (const width of [320,360,390,430,768,1024,1280,1440,1920,2560,844]) {
+      await page.setViewportSize({width,height:width===844?390:844});
+      const boxes=await page.locator('#photo-grid a').evaluateAll(as=>as.slice(0,3).map(a=>{const r=a.getBoundingClientRect();return [a.dataset.photoId,r.x,r.y]}));
+      assert.equal(boxes[0][0],'photo-001');
+      assert.equal(boxes[1][0],'photo-002');
+      assert.ok(boxes[1][1]>boxes[0][1] && Math.abs(boxes[0][2]-boxes[1][2])<2);
+      if(width===844) assert.ok(boxes[0][2]<390,'Landscape photo row out of view');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await require('./gallery.cjs').checkReleaseGallery(page,base);
+    assert.deepEqual(errors,[]);
+  } finally {await page.close();}
+}
+(async()=>{
+  const browser=await chromium.launch({channel:process.env.WM_BROWSER||'msedge'});
+  try {
+    for(const prefix of ['/','/Wedding-Memories/']){
+      const server=await serve(prefix);
+      try {await run(browser,server.base);console.log('PASS',prefix);} finally {await server.close();}
+    }
+  } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

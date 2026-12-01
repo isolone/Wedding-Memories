@@ -74,6 +74,8 @@ export function photoCatalog(rows, allowedHosts) {
     photos.set(id, {
       id, src, alt, width: row.width, height: row.height, thumb: imageURL(row.thumb) || src,
       albumIds: Array.isArray(row.albumIds) ? row.albumIds.map(text).filter(Boolean) : [],
+      originalName: typeof row.originalName === 'string' && /^(?!\.{1,2}$)[^\\/:*?"<>|\u0000-\u001f]{1,255}$/.test(row.originalName)
+        ? row.originalName : null,
       originalUrl: downloadURL(row.originalUrl, allowedHosts)
     });
   }
@@ -103,7 +105,7 @@ export function showIssue(container, message) {
   container.replaceChildren(note);
 }
 
-export function thumbnail(photo, firstOnScreen = false) {
+export function thumbnail(photo, firstOnScreen = false, deferSource = false) {
   const img = element('img');
   img.width = photo.width;
   img.height = photo.height;
@@ -111,15 +113,21 @@ export function thumbnail(photo, firstOnScreen = false) {
   img.loading = firstOnScreen ? 'eager' : 'lazy';
   if (firstOnScreen) img.fetchPriority = 'high';
   img.decoding = 'async';
-  img.addEventListener('error', () => {
+  handleThumbnailError(img, photo);
+  if (!deferSource) img.src = photo.thumb;
+  return img;
+}
+
+export function handleThumbnailError(img, photo) {
+  const onError = () => {
     const missing = element('span', 'missing-photo', 'Миниатюра недоступна');
     missing.setAttribute('role', 'img');
     missing.setAttribute('aria-label', 'Миниатюра недоступна. ' + photo.alt);
     missing.style.aspectRatio = photo.width + ' / ' + photo.height;
     img.replaceWith(missing);
-  }, { once: true });
-  img.src = photo.thumb;
-  return img;
+  };
+  img.addEventListener('error', onError, { once: true });
+  if (img.currentSrc && img.complete && !img.naturalWidth) onError();
 }
 
 const plurals = new Intl.PluralRules('ru');

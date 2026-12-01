@@ -8,7 +8,9 @@
     "alt": "Портрет невесты у окна под фатой",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "1.jpg",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/1.jpg"
   },
   {
     "id": "photo-002",
@@ -16,10 +18,11 @@
     "thumb": "assets/thumbs/002.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 002",
+    "alt": "Невеста сидит у светлой занавески, за её спиной виден жених",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "2.jpg"
   },
   {
     "id": "photo-003",
@@ -27,10 +30,11 @@
     "thumb": "assets/thumbs/003.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 003",
+    "alt": "Невеста закрывает жениху глаза ладонью, держа букет у его плеча",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "3.jpg"
   },
   {
     "id": "photo-004",
@@ -41,7 +45,8 @@
     "alt": "Обручальные кольца в красной розе",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "4.jpg"
   },
   {
     "id": "photo-005",
@@ -52,7 +57,8 @@
     "alt": "Поцелуй у дверей красного здания",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "5.jpg"
   },
   {
     "id": "photo-006",
@@ -60,10 +66,11 @@
     "thumb": "assets/thumbs/006.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 006",
+    "alt": "У красного фасада невеста кладёт руку на плечо улыбающегося жениха",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "6.jpg"
   },
   {
     "id": "photo-007",
@@ -71,10 +78,11 @@
     "thumb": "assets/thumbs/007.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 007",
+    "alt": "Молодожёны идут за руку вдоль красного здания, вдали видна башня",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "7.jpg"
   },
   {
     "id": "photo-008",
@@ -82,10 +90,11 @@
     "thumb": "assets/thumbs/008.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 008",
+    "alt": "Невеста с букетом смотрит на жениха, он улыбается ей в ответ",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "8.jpg"
   },
   {
     "id": "photo-009",
@@ -93,10 +102,11 @@
     "thumb": "assets/thumbs/009.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 009",
+    "alt": "Чёрно-белый кадр прогулки: невеста приподнимает юбку, рядом идёт жених",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "9.jpg"
   },
   {
     "id": "photo-010",
@@ -104,10 +114,11 @@
     "thumb": "assets/thumbs/010.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 010",
+    "alt": "Жених держит невесту на руках у арочных окон",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "10.jpg"
   },
   {
     "id": "photo-011",
@@ -115,10 +126,11 @@
     "thumb": "assets/thumbs/011.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 011",
+    "alt": "Жених подносит руку невесты к губам, она смотрит на него",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "11.jpg"
   },
   {
     "id": "photo-012",
@@ -126,10 +138,11 @@
     "thumb": "assets/thumbs/012.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 012",
+    "alt": "Жених обнимает невесту за талию, она поднимает к нему лицо",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "12.jpg"
   },
   {
     "id": "photo-013",
@@ -137,10 +150,11 @@
     "thumb": "assets/thumbs/013.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 013",
+    "alt": "Рука невесты с кольцом на тёмном лацкане жениха",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "13.jpg"
   },
   {
     "id": "photo-014",
@@ -148,10 +162,11 @@
     "thumb": "assets/thumbs/014.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 014",
+    "alt": "Крупный план невесты, которая смотрит на жениха на фоне ветвей",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "14.jpg"
   },
   {
     "id": "photo-015",
@@ -159,10 +174,11 @@
     "thumb": "assets/thumbs/015.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 015",
+    "alt": "Лица жениха и невесты в просвете между тёмными вертикальными краями",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "15.jpg"
   },
   {
     "id": "photo-016",
@@ -170,10 +186,11 @@
     "thumb": "assets/thumbs/016.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 016",
+    "alt": "Чёрно-белый портрет сидящей невесты с рукой у подбородка",
     "albumIds": [
       "portraits-details"
-    ]
+    ],
+    "originalName": "16.jpg"
   },
   {
     "id": "photo-017",
@@ -181,10 +198,11 @@
     "thumb": "assets/thumbs/017.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 017",
+    "alt": "Вид сверху на невесту с букетом на белой лестнице",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "17.JPG"
   },
   {
     "id": "photo-018",
@@ -192,10 +210,11 @@
     "thumb": "assets/thumbs/018.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 018",
+    "alt": "Жених стоит спиной, сложив руки, перед ним поднимаются по лестнице невеста и мужчина",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "18.JPG"
   },
   {
     "id": "photo-019",
@@ -203,10 +222,11 @@
     "thumb": "assets/thumbs/019.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 019",
+    "alt": "Чёрно-белый кадр: жених ждёт наверху лестницы, к нему подходят невеста и её спутник",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "19.JPG"
   },
   {
     "id": "photo-020",
@@ -214,10 +234,11 @@
     "thumb": "assets/thumbs/020.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 020",
+    "alt": "Мужчина сопровождает невесту с букетом к ожидающему жениху",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "20.JPG"
   },
   {
     "id": "photo-021",
@@ -225,10 +246,11 @@
     "thumb": "assets/thumbs/021.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 021",
+    "alt": "Невеста с женихом стоят перед сидящими гостями в светлом зале",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "21.JPG"
   },
   {
     "id": "photo-022",
@@ -236,10 +258,11 @@
     "thumb": "assets/thumbs/022.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 022",
+    "alt": "Невеста опускает взгляд на букет, жених стоит рядом перед гостями",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "22.JPG"
   },
   {
     "id": "photo-023",
@@ -247,10 +270,11 @@
     "thumb": "assets/thumbs/023.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 023",
+    "alt": "Чёрно-белый портрет в профиль: невеста смотрит на букет, за ней стоит жених",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "23.JPG"
   },
   {
     "id": "photo-026",
@@ -258,10 +282,11 @@
     "thumb": "assets/thumbs/026.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 026",
+    "alt": "Мужчина в тёмном костюме сидит среди гостей, сложив руки на коленях",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "26.JPG"
   },
   {
     "id": "photo-027",
@@ -269,10 +294,11 @@
     "thumb": "assets/thumbs/027.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 027",
+    "alt": "Женщина в чёрном платье сидит в зале и смотрит вперёд",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "27.JPG"
   },
   {
     "id": "photo-029",
@@ -280,10 +306,11 @@
     "thumb": "assets/thumbs/029.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 029",
+    "alt": "Гости сидят в ряд у светлой стены зала регистрации",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "29.JPG"
   },
   {
     "id": "photo-030",
@@ -291,10 +318,11 @@
     "thumb": "assets/thumbs/030.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 030",
+    "alt": "Молодожёны стоят у высокой светлой стены, невеста держит букет перед собой",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "30.JPG"
   },
   {
     "id": "photo-031",
@@ -302,10 +330,11 @@
     "thumb": "assets/thumbs/031.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 031",
+    "alt": "Жених и невеста стоят спиной к камере перед большим цветным витражом",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "31.JPG"
   },
   {
     "id": "photo-032",
@@ -313,10 +342,11 @@
     "thumb": "assets/thumbs/032.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 032",
+    "alt": "Молодожёны в профиль перед сидящими гостями, невеста держит букет обеими руками",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "32.JPG"
   },
   {
     "id": "photo-035",
@@ -324,10 +354,11 @@
     "thumb": "assets/thumbs/035.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 035",
+    "alt": "Мужчина с букетом и женщина в светлом платье смотрят вниз, сидя рядом",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "35.JPG"
   },
   {
     "id": "photo-036",
@@ -335,7 +366,7 @@
     "thumb": "assets/thumbs/036.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 036",
+    "alt": "Жених склоняется над белой стойкой, рядом стоит невеста с букетом",
     "albumIds": [
       "registration"
     ]
@@ -346,7 +377,7 @@
     "thumb": "assets/thumbs/037.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 037",
+    "alt": "Чёрно-белый кадр: жених и невеста наклонили головы над стойкой в зале",
     "albumIds": [
       "registration"
     ]
@@ -357,7 +388,7 @@
     "thumb": "assets/thumbs/038.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 038",
+    "alt": "Невеста наклоняется к белой стойке, жених стоит у неё за плечом",
     "albumIds": [
       "registration"
     ]
@@ -368,7 +399,7 @@
     "thumb": "assets/thumbs/039.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 039",
+    "alt": "Невеста с букетом склоняется над стойкой на фоне флагов",
     "albumIds": [
       "registration"
     ]
@@ -379,10 +410,11 @@
     "thumb": "assets/thumbs/040.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 040",
+    "alt": "Невеста стоит с опущенным букетом перед голубым витражом",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "40.JPG"
   },
   {
     "id": "photo-041",
@@ -390,10 +422,11 @@
     "thumb": "assets/thumbs/041.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 041",
+    "alt": "Портрет жениха в тёмном костюме с красным галстуком у витража",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "41.JPG"
   },
   {
     "id": "photo-042",
@@ -401,10 +434,11 @@
     "thumb": "assets/thumbs/042.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 042",
+    "alt": "Жених берёт протянутую руку невесты для обмена кольцами",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "42.JPG"
   },
   {
     "id": "photo-043",
@@ -415,7 +449,8 @@
     "alt": "Жених надевает кольцо невесте",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "43.JPG"
   },
   {
     "id": "photo-044",
@@ -423,10 +458,11 @@
     "thumb": "assets/thumbs/044.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 044",
+    "alt": "Невеста держит руку жениха во время обмена кольцами у витража",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "45.JPG"
   },
   {
     "id": "photo-045",
@@ -434,10 +470,11 @@
     "thumb": "assets/thumbs/045.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 045",
+    "alt": "Невеста надевает кольцо жениху, оба смотрят на его руку",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "46.JPG"
   },
   {
     "id": "photo-046",
@@ -445,10 +482,11 @@
     "thumb": "assets/thumbs/046.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 046",
+    "alt": "Чёрно-белый кадр: невеста с букетом улыбается, жених стоит напротив",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "47.JPG"
   },
   {
     "id": "photo-047",
@@ -456,10 +494,11 @@
     "thumb": "assets/thumbs/047.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 047",
+    "alt": "Жених протягивает ладонь невесте с букетом на фоне витража",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "48.JPG"
   },
   {
     "id": "photo-048",
@@ -467,10 +506,11 @@
     "thumb": "assets/thumbs/048.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 048",
+    "alt": "Невеста улыбается жениху у белой стойки, они держатся за руки",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "49.JPG"
   },
   {
     "id": "photo-049",
@@ -478,10 +518,11 @@
     "thumb": "assets/thumbs/049.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 049",
+    "alt": "Невеста смеётся, держа жениха за руку перед цветным витражом",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "50.JPG"
   },
   {
     "id": "photo-050",
@@ -489,10 +530,11 @@
     "thumb": "assets/thumbs/050.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 050",
+    "alt": "Молодожёны стоят рядом на ступенях зала с высокими витражами",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "51.JPG"
   },
   {
     "id": "photo-051",
@@ -500,10 +542,11 @@
     "thumb": "assets/thumbs/051.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 051",
+    "alt": "Гости смотрят на церемонию, сидя вдоль стены светлого зала",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "52.JPG"
   },
   {
     "id": "photo-052",
@@ -511,10 +554,11 @@
     "thumb": "assets/thumbs/052.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 052",
+    "alt": "Женщина в узорчатом платье и сидящие рядом гости смотрят вперёд",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "53.JPG"
   },
   {
     "id": "photo-053",
@@ -522,10 +566,11 @@
     "thumb": "assets/thumbs/053.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 053",
+    "alt": "Чёрно-белый снимок ряда гостей сбоку, в центре женщина в узорчатом платье",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "54.JPG"
   },
   {
     "id": "photo-054",
@@ -536,7 +581,8 @@
     "alt": "Молодожёны перед витражом в зале регистрации",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "55.JPG"
   },
   {
     "id": "photo-055",
@@ -544,10 +590,11 @@
     "thumb": "assets/thumbs/055.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 055",
+    "alt": "Молодожёны держатся за руки у цветного витража, рядом стоят флаги",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "56.JPG"
   },
   {
     "id": "photo-056",
@@ -555,10 +602,11 @@
     "thumb": "assets/thumbs/056.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 056",
+    "alt": "Молодожёны целуются на ступенях, невеста держит букет в опущенной руке",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "57.JPG"
   },
   {
     "id": "photo-057",
@@ -566,10 +614,11 @@
     "thumb": "assets/thumbs/057.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 057",
+    "alt": "Чёрно-белый поцелуй молодожёнов в профиль на фоне витража",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "58.JPG"
   },
   {
     "id": "photo-058",
@@ -577,10 +626,11 @@
     "thumb": "assets/thumbs/058.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 058",
+    "alt": "Жених и невеста целуются у окна с оранжевыми и голубыми стёклами",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "59.JPG"
   },
   {
     "id": "photo-059",
@@ -588,10 +638,11 @@
     "thumb": "assets/thumbs/059.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 059",
+    "alt": "Чёрно-белый общий план: пара целуется у белой стойки в зале",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "60.JPG"
   },
   {
     "id": "photo-060",
@@ -599,10 +650,11 @@
     "thumb": "assets/thumbs/060.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 060",
+    "alt": "Молодожёны стоят рядом, жених смотрит вниз на предмет в руках",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "61.JPG"
   },
   {
     "id": "photo-061",
@@ -610,7 +662,7 @@
     "thumb": "assets/thumbs/061.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 061",
+    "alt": "Молодожёны позируют у витража с документом, его содержимое закрыто",
     "albumIds": [
       "registration"
     ]
@@ -621,7 +673,7 @@
     "thumb": "assets/thumbs/062.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 062",
+    "alt": "Чёрно-белый портрет молодожёнов у витража с закрытым документом в руках",
     "albumIds": [
       "registration"
     ]
@@ -632,10 +684,11 @@
     "thumb": "assets/thumbs/063.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 063",
+    "alt": "Жених спиной к камере держит невесту за руку во время танца",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "64.JPG"
   },
   {
     "id": "photo-064",
@@ -643,10 +696,11 @@
     "thumb": "assets/thumbs/064.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 064",
+    "alt": "Молодожёны танцуют у белой стены, невеста улыбается жениху",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "65.JPG"
   },
   {
     "id": "photo-065",
@@ -654,10 +708,11 @@
     "thumb": "assets/thumbs/065.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 065",
+    "alt": "Чёрно-белый кадр танца: невеста смотрит на жениха поверх их соединённых рук",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "66.JPG"
   },
   {
     "id": "photo-066",
@@ -665,10 +720,11 @@
     "thumb": "assets/thumbs/066.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 066",
+    "alt": "Жених и невеста держатся за руки в танце, невеста улыбается",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "67.JPG"
   },
   {
     "id": "photo-067",
@@ -676,10 +732,11 @@
     "thumb": "assets/thumbs/067.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 067",
+    "alt": "Молодожёны танцуют вдвоём перед большим разноцветным витражом",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "68.JPG"
   },
   {
     "id": "photo-068",
@@ -687,10 +744,11 @@
     "thumb": "assets/thumbs/068.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 068",
+    "alt": "Танцующая пара у витража видна поверх голов сидящих гостей",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "69.JPG"
   },
   {
     "id": "photo-069",
@@ -698,10 +756,11 @@
     "thumb": "assets/thumbs/069.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 069",
+    "alt": "Чёрно-белый кадр танца молодожёнов, на переднем плане силуэты зрителей",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "70.JPG"
   },
   {
     "id": "photo-070",
@@ -709,10 +768,11 @@
     "thumb": "assets/thumbs/070.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 070",
+    "alt": "Молодожёны танцуют перед гостями, позади видны ступени и витраж",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "71.JPG"
   },
   {
     "id": "photo-071",
@@ -720,10 +780,11 @@
     "thumb": "assets/thumbs/071.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 071",
+    "alt": "Жених и невеста стоят лицом друг к другу, их руки соединены",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "72.JPG"
   },
   {
     "id": "photo-072",
@@ -731,10 +792,11 @@
     "thumb": "assets/thumbs/072.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 072",
+    "alt": "Молодожёны сблизили лица на фоне высокого цветного окна",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "73.JPG"
   },
   {
     "id": "photo-073",
@@ -742,10 +804,11 @@
     "thumb": "assets/thumbs/073.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 073",
+    "alt": "Жених и невеста идут по залу за руку, невеста смотрит вниз",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "74.JPG"
   },
   {
     "id": "photo-074",
@@ -753,10 +816,11 @@
     "thumb": "assets/thumbs/074.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 074",
+    "alt": "Чёрно-белый крупный план: букет, соединённые руки и шаги молодожёнов",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "75.JPG"
   },
   {
     "id": "photo-075",
@@ -764,10 +828,11 @@
     "thumb": "assets/thumbs/075.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 075",
+    "alt": "Жених целует невесту в лоб, у него в руке светлая папка",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "76.JPG"
   },
   {
     "id": "photo-076",
@@ -775,10 +840,11 @@
     "thumb": "assets/thumbs/076.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 076",
+    "alt": "Женщина в узорчатом платье держит цветы в белой коробке",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "77.JPG"
   },
   {
     "id": "photo-077",
@@ -786,10 +852,11 @@
     "thumb": "assets/thumbs/077.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 077",
+    "alt": "Мужчина подходит к улыбающейся невесте, жених стоит рядом",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "78.JPG"
   },
   {
     "id": "photo-078",
@@ -797,10 +864,11 @@
     "thumb": "assets/thumbs/078.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 078",
+    "alt": "Женщина подносит коробку с цветами к невесте, рядом стоят двое мужчин",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "79.JPG"
   },
   {
     "id": "photo-079",
@@ -808,10 +876,11 @@
     "thumb": "assets/thumbs/079.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 079",
+    "alt": "Невеста улыбается женщине с цветами, жених смотрит на них",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "80.JPG"
   },
   {
     "id": "photo-080",
@@ -819,10 +888,11 @@
     "thumb": "assets/thumbs/080.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 080",
+    "alt": "Мужчина в тёмном костюме обнимает невесту, жених улыбается",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "81.JPG"
   },
   {
     "id": "photo-081",
@@ -830,10 +900,11 @@
     "thumb": "assets/thumbs/081.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 081",
+    "alt": "Чёрно-белый кадр поздравления: мужчина обнимает невесту, рядом женщина с цветами",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "82.JPG"
   },
   {
     "id": "photo-082",
@@ -841,10 +912,11 @@
     "thumb": "assets/thumbs/082.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 082",
+    "alt": "Молодожёны стоят между мужчиной в тёмном костюме и женщиной с цветами",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "83.JPG"
   },
   {
     "id": "photo-083",
@@ -852,10 +924,11 @@
     "thumb": "assets/thumbs/083.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 083",
+    "alt": "Двое гостей позируют с молодожёнами, женщина держит коробку с букетом",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "84.JPG"
   },
   {
     "id": "photo-084",
@@ -863,10 +936,11 @@
     "thumb": "assets/thumbs/084.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 084",
+    "alt": "Женщина в светло-розовом платье с цветами стоит перед молодожёнами",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "85.JPG"
   },
   {
     "id": "photo-085",
@@ -874,10 +948,11 @@
     "thumb": "assets/thumbs/085.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 085",
+    "alt": "Молодожёны и двое гостей позируют вместе, жених держит коробку с цветами",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "86.JPG"
   },
   {
     "id": "photo-086",
@@ -885,10 +960,11 @@
     "thumb": "assets/thumbs/086.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 086",
+    "alt": "Молодожёны с гостями под надписью «Семья», у жениха в руках цветы",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "87.JPG"
   },
   {
     "id": "photo-087",
@@ -896,10 +972,11 @@
     "thumb": "assets/thumbs/087.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 087",
+    "alt": "Мужчина в костюме и женщина в розовом платье позируют по сторонам от молодожёнов",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "88.JPG"
   },
   {
     "id": "photo-088",
@@ -907,10 +984,11 @@
     "thumb": "assets/thumbs/088.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 088",
+    "alt": "Молодожёны между двумя женщинами, у одной из них цветы в розовой упаковке",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "89.JPG"
   },
   {
     "id": "photo-089",
@@ -918,10 +996,11 @@
     "thumb": "assets/thumbs/089.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 089",
+    "alt": "Портрет молодожёнов с двумя гостьями на фоне надписи «Семья»",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "90.JPG"
   },
   {
     "id": "photo-090",
@@ -929,10 +1008,11 @@
     "thumb": "assets/thumbs/090.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 090",
+    "alt": "Женщины в полосатом платье и коричневом костюме стоят по бокам от пары",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "91.JPG"
   },
   {
     "id": "photo-091",
@@ -940,10 +1020,11 @@
     "thumb": "assets/thumbs/091.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 091",
+    "alt": "Чёрно-белый кадр: гостья обнимает невесту, рядом стоит мужчина спиной к камере",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "92.JPG"
   },
   {
     "id": "photo-092",
@@ -951,10 +1032,11 @@
     "thumb": "assets/thumbs/092.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 092",
+    "alt": "Молодожёны позируют с двумя гостями, одетыми в чёрное",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "93.JPG"
   },
   {
     "id": "photo-093",
@@ -962,10 +1044,11 @@
     "thumb": "assets/thumbs/093.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 093",
+    "alt": "Жених и невеста с гостями у белой стены с цветочными украшениями",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "94.JPG"
   },
   {
     "id": "photo-094",
@@ -973,10 +1056,11 @@
     "thumb": "assets/thumbs/094.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 094",
+    "alt": "Гость в светлых брюках и гостья в чёрном стоят по сторонам от молодожёнов",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "95.JPG"
   },
   {
     "id": "photo-101",
@@ -984,10 +1068,11 @@
     "thumb": "assets/thumbs/101.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 101",
+    "alt": "Молодожёны и женщина в коротком чёрном платье под надписью «Семья»",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "102.JPG"
   },
   {
     "id": "photo-102",
@@ -995,10 +1080,11 @@
     "thumb": "assets/thumbs/102.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 102",
+    "alt": "Молодожёны стоят рядом с улыбающейся гостьей, невеста держит букет",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "103.JPG"
   },
   {
     "id": "photo-103",
@@ -1006,10 +1092,11 @@
     "thumb": "assets/thumbs/103.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 103",
+    "alt": "Гостья в чёрном, невеста и жених позируют плечом к плечу у светлой стены",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "104.JPG"
   },
   {
     "id": "photo-104",
@@ -1017,10 +1104,11 @@
     "thumb": "assets/thumbs/104.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 104",
+    "alt": "Молодожёны с двумя гостями под надписью «Семья», по бокам цветочные украшения",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "105.JPG"
   },
   {
     "id": "photo-105",
@@ -1028,10 +1116,11 @@
     "thumb": "assets/thumbs/105.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 105",
+    "alt": "Молодожёны стоят между гостем в белой футболке с чёрной рубашкой и гостьей в чёрном",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "106.JPG"
   },
   {
     "id": "photo-106",
@@ -1039,10 +1128,11 @@
     "thumb": "assets/thumbs/106.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 106",
+    "alt": "Гостья в бордовом платье и гость с белой коробкой цветов позируют с парой",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "107.JPG"
   },
   {
     "id": "photo-107",
@@ -1050,10 +1140,11 @@
     "thumb": "assets/thumbs/107.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 107",
+    "alt": "Молодожёны и гости под надписью «Семья», справа мужчина с букетом в коробке",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "108.JPG"
   },
   {
     "id": "photo-108",
@@ -1061,10 +1152,11 @@
     "thumb": "assets/thumbs/108.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 108",
+    "alt": "Жених и невеста с мужчиной в чёрной футболке и светлых брюках",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "109.JPG"
   },
   {
     "id": "photo-109",
@@ -1072,10 +1164,11 @@
     "thumb": "assets/thumbs/109.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 109",
+    "alt": "Невеста с букетом стоит между женихом и гостем в чёрной футболке",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "110.JPG"
   },
   {
     "id": "photo-110",
@@ -1083,10 +1176,11 @@
     "thumb": "assets/thumbs/110.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 110",
+    "alt": "Молодожёны и мужчина в коричневом костюме позируют у светлой стены",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "111.JPG"
   },
   {
     "id": "photo-111",
@@ -1094,10 +1188,11 @@
     "thumb": "assets/thumbs/111.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 111",
+    "alt": "Жених стоит между невестой и гостем в расстёгнутой коричневой куртке",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "112.JPG"
   },
   {
     "id": "photo-112",
@@ -1105,10 +1200,11 @@
     "thumb": "assets/thumbs/112.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 112",
+    "alt": "Портрет троих: невеста с букетом, жених и мужчина в коричневой куртке",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "113.JPG"
   },
   {
     "id": "photo-113",
@@ -1116,10 +1212,11 @@
     "thumb": "assets/thumbs/113.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 113",
+    "alt": "Пара с гостем в светлом костюме и с тёмной сумкой через плечо",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "114.JPG"
   },
   {
     "id": "photo-114",
@@ -1127,10 +1224,11 @@
     "thumb": "assets/thumbs/114.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 114",
+    "alt": "Молодожёны с гостем в бежевом стоят под золотистой надписью «Семья»",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "115.JPG"
   },
   {
     "id": "photo-115",
@@ -1138,10 +1236,11 @@
     "thumb": "assets/thumbs/115.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 115",
+    "alt": "Невеста и жених позируют между гостьями в чёрном и красном",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "116.JPG"
   },
   {
     "id": "photo-116",
@@ -1149,10 +1248,11 @@
     "thumb": "assets/thumbs/116.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 116",
+    "alt": "Две гостьи склоняют головы к молодожёнам, невеста поднимает букет",
     "albumIds": [
       "congratulations"
-    ]
+    ],
+    "originalName": "117.JPG"
   },
   {
     "id": "photo-117",
@@ -1160,10 +1260,11 @@
     "thumb": "assets/thumbs/117.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 117",
+    "alt": "Гости выстроились у ступеней дворца, в открытых дверях видны молодожёны",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "118.JPG"
   },
   {
     "id": "photo-118",
@@ -1171,10 +1272,11 @@
     "thumb": "assets/thumbs/118.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 118",
+    "alt": "Гости смотрят на вход во дворец бракосочетания, где появилась пара",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "119.JPG"
   },
   {
     "id": "photo-119",
@@ -1182,10 +1284,11 @@
     "thumb": "assets/thumbs/119.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 119",
+    "alt": "Чёрно-белый кадр: жених выносит невесту на руках из дворца бракосочетания",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "120.JPG"
   },
   {
     "id": "photo-120",
@@ -1193,10 +1296,11 @@
     "thumb": "assets/thumbs/120.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 120",
+    "alt": "Жених с невестой на руках спускается по ступеням перед стеклянными дверями",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "121.JPG"
   },
   {
     "id": "photo-122",
@@ -1204,10 +1308,11 @@
     "thumb": "assets/thumbs/122.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 122",
+    "alt": "Жених несёт невесту по ступеням, слева им хлопают гости",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "123.JPG"
   },
   {
     "id": "photo-123",
@@ -1215,10 +1320,11 @@
     "thumb": "assets/thumbs/123.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 123",
+    "alt": "Чёрно-белый кадр: невеста с букетом на руках у жениха перед входом во дворец",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "124.JPG"
   },
   {
     "id": "photo-125",
@@ -1226,10 +1332,11 @@
     "thumb": "assets/thumbs/125.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 125",
+    "alt": "Молодожёны целуются перед дворцом, слева видна аплодирующая гостья",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "originalName": "126.JPG"
   },
   {
     "id": "photo-126",
@@ -1237,10 +1344,11 @@
     "thumb": "assets/thumbs/126.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 126",
+    "alt": "Портрет невесты с фатой у двери красного здания",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "127.JPG"
   },
   {
     "id": "photo-127",
@@ -1251,7 +1359,8 @@
     "alt": "Невеста с букетом у колонны",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "128.JPG"
   },
   {
     "id": "photo-128",
@@ -1259,10 +1368,11 @@
     "thumb": "assets/thumbs/128.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 128",
+    "alt": "Чёрно-белый портрет улыбающейся невесты с букетом у двери",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "129.JPG"
   },
   {
     "id": "photo-129",
@@ -1270,10 +1380,11 @@
     "thumb": "assets/thumbs/129.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 129",
+    "alt": "Невеста наклоняет голову и держит букет с красными розами у пояса",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "130.JPG"
   },
   {
     "id": "photo-130",
@@ -1281,10 +1392,11 @@
     "thumb": "assets/thumbs/130.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 130",
+    "alt": "Невеста с букетом поднимает руку к волосам на фоне красной стены",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "131.JPG"
   },
   {
     "id": "photo-131",
@@ -1292,10 +1404,11 @@
     "thumb": "assets/thumbs/131.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 131",
+    "alt": "Невеста стоит с закрытыми глазами, касаясь рукой выреза платья",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "132.JPG"
   },
   {
     "id": "photo-132",
@@ -1303,10 +1416,11 @@
     "thumb": "assets/thumbs/132.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 132",
+    "alt": "Невеста держит букет у груди, опустив другую руку на юбку",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "133.JPG"
   },
   {
     "id": "photo-133",
@@ -1314,10 +1428,11 @@
     "thumb": "assets/thumbs/133.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 133",
+    "alt": "Жених обнимает невесту у красной колонны, оба смотрят вдоль улицы",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "134.JPG"
   },
   {
     "id": "photo-134",
@@ -1325,10 +1440,11 @@
     "thumb": "assets/thumbs/134.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 134",
+    "alt": "Чёрно-белый портрет у двери: жених касается подбородка невесты",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "135.JPG"
   },
   {
     "id": "photo-135",
@@ -1336,10 +1452,11 @@
     "thumb": "assets/thumbs/135.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 135",
+    "alt": "Жених целует невесту, поддерживая рукой её лицо у тёмной двери",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "136.JPG"
   },
   {
     "id": "photo-136",
@@ -1347,10 +1464,11 @@
     "thumb": "assets/thumbs/136.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 136",
+    "alt": "Жених обнимает невесту, вдали над деревьями видна белая колокольня",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "138.JPG"
   },
   {
     "id": "photo-137",
@@ -1358,10 +1476,11 @@
     "thumb": "assets/thumbs/137.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 137",
+    "alt": "Молодожёны соприкасаются лбами у красной стены, невеста опустила букет",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "139.JPG"
   },
   {
     "id": "photo-138",
@@ -1369,10 +1488,11 @@
     "thumb": "assets/thumbs/138.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 138",
+    "alt": "Жених и невеста смотрят друг на друга, стоя в обнимку у фасада",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "141.JPG"
   },
   {
     "id": "photo-139",
@@ -1380,10 +1500,11 @@
     "thumb": "assets/thumbs/139.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 139",
+    "alt": "Невеста прижимается головой к плечу жениха, он стоит с руками в карманах",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "142.JPG"
   },
   {
     "id": "photo-140",
@@ -1391,10 +1512,11 @@
     "thumb": "assets/thumbs/140.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 140",
+    "alt": "Жених смотрит в камеру, невеста улыбается, опустив голову у его плеча",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "143.JPG"
   },
   {
     "id": "photo-141",
@@ -1402,10 +1524,11 @@
     "thumb": "assets/thumbs/141.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 141",
+    "alt": "Невеста повернулась к улыбающемуся жениху, её ладонь лежит на его плече",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "144.JPG"
   },
   {
     "id": "photo-142",
@@ -1413,10 +1536,11 @@
     "thumb": "assets/thumbs/142.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 142",
+    "alt": "Жених улыбается невесте, она касается его лацкана",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "146.JPG"
   },
   {
     "id": "photo-143",
@@ -1424,10 +1548,11 @@
     "thumb": "assets/thumbs/143.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 143",
+    "alt": "Невеста смотрит снизу вверх на жениха и касается его лица пальцами",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "147.JPG"
   },
   {
     "id": "photo-144",
@@ -1435,10 +1560,12 @@
     "thumb": "assets/thumbs/144.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 144",
+    "alt": "Чёрно-белый крупный план: невеста улыбается стоящему рядом жениху",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "148.JPG",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/148.JPG"
   },
   {
     "id": "photo-145",
@@ -1446,10 +1573,11 @@
     "thumb": "assets/thumbs/145.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 145",
+    "alt": "Лицо невесты рядом с красным галстуком жениха, её взгляд направлен вверх",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "149.JPG"
   },
   {
     "id": "photo-146",
@@ -1457,10 +1585,11 @@
     "thumb": "assets/thumbs/146.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 146",
+    "alt": "Пара идёт по тротуару у красного здания, над деревьями видна колокольня",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "150.JPG"
   },
   {
     "id": "photo-147",
@@ -1468,10 +1597,11 @@
     "thumb": "assets/thumbs/147.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 147",
+    "alt": "Молодожёны идут рядом вдоль фасада, на заднем плане белая башня",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "151.JPG"
   },
   {
     "id": "photo-148",
@@ -1479,10 +1609,11 @@
     "thumb": "assets/thumbs/148.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 148",
+    "alt": "Чёрно-белый общий план прогулки молодожёнов по улице с колокольней",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "152.JPG"
   },
   {
     "id": "photo-149",
@@ -1490,10 +1621,11 @@
     "thumb": "assets/thumbs/149.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 149",
+    "alt": "На прогулке невеста с букетом поворачивается к жениху, они держатся за руки",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "153.JPG"
   },
   {
     "id": "photo-150",
@@ -1504,7 +1636,8 @@
     "alt": "Молодожёны на прогулке вдоль красного фасада",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "154.JPG"
   },
   {
     "id": "photo-151",
@@ -1512,10 +1645,11 @@
     "thumb": "assets/thumbs/151.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 151",
+    "alt": "Чёрно-белый кадр: молодожёны идут за руку и с улыбкой смотрят друг на друга",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "155.JPG"
   },
   {
     "id": "photo-152",
@@ -1523,10 +1657,11 @@
     "thumb": "assets/thumbs/152.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 152",
+    "alt": "Улыбающаяся невеста с букетом и жених на фоне красной кирпичной стены",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "156.JPG"
   },
   {
     "id": "photo-153",
@@ -1534,10 +1669,11 @@
     "thumb": "assets/thumbs/153.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 153",
+    "alt": "Молодожёны бегут за руку, у невесты развевается фата",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "157.JPG"
   },
   {
     "id": "photo-154",
@@ -1545,10 +1681,11 @@
     "thumb": "assets/thumbs/154.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 154",
+    "alt": "Чёрно-белый кадр: молодожёны бегут по улице, невеста держит букет в стороне",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "158.JPG"
   },
   {
     "id": "photo-155",
@@ -1556,10 +1693,11 @@
     "thumb": "assets/thumbs/155.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 155",
+    "alt": "Жених поднимает невесту на руках у арочных окон, её платье развевается",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "159.JPG"
   },
   {
     "id": "photo-156",
@@ -1567,10 +1705,11 @@
     "thumb": "assets/thumbs/156.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 156",
+    "alt": "Чёрно-белый кадр: жених держит невесту на руках, она обращена к камере",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "160.JPG"
   },
   {
     "id": "photo-157",
@@ -1578,10 +1717,11 @@
     "thumb": "assets/thumbs/157.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 157",
+    "alt": "Невеста с букетом на руках у жениха, белая юбка разлетается у кирпичного фасада",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "161.JPG"
   },
   {
     "id": "photo-158",
@@ -1589,10 +1729,11 @@
     "thumb": "assets/thumbs/158.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 158",
+    "alt": "Невеста стоит на парапете, жених внизу держит её за руку",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "162.JPG"
   },
   {
     "id": "photo-159",
@@ -1600,10 +1741,11 @@
     "thumb": "assets/thumbs/159.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 159",
+    "alt": "Жених обнимает невесту, она касается его лица на фоне светлых крыш",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "163.JPG"
   },
   {
     "id": "photo-160",
@@ -1611,10 +1753,11 @@
     "thumb": "assets/thumbs/160.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 160",
+    "alt": "Невеста с букетом поднимает руку к подбородку улыбающегося жениха",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "164.JPG"
   },
   {
     "id": "photo-161",
@@ -1622,10 +1765,11 @@
     "thumb": "assets/thumbs/161.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 161",
+    "alt": "Крупный план объятия: невеста улыбается и касается щеки жениха",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "165.JPG"
   },
   {
     "id": "photo-162",
@@ -1633,10 +1777,11 @@
     "thumb": "assets/thumbs/162.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 162",
+    "alt": "Жених целует пальцы невесты, на переднем плане видна её фата",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "166.JPG"
   },
   {
     "id": "photo-163",
@@ -1644,10 +1789,11 @@
     "thumb": "assets/thumbs/163.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 163",
+    "alt": "Чёрно-белый портрет жениха, склонившегося к руке невесты",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "167.JPG"
   },
   {
     "id": "photo-164",
@@ -1655,10 +1801,11 @@
     "thumb": "assets/thumbs/164.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 164",
+    "alt": "Невеста смотрит на жениха, пока он целует её руку",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "168.JPG"
   },
   {
     "id": "photo-165",
@@ -1666,10 +1813,11 @@
     "thumb": "assets/thumbs/165.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 165",
+    "alt": "Чёрно-белый кадр: невеста протягивает руку жениху на фоне крыш",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "169.JPG"
   },
   {
     "id": "photo-166",
@@ -1677,10 +1825,12 @@
     "thumb": "assets/thumbs/166.webp",
     "width": 1706,
     "height": 2560,
-    "alt": "Свадебная фотография № 166",
+    "alt": "Чёрно-белый крупный план рук молодожёнов с обручальным кольцом",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "170.JPG",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/170.JPG"
   },
   {
     "id": "photo-167",
@@ -1688,10 +1838,11 @@
     "thumb": "assets/thumbs/167.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 167",
+    "alt": "Невеста смотрит на свою руку, которую держит жених",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "171.JPG"
   },
   {
     "id": "photo-168",
@@ -1699,10 +1850,11 @@
     "thumb": "assets/thumbs/168.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 168",
+    "alt": "Чёрно-белый кадр: жених касается пальцев невесты, она опускает взгляд",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "172.JPG"
   },
   {
     "id": "photo-169",
@@ -1710,10 +1862,11 @@
     "thumb": "assets/thumbs/169.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 169",
+    "alt": "Молодожёны стоят в обнимку под еловыми ветвями, склонив головы друг к другу",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "173.JPG"
   },
   {
     "id": "photo-170",
@@ -1721,10 +1874,11 @@
     "thumb": "assets/thumbs/170.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Поцелуй на фоне осенней листвы",
+    "alt": "Жених и невеста соприкасаются лбами на фоне хвойных ветвей",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "174.JPG"
   },
   {
     "id": "photo-171",
@@ -1732,10 +1886,11 @@
     "thumb": "assets/thumbs/171.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 171",
+    "alt": "Чёрно-белый портрет: жених обнимает невесту за талию под ветвями",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "175.JPG"
   },
   {
     "id": "photo-172",
@@ -1743,10 +1898,11 @@
     "thumb": "assets/thumbs/172.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 172",
+    "alt": "Невеста с букетом держит жениха за лацкан и улыбается ему",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "176.JPG"
   },
   {
     "id": "photo-173",
@@ -1754,10 +1910,11 @@
     "thumb": "assets/thumbs/173.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 173",
+    "alt": "Крупный план руки невесты с кольцом на тёмном пиджаке жениха",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "177.JPG"
   },
   {
     "id": "photo-174",
@@ -1765,10 +1922,11 @@
     "thumb": "assets/thumbs/174.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 174",
+    "alt": "Невеста смотрит в глаза жениху, крупный план на фоне ветвей",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "178.JPG"
   },
   {
     "id": "photo-175",
@@ -1776,10 +1934,11 @@
     "thumb": "assets/thumbs/175.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 175",
+    "alt": "Молодожёны с пятью гостями стоят у парапета с видом на реку",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "179.JPG"
   },
   {
     "id": "photo-176",
@@ -1787,10 +1946,11 @@
     "thumb": "assets/thumbs/176.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 176",
+    "alt": "Общий портрет на набережной, в центре гостья в тёмном плаще и очках",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "180.JPG"
   },
   {
     "id": "photo-177",
@@ -1798,10 +1958,11 @@
     "thumb": "assets/thumbs/177.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 177",
+    "alt": "Семеро позируют у парапета, за ними видны крыши и вода",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "181.JPG"
   },
   {
     "id": "photo-178",
@@ -1812,7 +1973,8 @@
     "alt": "Молодожёны с гостями на набережной",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "182.JPG"
   },
   {
     "id": "photo-179",
@@ -1820,10 +1982,11 @@
     "thumb": "assets/thumbs/179.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 179",
+    "alt": "Пара и двое гостей в тёмных пальто позируют в полный рост на набережной",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "183.JPG"
   },
   {
     "id": "photo-180",
@@ -1831,10 +1994,11 @@
     "thumb": "assets/thumbs/180.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 180",
+    "alt": "Гостья в тёмном пальто склоняет голову к невесте, по краям стоят двое мужчин",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "184.JPG"
   },
   {
     "id": "photo-181",
@@ -1842,10 +2006,11 @@
     "thumb": "assets/thumbs/181.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 181",
+    "alt": "Портрет молодожёнов и двух гостей на фоне реки, невеста держит букет",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "185.JPG"
   },
   {
     "id": "photo-182",
@@ -1853,10 +2018,12 @@
     "thumb": "assets/thumbs/182.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 182",
+    "alt": "Молодожёны между гостьей с красной сумкой и гостем в коричневой куртке",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "186.JPG",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/186.JPG"
   },
   {
     "id": "photo-183",
@@ -1864,10 +2031,11 @@
     "thumb": "assets/thumbs/183.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 183",
+    "alt": "Гостья в солнечных очках наклоняет голову к невесте, рядом стоят двое мужчин",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "187.JPG"
   },
   {
     "id": "photo-184",
@@ -1875,10 +2043,11 @@
     "thumb": "assets/thumbs/184.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 184",
+    "alt": "Гостья поднимает два пальца, невеста смеётся рядом с ней",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "188.JPG"
   },
   {
     "id": "photo-185",
@@ -1886,10 +2055,11 @@
     "thumb": "assets/thumbs/185.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 185",
+    "alt": "Чёрно-белый групповой портрет: гостья показывает два пальца, невеста улыбается",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "189.JPG"
   },
   {
     "id": "photo-186",
@@ -1897,10 +2067,11 @@
     "thumb": "assets/thumbs/186.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 186",
+    "alt": "Чёрно-белый кадр: невеста и гостья в очках смеются, рядом позируют двое мужчин",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "190.JPG"
   },
   {
     "id": "photo-187",
@@ -1908,10 +2079,11 @@
     "thumb": "assets/thumbs/187.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 187",
+    "alt": "Гостья в очках показывает знак победы, стоя рядом с молодожёнами и гостем",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "191.JPG"
   },
   {
     "id": "photo-188",
@@ -1919,10 +2091,11 @@
     "thumb": "assets/thumbs/188.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 188",
+    "alt": "Чёрно-белый кадр: невеста наклонила голову к жениху, по сторонам стоят гости",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "192.JPG"
   },
   {
     "id": "photo-189",
@@ -1930,10 +2103,11 @@
     "thumb": "assets/thumbs/189.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 189",
+    "alt": "Женщина в бежевом стоит рядом с молодожёнами у парапета набережной",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "193.JPG"
   },
   {
     "id": "photo-190",
@@ -1941,10 +2115,11 @@
     "thumb": "assets/thumbs/190.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 190",
+    "alt": "Поясной портрет невесты с букетом между гостьей в бежевом и женихом",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "194.JPG"
   },
   {
     "id": "photo-191",
@@ -1952,10 +2127,11 @@
     "thumb": "assets/thumbs/191.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 191",
+    "alt": "Невеста между двумя гостьями в тёмных пальто у реки",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "195.JPG"
   },
   {
     "id": "photo-192",
@@ -1963,10 +2139,11 @@
     "thumb": "assets/thumbs/192.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 192",
+    "alt": "Две гостьи склонили головы к невесте, которая держит букет перед собой",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "196.JPG"
   },
   {
     "id": "photo-193",
@@ -1977,7 +2154,8 @@
     "alt": "Невеста с двумя гостьями на прогулке",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "197.JPG"
   },
   {
     "id": "photo-194",
@@ -1985,10 +2163,11 @@
     "thumb": "assets/thumbs/194.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 194",
+    "alt": "Чёрно-белый портрет: две гостьи прижались к улыбающейся невесте",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "198.JPG"
   },
   {
     "id": "photo-195",
@@ -1996,10 +2175,11 @@
     "thumb": "assets/thumbs/195.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 195",
+    "alt": "Гостья в очках показывает два пальца, другая гостья целует невесту в щёку",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "199.JPG"
   },
   {
     "id": "photo-196",
@@ -2007,10 +2187,11 @@
     "thumb": "assets/thumbs/196.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 196",
+    "alt": "Невеста с закрытыми глазами улыбается между гостьями в тёмных пальто",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "200.JPG"
   },
   {
     "id": "photo-197",
@@ -2018,10 +2199,11 @@
     "thumb": "assets/thumbs/197.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 197",
+    "alt": "Невеста и две гостьи наклонились вместе, женщина в очках смеётся и жестикулирует",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "201.JPG"
   },
   {
     "id": "photo-198",
@@ -2029,10 +2211,11 @@
     "thumb": "assets/thumbs/198.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 198",
+    "alt": "Чёрно-белый кадр: три женщины склонили головы вместе, гостьи подняли руки",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "202.JPG"
   },
   {
     "id": "photo-199",
@@ -2040,10 +2223,11 @@
     "thumb": "assets/thumbs/199.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 199",
+    "alt": "Гостья в очках вскидывает руку, другая гостья и невеста наклоняются к ней",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "203.JPG"
   },
   {
     "id": "photo-200",
@@ -2051,10 +2235,11 @@
     "thumb": "assets/thumbs/200.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 200",
+    "alt": "Молодожёны с двумя мужчинами у парапета, один в белой рубашке, другой в коричневой куртке",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "204.JPG"
   },
   {
     "id": "photo-201",
@@ -2062,10 +2247,11 @@
     "thumb": "assets/thumbs/201.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 201",
+    "alt": "Невеста держит букет, рядом с ней позируют жених и двое гостей",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "205.JPG"
   },
   {
     "id": "photo-202",
@@ -2073,10 +2259,11 @@
     "thumb": "assets/thumbs/202.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 202",
+    "alt": "Четверо у реки: невеста повернула голову, мужчины смотрят в камеру",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "206.JPG"
   },
   {
     "id": "photo-203",
@@ -2084,10 +2271,11 @@
     "thumb": "assets/thumbs/203.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 203",
+    "alt": "Жених и невеста позируют с женщиной в сине-белом полосатом платье",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "208.JPG"
   },
   {
     "id": "photo-204",
@@ -2095,10 +2283,11 @@
     "thumb": "assets/thumbs/204.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 204",
+    "alt": "Молодожёны с гостьей в полоску стоят в полный рост на вымощенной площадке",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "209.JPG"
   },
   {
     "id": "photo-205",
@@ -2106,10 +2295,11 @@
     "thumb": "assets/thumbs/205.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 205",
+    "alt": "Поясной портрет молодожёнов с улыбающейся женщиной в полосатом платье",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "210.JPG"
   },
   {
     "id": "photo-206",
@@ -2117,10 +2307,11 @@
     "thumb": "assets/thumbs/206.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 206",
+    "alt": "Молодожёны и гостья в чёрном платье стоят у парапета, вид в полный рост",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "211.JPG"
   },
   {
     "id": "photo-207",
@@ -2128,10 +2319,11 @@
     "thumb": "assets/thumbs/207.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 207",
+    "alt": "Невеста и гостья в чёрном платье наклоняют головы к жениху",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "212.JPG"
   },
   {
     "id": "photo-208",
@@ -2139,10 +2331,11 @@
     "thumb": "assets/thumbs/208.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 208",
+    "alt": "Гостья обнимает молодожёнов за плечи, все трое улыбаются",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "213.JPG"
   },
   {
     "id": "photo-209",
@@ -2150,10 +2343,11 @@
     "thumb": "assets/thumbs/209.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 209",
+    "alt": "Портрет невесты, жениха и прижавшейся к ним гостьи на фоне неба",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "214.JPG"
   },
   {
     "id": "photo-210",
@@ -2161,10 +2355,11 @@
     "thumb": "assets/thumbs/210.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 210",
+    "alt": "Улыбающаяся гостья между молодожёнами, невеста держит небольшой букет",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "215.JPG"
   },
   {
     "id": "photo-211",
@@ -2172,10 +2367,11 @@
     "thumb": "assets/thumbs/211.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 211",
+    "alt": "Невеста и женщина в чёрном с солнечными очками склонили головы друг к другу",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "216.JPG"
   },
   {
     "id": "photo-212",
@@ -2183,10 +2379,11 @@
     "thumb": "assets/thumbs/212.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 212",
+    "alt": "Невеста с опущенным букетом и гостья в очках улыбаются в камеру",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "217.JPG"
   },
   {
     "id": "photo-213",
@@ -2194,10 +2391,11 @@
     "thumb": "assets/thumbs/213.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 213",
+    "alt": "Невеста смеётся рядом с гостьей в чёрном наряде на набережной",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "218.JPG"
   },
   {
     "id": "photo-214",
@@ -2205,10 +2403,12 @@
     "thumb": "assets/thumbs/214.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 214",
+    "alt": "Невеста и гостья в очках повернулись друг к другу на фоне крыш",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "219.JPG",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/219.JPG"
   },
   {
     "id": "photo-215",
@@ -2216,10 +2416,11 @@
     "thumb": "assets/thumbs/215.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 215",
+    "alt": "Чёрно-белый кадр: невеста смотрит вверх на улыбающуюся гостью",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "220.JPG"
   },
   {
     "id": "photo-216",
@@ -2227,10 +2428,11 @@
     "thumb": "assets/thumbs/216.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 216",
+    "alt": "Невеста и гостья в чёрном улыбаются друг другу, букет опущен к юбке",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "221.JPG"
   },
   {
     "id": "photo-217",
@@ -2238,10 +2440,11 @@
     "thumb": "assets/thumbs/217.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 217",
+    "alt": "Чёрно-белый кадр: гостья протягивает руку к невесте, обе улыбаются",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "222.JPG"
   },
   {
     "id": "photo-218",
@@ -2249,10 +2452,11 @@
     "thumb": "assets/thumbs/218.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 218",
+    "alt": "Невеста обнимает гостью на набережной, в её вытянутой руке букет",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "223.JPG"
   },
   {
     "id": "photo-219",
@@ -2260,10 +2464,11 @@
     "thumb": "assets/thumbs/219.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 219",
+    "alt": "Гостья в очках с распущенными волосами улыбается, глядя на невесту",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "224.JPG"
   },
   {
     "id": "photo-220",
@@ -2271,10 +2476,11 @@
     "thumb": "assets/thumbs/220.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 220",
+    "alt": "Чёрно-белый портрет гостьи в очках рядом с невестой у парапета",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "225.JPG"
   },
   {
     "id": "photo-221",
@@ -2282,10 +2488,11 @@
     "thumb": "assets/thumbs/221.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 221",
+    "alt": "Гостья в очках улыбается и смотрит в сторону, рядом видна невеста",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "226.JPG"
   },
   {
     "id": "photo-222",
@@ -2293,10 +2500,11 @@
     "thumb": "assets/thumbs/222.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 222",
+    "alt": "Чёрно-белый портрет: гостья наклоняется к невесте и поднимает два пальца",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "227.JPG"
   },
   {
     "id": "photo-223",
@@ -2304,10 +2512,11 @@
     "thumb": "assets/thumbs/223.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 223",
+    "alt": "Гостья в очках склоняет голову к смеющейся невесте и жестикулирует",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "228.JPG"
   },
   {
     "id": "photo-224",
@@ -2315,10 +2524,11 @@
     "thumb": "assets/thumbs/224.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 224",
+    "alt": "Невеста и гостья, склонив головы вместе, показывают по два пальца",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "229.JPG"
   },
   {
     "id": "photo-225",
@@ -2326,10 +2536,11 @@
     "thumb": "assets/thumbs/225.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 225",
+    "alt": "Чёрно-белый кадр: две улыбающиеся женщины в белом и чёрном показывают знак победы",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "230.JPG"
   },
   {
     "id": "photo-226",
@@ -2337,10 +2548,11 @@
     "thumb": "assets/thumbs/226.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 226",
+    "alt": "Невеста и смеющаяся гостья в тёмных очках позируют с поднятыми пальцами",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "231.JPG"
   },
   {
     "id": "photo-227",
@@ -2348,10 +2560,11 @@
     "thumb": "assets/thumbs/227.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 227",
+    "alt": "Невеста и женщина в полосатом платье прислонились головами друг к другу",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "232.JPG"
   },
   {
     "id": "photo-228",
@@ -2359,10 +2572,11 @@
     "thumb": "assets/thumbs/228.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 228",
+    "alt": "Невеста с букетом обнимает гостью в полосатом платье, обе улыбаются",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "233.JPG"
   },
   {
     "id": "photo-229",
@@ -2370,10 +2584,11 @@
     "thumb": "assets/thumbs/229.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 229",
+    "alt": "Крупный портрет невесты и гостьи в сине-белую полоску, их головы соприкасаются",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "234.JPG"
   },
   {
     "id": "photo-230",
@@ -2381,10 +2596,11 @@
     "thumb": "assets/thumbs/230.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 230",
+    "alt": "Невеста и гостья в полосатом платье стоят вплотную, у невесты бело-красный букет",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "235.JPG"
   },
   {
     "id": "photo-231",
@@ -2392,10 +2608,11 @@
     "thumb": "assets/thumbs/231.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 231",
+    "alt": "Пара на набережной между мужчиной в костюме и гостьей в красном платье",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "236.JPG"
   },
   {
     "id": "photo-232",
@@ -2403,10 +2620,11 @@
     "thumb": "assets/thumbs/232.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 232",
+    "alt": "Молодожёны и двое гостей позируют на фоне крыш, справа гостья в красном",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "237.JPG"
   },
   {
     "id": "photo-233",
@@ -2414,10 +2632,11 @@
     "thumb": "assets/thumbs/233.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 233",
+    "alt": "Невеста с букетом, жених и двое гостей у парапета набережной",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "238.JPG"
   },
   {
     "id": "photo-234",
@@ -2425,10 +2644,11 @@
     "thumb": "assets/thumbs/234.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 234",
+    "alt": "Чёрно-белый кадр: женщина перед группой тянется к плечу жениха",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "239.JPG"
   },
   {
     "id": "photo-235",
@@ -2436,10 +2656,11 @@
     "thumb": "assets/thumbs/235.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 235",
+    "alt": "Молодожёны стоят между гостьей в бордовом платье и гостем в чёрной рубашке",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "240.JPG"
   },
   {
     "id": "photo-236",
@@ -2447,10 +2668,11 @@
     "thumb": "assets/thumbs/236.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 236",
+    "alt": "Четверо у парапета, жених и гость в чёрной рубашке улыбаются",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "241.JPG"
   },
   {
     "id": "photo-237",
@@ -2458,10 +2680,11 @@
     "thumb": "assets/thumbs/237.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 237",
+    "alt": "Невеста наклонила голову к гостье в бордовом, мужчины стоят рядом",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "242.JPG"
   },
   {
     "id": "photo-238",
@@ -2469,10 +2692,11 @@
     "thumb": "assets/thumbs/238.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 238",
+    "alt": "Чёрно-белый групповой портрет под углом: молодожёны и двое гостей смотрят в сторону",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "243.JPG"
   },
   {
     "id": "photo-239",
@@ -2480,10 +2704,11 @@
     "thumb": "assets/thumbs/239.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 239",
+    "alt": "Молодожёны и двое гостей улыбаются, повернувшись в одну сторону у реки",
     "albumIds": [
       "guests-walk"
-    ]
+    ],
+    "originalName": "244.JPG"
   },
   {
     "id": "photo-240",
@@ -2491,10 +2716,11 @@
     "thumb": "assets/thumbs/240.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 240",
+    "alt": "В беседке жених обнимает невесту за талию, она смеётся",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "245.JPG"
   },
   {
     "id": "photo-241",
@@ -2502,10 +2728,11 @@
     "thumb": "assets/thumbs/241.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 241",
+    "alt": "Чёрно-белый кадр в беседке: невеста смеётся, опустив голову на грудь жениха",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "246.JPG"
   },
   {
     "id": "photo-242",
@@ -2513,10 +2740,11 @@
     "thumb": "assets/thumbs/242.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 242",
+    "alt": "Жених стоит спиной к камере, невеста тянется к нему для поцелуя в беседке",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "247.JPG"
   },
   {
     "id": "photo-243",
@@ -2524,10 +2752,11 @@
     "thumb": "assets/thumbs/243.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 243",
+    "alt": "Невеста с фатой целует жениха в беседке, положив руку ему на спину",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "248.JPG"
   },
   {
     "id": "photo-244",
@@ -2535,10 +2764,11 @@
     "thumb": "assets/thumbs/244.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 244",
+    "alt": "Стрекоза сидит на тёмной ткани, крылья видны крупным планом",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "249.JPG"
   },
   {
     "id": "photo-245",
@@ -2546,10 +2776,11 @@
     "thumb": "assets/thumbs/245.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 245",
+    "alt": "Крупный план объятия: руки молодожёнов с кольцами на талии невесты",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "250.JPG"
   },
   {
     "id": "photo-246",
@@ -2557,10 +2788,11 @@
     "thumb": "assets/thumbs/246.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 246",
+    "alt": "Чёрно-белый крупный план переплетённых рук на белом свадебном платье",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "251.JPG"
   },
   {
     "id": "photo-247",
@@ -2568,10 +2800,11 @@
     "thumb": "assets/thumbs/247.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 247",
+    "alt": "Чёрно-белый портрет невесты в фате и тёмных очках, она смотрит в сторону",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "252.JPG"
   },
   {
     "id": "photo-248",
@@ -2579,10 +2812,11 @@
     "thumb": "assets/thumbs/248.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 248",
+    "alt": "Невеста в солнечных очках и фате стоит вполоборота, сложив руки",
     "albumIds": [
       "couple-walk"
-    ]
+    ],
+    "originalName": "253.JPG"
   },
   {
     "id": "photo-249",
@@ -2590,10 +2824,11 @@
     "thumb": "assets/thumbs/249.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 249",
+    "alt": "Невеста поправляет тёмные очки перед сидящими на скамейке гостьями",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "254.JPG"
   },
   {
     "id": "photo-250",
@@ -2601,10 +2836,11 @@
     "thumb": "assets/thumbs/250.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 250",
+    "alt": "Невеста придерживает очки кончиками пальцев, гостьи за её спиной улыбаются",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "255.JPG"
   },
   {
     "id": "photo-251",
@@ -2612,10 +2848,11 @@
     "thumb": "assets/thumbs/251.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 251",
+    "alt": "Невеста опускает очки к груди, за ней на скамейке позируют гостьи",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "256.JPG"
   },
   {
     "id": "photo-252",
@@ -2623,10 +2860,11 @@
     "thumb": "assets/thumbs/252.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 252",
+    "alt": "Чёрно-белый кадр: невеста держит очки у подбородка, гостьи подносят руки к губам",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "257.JPG"
   },
   {
     "id": "photo-253",
@@ -2634,10 +2872,11 @@
     "thumb": "assets/thumbs/253.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 253",
+    "alt": "Чёрно-белый кадр: гостьи на скамейке поднимают руки за стоящей невестой",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "258.JPG"
   },
   {
     "id": "photo-254",
@@ -2645,10 +2884,11 @@
     "thumb": "assets/thumbs/254.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 254",
+    "alt": "Невеста с очками в руке перед скамейкой, гостьи за ней вскидывают руки",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "259.JPG"
   },
   {
     "id": "photo-255",
@@ -2656,10 +2896,11 @@
     "thumb": "assets/thumbs/255.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 255",
+    "alt": "Невеста улыбается перед гостьями в красном и чёрном, которые тянутся руками вверх",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "260.JPG"
   },
   {
     "id": "photo-256",
@@ -2667,10 +2908,11 @@
     "thumb": "assets/thumbs/256.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 256",
+    "alt": "Гостьи на белой скамейке протянули руки к стоящей перед ними невесте",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "261.JPG"
   },
   {
     "id": "photo-257",
@@ -2678,10 +2920,11 @@
     "thumb": "assets/thumbs/257.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 257",
+    "alt": "Чёрно-белый кадр под углом: невеста стоит у скамейки среди жестикулирующих гостей",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "262.JPG"
   },
   {
     "id": "photo-258",
@@ -2689,10 +2932,11 @@
     "thumb": "assets/thumbs/258.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 258",
+    "alt": "Чёрно-белый кадр: невеста сидит среди гостей на скамейке беседки",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "263.JPG"
   },
   {
     "id": "photo-259",
@@ -2703,7 +2947,8 @@
     "alt": "Невеста с гостьями на скамейке",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "264.JPG"
   },
   {
     "id": "photo-260",
@@ -2711,10 +2956,11 @@
     "thumb": "assets/thumbs/260.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 260",
+    "alt": "Невеста с гостьями сидит в беседке, женщина в очках наклоняется к её плечу",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "265.JPG"
   },
   {
     "id": "photo-261",
@@ -2722,10 +2968,11 @@
     "thumb": "assets/thumbs/261.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 261",
+    "alt": "Чёрно-белая фотография: пять женщин на скамейке разворачивают ладони вверх",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "266.JPG"
   },
   {
     "id": "photo-262",
@@ -2733,10 +2980,11 @@
     "thumb": "assets/thumbs/262.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 262",
+    "alt": "Невеста и четыре гостьи сидят в ряд в беседке, подняв открытые ладони",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "267.JPG"
   },
   {
     "id": "photo-263",
@@ -2744,10 +2992,11 @@
     "thumb": "assets/thumbs/263.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 263",
+    "alt": "Сидящая в красном платье гостья смотрит на очки в своих руках, рядом две женщины",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "268.JPG"
   },
   {
     "id": "photo-264",
@@ -2755,10 +3004,11 @@
     "thumb": "assets/thumbs/264.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 264",
+    "alt": "Невеста с букетом стоит перед смеющимися гостями на поляне",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "269.JPG"
   },
   {
     "id": "photo-265",
@@ -2766,10 +3016,11 @@
     "thumb": "assets/thumbs/265.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 265",
+    "alt": "Чёрно-белый кадр: невеста держит букет, гости вокруг неё смеются",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "270.JPG"
   },
   {
     "id": "photo-266",
@@ -2777,10 +3028,11 @@
     "thumb": "assets/thumbs/266.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 266",
+    "alt": "Гости наклоняются вперед за невестой, её фата видна со спины",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "271.JPG"
   },
   {
     "id": "photo-267",
@@ -2788,10 +3040,11 @@
     "thumb": "assets/thumbs/267.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 267",
+    "alt": "Чёрно-белый снимок со стороны гостей: невеста в фате и люди на поляне",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "272.JPG"
   },
   {
     "id": "photo-268",
@@ -2799,10 +3052,11 @@
     "thumb": "assets/thumbs/268.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 268",
+    "alt": "Гости улыбаются и наклоняются вперёд, у края кадра виден букет невесты",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "273.JPG"
   },
   {
     "id": "photo-269",
@@ -2810,10 +3064,11 @@
     "thumb": "assets/thumbs/269.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 269",
+    "alt": "Жених и несколько мужчин смеются на фоне осенних деревьев",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "274.JPG"
   },
   {
     "id": "photo-270",
@@ -2821,10 +3076,11 @@
     "thumb": "assets/thumbs/270.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 270",
+    "alt": "Чёрно-белый портрет группы мужчин в парке, жених улыбается",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "275.JPG"
   },
   {
     "id": "photo-271",
@@ -2832,10 +3088,11 @@
     "thumb": "assets/thumbs/271.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 271",
+    "alt": "Гостья в бордовом платье стоит в профиль на фоне парковой дорожки",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "276.JPG"
   },
   {
     "id": "photo-272",
@@ -2843,10 +3100,11 @@
     "thumb": "assets/thumbs/272.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 272",
+    "alt": "Мужчина в белой рубашке улыбается, на переднем плане размыт букет",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "277.JPG"
   },
   {
     "id": "photo-273",
@@ -2854,10 +3112,11 @@
     "thumb": "assets/thumbs/273.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 273",
+    "alt": "Жених и невеста смотрят вниз, гости стоят за ними на поляне",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "278.JPG"
   },
   {
     "id": "photo-274",
@@ -2865,10 +3124,11 @@
     "thumb": "assets/thumbs/274.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 274",
+    "alt": "Невеста лежит на траве, рядом с ней букет, к ней наклоняется мужчина",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "279.JPG"
   },
   {
     "id": "photo-275",
@@ -2876,10 +3136,11 @@
     "thumb": "assets/thumbs/275.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 275",
+    "alt": "Чёрно-белый кадр: невеста лежит на траве с букетом, мужчина держит её за руку",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "280.JPG"
   },
   {
     "id": "photo-276",
@@ -2887,10 +3148,11 @@
     "thumb": "assets/thumbs/276.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 276",
+    "alt": "Чёрно-белая фотография: к сидящей на траве невесте тянутся руки гостей",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "281.JPG"
   },
   {
     "id": "photo-277",
@@ -2898,10 +3160,11 @@
     "thumb": "assets/thumbs/277.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 277",
+    "alt": "Невеста с букетом стоит перед смеющимися гостьями в парке",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "282.JPG"
   },
   {
     "id": "photo-278",
@@ -2909,10 +3172,11 @@
     "thumb": "assets/thumbs/278.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 278",
+    "alt": "Чёрно-белый кадр: невеста с букетом улыбается, рядом гости на поляне",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "283.JPG"
   },
   {
     "id": "photo-279",
@@ -2920,10 +3184,11 @@
     "thumb": "assets/thumbs/279.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 279",
+    "alt": "Невеста смотрит в камеру, за ней смеются гостьи в красном и чёрном",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "284.JPG"
   },
   {
     "id": "photo-280",
@@ -2931,10 +3196,11 @@
     "thumb": "assets/thumbs/280.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 280",
+    "alt": "Невеста с бело-красным букетом и улыбающиеся гостьи в осеннем парке",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "285.JPG"
   },
   {
     "id": "photo-281",
@@ -2942,10 +3208,11 @@
     "thumb": "assets/thumbs/281.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 281",
+    "alt": "Чёрно-белый кадр: мужчина в костюме протягивает руки к стоящим напротив гостьям",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "286.JPG"
   },
   {
     "id": "photo-282",
@@ -2953,10 +3220,11 @@
     "thumb": "assets/thumbs/282.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 282",
+    "alt": "Смех на поляне: гости в костюмах стоят напротив гостей в платьях",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "287.JPG"
   },
   {
     "id": "photo-283",
@@ -2964,10 +3232,11 @@
     "thumb": "assets/thumbs/283.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 283",
+    "alt": "За молодожёнами гости поднимают руки, на переднем плане белая фата",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "288.JPG"
   },
   {
     "id": "photo-284",
@@ -2975,10 +3244,11 @@
     "thumb": "assets/thumbs/284.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 284",
+    "alt": "Жених и невеста держатся за руки лицом друг к другу, гости стоят сзади",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "289.JPG"
   },
   {
     "id": "photo-285",
@@ -2986,10 +3256,11 @@
     "thumb": "assets/thumbs/285.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 285",
+    "alt": "Чёрно-белый портрет в движении: невеста поворачивается к жениху, фата летит в сторону",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "290.JPG"
   },
   {
     "id": "photo-286",
@@ -2997,10 +3268,11 @@
     "thumb": "assets/thumbs/286.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 286",
+    "alt": "Невеста смотрит на жениха и касается его груди, за парой улыбаются гости",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "291.JPG"
   },
   {
     "id": "photo-287",
@@ -3008,10 +3280,11 @@
     "thumb": "assets/thumbs/287.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 287",
+    "alt": "Чёрно-белый кадр: жених поднял руку над невестой, они улыбаются друг другу",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "292.JPG"
   },
   {
     "id": "photo-288",
@@ -3019,10 +3292,11 @@
     "thumb": "assets/thumbs/288.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 288",
+    "alt": "На общем снимке в парке несколько мужчин поднимают гостя над группой",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "293.JPG"
   },
   {
     "id": "photo-289",
@@ -3030,10 +3304,11 @@
     "thumb": "assets/thumbs/289.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 289",
+    "alt": "Чёрно-белый кадр: мужчины поддерживают гостя в воздухе за рядом сидящих женщин",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "294.JPG"
   },
   {
     "id": "photo-290",
@@ -3041,10 +3316,11 @@
     "thumb": "assets/thumbs/290.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 290",
+    "alt": "Несколько мужчин держат гостя над землёй, перед ними позируют невеста и гостьи",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "295.JPG"
   },
   {
     "id": "photo-291",
@@ -3052,10 +3328,11 @@
     "thumb": "assets/thumbs/291.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 291",
+    "alt": "Портрет группы среди осенних деревьев, мужчины в заднем ряду поднимают гостя",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "296.JPG"
   },
   {
     "id": "photo-292",
@@ -3063,10 +3340,11 @@
     "thumb": "assets/thumbs/292.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Групповой кадр в осеннем парке",
+    "alt": "Гости поднимают мужчину над группой, невеста и гостьи позируют на фоне осенних деревьев",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "297.JPG"
   },
   {
     "id": "photo-293",
@@ -3074,10 +3352,11 @@
     "thumb": "assets/thumbs/293.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 293",
+    "alt": "Чёрно-белая фотография: поднятый над группой мужчина вскинул руки, гости смеются",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "298.JPG"
   },
   {
     "id": "photo-294",
@@ -3085,10 +3364,11 @@
     "thumb": "assets/thumbs/294.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 294",
+    "alt": "Мужчина в тёмном над головами гостей поднимает руки, перед ним невеста с букетом",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "299.JPG"
   },
   {
     "id": "photo-295",
@@ -3096,10 +3376,11 @@
     "thumb": "assets/thumbs/295.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 295",
+    "alt": "Чёрно-белый общий план: гости поддерживают поднятого мужчину за рядом позирующих женщин",
     "albumIds": [
       "park-moments"
-    ]
+    ],
+    "originalName": "300.JPG"
   },
   {
     "id": "photo-296",
@@ -3107,10 +3388,11 @@
     "thumb": "assets/thumbs/296.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 296",
+    "alt": "Молодожёны и трое гостей стоят в ряд на фоне осенних деревьев",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "301.JPG"
   },
   {
     "id": "photo-297",
@@ -3118,10 +3400,11 @@
     "thumb": "assets/thumbs/297.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 297",
+    "alt": "Групповой портрет пятерых: невеста наклонила голову, жених и гости смотрят в камеру",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "302.JPG"
   },
   {
     "id": "photo-298",
@@ -3129,10 +3412,11 @@
     "thumb": "assets/thumbs/298.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 298",
+    "alt": "Невеста с букетом и жених между гостями в парке, справа женщина в узорчатом платье и мужчина в чёрном",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "303.JPG"
   },
   {
     "id": "photo-299",
@@ -3140,10 +3424,11 @@
     "thumb": "assets/thumbs/299.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 299",
+    "alt": "Пятеро стоят рядом на поляне, невеста повернула голову к жениху",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "304.JPG"
   },
   {
     "id": "photo-300",
@@ -3154,7 +3439,8 @@
     "alt": "Совместный портрет молодожёнов и гостей в парке",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "305.JPG"
   },
   {
     "id": "photo-301",
@@ -3162,10 +3448,11 @@
     "thumb": "assets/thumbs/301.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 301",
+    "alt": "Пара с четырьмя гостями в парке, у гостьи слева рука на поясе",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "306.JPG"
   },
   {
     "id": "photo-302",
@@ -3173,10 +3460,11 @@
     "thumb": "assets/thumbs/302.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 302",
+    "alt": "Шестеро позируют на фоне деревьев, невеста наклонила голову к жениху",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "307.JPG"
   },
   {
     "id": "photo-303",
@@ -3184,10 +3472,11 @@
     "thumb": "assets/thumbs/303.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 303",
+    "alt": "Молодожёны в центре группы, по обе стороны стоят гости в полосатом и узорчатом платьях и двое мужчин",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "308.JPG"
   },
   {
     "id": "photo-304",
@@ -3195,10 +3484,11 @@
     "thumb": "assets/thumbs/304.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 304",
+    "alt": "Молодожёны позируют с мужчиной в тёмном костюме и женщиной в узорчатом платье",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "309.JPG"
   },
   {
     "id": "photo-305",
@@ -3206,10 +3496,11 @@
     "thumb": "assets/thumbs/305.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 305",
+    "alt": "Женщина справа держит жениха под руку, рядом невеста с букетом и мужчина в костюме",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "310.JPG"
   },
   {
     "id": "photo-306",
@@ -3217,10 +3508,11 @@
     "thumb": "assets/thumbs/306.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 306",
+    "alt": "Пара между гостьей в красном платье и гостем в белой рубашке с очками",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "311.JPG"
   },
   {
     "id": "photo-307",
@@ -3228,10 +3520,11 @@
     "thumb": "assets/thumbs/307.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 307",
+    "alt": "Молодожёны и двое гостей стоят плечом к плечу перед осенними деревьями",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "312.JPG"
   },
   {
     "id": "photo-308",
@@ -3239,10 +3532,11 @@
     "thumb": "assets/thumbs/308.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 308",
+    "alt": "Невеста с букетом и жених позируют с гостьей в красном и мужчиной в белой рубашке",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "313.JPG"
   },
   {
     "id": "photo-309",
@@ -3250,10 +3544,11 @@
     "thumb": "assets/thumbs/309.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 309",
+    "alt": "Поясной портрет невесты между мужчиной в костюме и женщиной в узорчатом платье",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "314.JPG"
   },
   {
     "id": "photo-310",
@@ -3261,10 +3556,11 @@
     "thumb": "assets/thumbs/310.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 310",
+    "alt": "Невеста держит букет, рядом с ней мужчина в тёмном и гостья с рукой на поясе",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "315.JPG"
   },
   {
     "id": "photo-311",
@@ -3272,10 +3568,11 @@
     "thumb": "assets/thumbs/311.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 311",
+    "alt": "Невеста улыбается и кладёт голову на плечо мужчины в тёмном костюме",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "316.JPG"
   },
   {
     "id": "photo-312",
@@ -3283,10 +3580,11 @@
     "thumb": "assets/thumbs/312.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 312",
+    "alt": "Чёрно-белый портрет: невеста с букетом прижалась к плечу улыбающегося мужчины",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "317.JPG"
   },
   {
     "id": "photo-313",
@@ -3294,10 +3592,11 @@
     "thumb": "assets/thumbs/313.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 313",
+    "alt": "Невеста наклонилась к мужчине в тёмном костюме, они улыбаются на фоне листвы",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "318.JPG"
   },
   {
     "id": "photo-314",
@@ -3305,10 +3604,12 @@
     "thumb": "assets/thumbs/314.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 314",
+    "alt": "Невеста с букетом опирается на плечо мужчины в тёмном, оба смотрят в камеру",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "319.JPG",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/319.JPG"
   },
   {
     "id": "photo-315",
@@ -3316,10 +3617,12 @@
     "thumb": "assets/thumbs/315.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 315",
+    "alt": "Невеста смотрит на гостью в узорчатом платье, они вместе держат букет",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "320",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/320"
   },
   {
     "id": "photo-316",
@@ -3327,10 +3630,11 @@
     "thumb": "assets/thumbs/316.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 316",
+    "alt": "Гостья смотрит в камеру, невеста улыбается ей, их руки встречаются у букета",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "320.JPG"
   },
   {
     "id": "photo-317",
@@ -3338,10 +3642,11 @@
     "thumb": "assets/thumbs/317.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 317",
+    "alt": "Невеста и женщина в узорчатом платье обнимаются и держат букет между собой",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "321.JPG"
   },
   {
     "id": "photo-318",
@@ -3349,10 +3654,11 @@
     "thumb": "assets/thumbs/318.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 318",
+    "alt": "Крупный портрет невесты и гостьи: они склонили головы друг к другу над букетом",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "322.JPG"
   },
   {
     "id": "photo-319",
@@ -3360,10 +3666,11 @@
     "thumb": "assets/thumbs/319.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 319",
+    "alt": "Чёрно-белый портрет невесты с букетом и гостьи в узорчатом платье",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "323.JPG"
   },
   {
     "id": "photo-320",
@@ -3371,10 +3678,11 @@
     "thumb": "assets/thumbs/320.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 320",
+    "alt": "Гостья поднимает руку к пряди волос у лица невесты",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "324.JPG"
   },
   {
     "id": "photo-321",
@@ -3382,10 +3690,11 @@
     "thumb": "assets/thumbs/321.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 321",
+    "alt": "Чёрно-белый крупный план: невеста улыбается, рука гостьи касается её волос",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "325.JPG"
   },
   {
     "id": "photo-322",
@@ -3393,10 +3702,11 @@
     "thumb": "assets/thumbs/322.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 322",
+    "alt": "Женщина в узорчатом платье тянется к лицу невесты на фоне осенней листвы",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "326.JPG"
   },
   {
     "id": "photo-323",
@@ -3404,10 +3714,11 @@
     "thumb": "assets/thumbs/323.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 323",
+    "alt": "Чёрно-белый портрет гостьи, протянувшей руку к щеке невесты",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "327.JPG"
   },
   {
     "id": "photo-324",
@@ -3415,10 +3726,11 @@
     "thumb": "assets/thumbs/324.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 324",
+    "alt": "Гостья касается волос у щеки невесты, чёрно-белый кадр через плечо",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "328.JPG"
   },
   {
     "id": "photo-325",
@@ -3426,10 +3738,11 @@
     "thumb": "assets/thumbs/325.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 325",
+    "alt": "Невеста обнимает женщину в светлом кардигане, их головы соприкасаются",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "329.JPG"
   },
   {
     "id": "photo-326",
@@ -3437,10 +3750,11 @@
     "thumb": "assets/thumbs/326.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 326",
+    "alt": "Невеста с букетом и гостья в бежевом позируют под ветвями с ягодами",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "330.JPG"
   },
   {
     "id": "photo-327",
@@ -3448,10 +3762,11 @@
     "thumb": "assets/thumbs/327.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 327",
+    "alt": "Невеста стоит плечом к плечу с гостьей в вязаном кардигане",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "331.JPG"
   },
   {
     "id": "photo-328",
@@ -3459,10 +3774,11 @@
     "thumb": "assets/thumbs/328.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 328",
+    "alt": "Мужчина в чёрной рубашке поло обнимает невесту за талию",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "332.JPG"
   },
   {
     "id": "photo-329",
@@ -3470,10 +3786,11 @@
     "thumb": "assets/thumbs/329.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 329",
+    "alt": "Невеста с фатой и мужчина в чёрном поло позируют в парке, поясной план",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "333.JPG"
   },
   {
     "id": "photo-330",
@@ -3481,10 +3798,11 @@
     "thumb": "assets/thumbs/330.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 330",
+    "alt": "Мужчина обнимает невесту, которая держит небольшой букет перед собой",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "334.JPG"
   },
   {
     "id": "photo-331",
@@ -3492,10 +3810,11 @@
     "thumb": "assets/thumbs/331.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 331",
+    "alt": "Портрет невесты и гостьи в красном платье с кружевными рукавами под деревьями",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "335.JPG"
   },
   {
     "id": "photo-332",
@@ -3503,10 +3822,11 @@
     "thumb": "assets/thumbs/332.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 332",
+    "alt": "Невеста наклонила голову к гостье в красном и улыбается",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "336.JPG"
   },
   {
     "id": "photo-333",
@@ -3514,10 +3834,11 @@
     "thumb": "assets/thumbs/333.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 333",
+    "alt": "Невеста с букетом и гостья в длинном красном платье позируют рядом в парке",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "337.JPG"
   },
   {
     "id": "photo-334",
@@ -3525,10 +3846,11 @@
     "thumb": "assets/thumbs/334.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 334",
+    "alt": "Чёрно-белый групповой кадр: мужчина слева поворачивается к смеющейся невесте",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "338.JPG"
   },
   {
     "id": "photo-335",
@@ -3536,10 +3858,11 @@
     "thumb": "assets/thumbs/335.webp",
     "width": 1707,
     "height": 2560,
-    "alt": "Свадебная фотография № 335",
+    "alt": "Мужчина наклоняется к невесте, жених и гостья в красном улыбаются рядом",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "339.JPG"
   },
   {
     "id": "photo-336",
@@ -3547,10 +3870,11 @@
     "thumb": "assets/thumbs/336.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 336",
+    "alt": "Жених и невеста с двумя гостями стоят на осенней поляне, невеста улыбается",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "340.JPG"
   },
   {
     "id": "photo-337",
@@ -3558,98 +3882,108 @@
     "thumb": "assets/thumbs/337.webp",
     "width": 2560,
     "height": 1707,
-    "alt": "Свадебная фотография № 337",
+    "alt": "Молодожёны между гостем в тёмном костюме и гостьей в длинном красном платье",
     "albumIds": [
       "park-portraits"
-    ]
+    ],
+    "originalName": "341.JPG"
   },
   {
     "id": "extra-001",
     "src": "assets/photos/extra-001.webp",
     "thumb": "assets/thumbs/extra-001.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 001",
+    "alt": "Чёрно-белый портрет: невеста обернулась и улыбается среди гостей в зале",
     "albumIds": [
       "registration"
     ],
     "width": 2560,
-    "height": 1707
+    "height": 1707,
+    "originalName": "1.JPG",
+    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/1.JPG"
   },
   {
     "id": "extra-003",
     "src": "assets/photos/extra-003.webp",
     "thumb": "assets/thumbs/extra-003.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 003",
+    "alt": "Жених обнимает невесту за талию, она держит букет в опущенных руках",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "3.JPG"
   },
   {
     "id": "extra-004",
     "src": "assets/photos/extra-004.webp",
     "thumb": "assets/thumbs/extra-004.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 004",
+    "alt": "Невеста склонила голову к жениху, он обнимает её в светлом зале",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "4.JPG"
   },
   {
     "id": "extra-005",
     "src": "assets/photos/extra-005.webp",
     "thumb": "assets/thumbs/extra-005.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 005",
+    "alt": "Жених и невеста прижались друг к другу у белой лестницы, у невесты в руках букет",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1706,
-    "height": 2560
+    "height": 2560,
+    "originalName": "5.JPG"
   },
   {
     "id": "extra-006",
     "src": "assets/photos/extra-006.webp",
     "thumb": "assets/thumbs/extra-006.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 006",
+    "alt": "Портрет пары на ступенях: жених наклоняет голову к невесте с букетом",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "6.JPG"
   },
   {
     "id": "extra-007",
     "src": "assets/photos/extra-007.webp",
     "thumb": "assets/thumbs/extra-007.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 007",
+    "alt": "Чёрно-белый портрет: жених и невеста смотрят друг на друга у лестницы",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "7.JPG"
   },
   {
     "id": "extra-008",
     "src": "assets/photos/extra-008.webp",
     "thumb": "assets/thumbs/extra-008.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 008",
+    "alt": "Жених целует невесту в лоб у лестницы, она держит букет красных и белых цветов",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "8.JPG"
   },
   {
     "id": "extra-009",
     "src": "assets/photos/extra-009.webp",
     "thumb": "assets/thumbs/extra-009.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 009",
+    "alt": "Чёрно-белый кадр в полный рост: жених целует невесту, прижавшуюся к нему",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "9.JPG"
   },
   {
     "id": "extra-010",
@@ -3660,61 +3994,67 @@
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "10.JPG"
   },
   {
     "id": "extra-011",
     "src": "assets/photos/extra-011.webp",
     "thumb": "assets/thumbs/extra-011.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 011",
+    "alt": "Чёрно-белый портрет: невеста закрыла глаза, пока жених целует её в лоб",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "11.JPG"
   },
   {
     "id": "extra-012",
     "src": "assets/photos/extra-012.webp",
     "thumb": "assets/thumbs/extra-012.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 012",
+    "alt": "Чёрно-белая фотография: невеста с букетом смотрит в сторону и улыбается",
     "albumIds": [
       "portraits-details"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "12.JPG"
   },
   {
     "id": "extra-013",
     "src": "assets/photos/extra-013.webp",
     "thumb": "assets/thumbs/extra-013.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 013",
+    "alt": "Невеста с букетом смотрит на стоящего напротив жениха в светлом зале",
     "albumIds": [
       "registration"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "13.JPG"
   },
   {
     "id": "extra-015",
     "src": "assets/photos/extra-015.webp",
     "thumb": "assets/thumbs/extra-015.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 015",
+    "alt": "Жених стоит один у перил в большом светлом зале",
     "albumIds": [
       "registration"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "15.JPG"
   },
   {
     "id": "extra-016",
     "src": "assets/photos/extra-016.webp",
     "thumb": "assets/thumbs/extra-016.webp",
-    "alt": "Свадебная фотография · дополнительный кадр 016",
+    "alt": "Жених стоит спиной к камере у лестницы, сложив руки за спиной",
     "albumIds": [
       "registration"
     ],
     "width": 1707,
-    "height": 2560
+    "height": 2560,
+    "originalName": "16.JPG"
   }
 ]

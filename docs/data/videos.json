@@ -4,7 +4,8 @@
     "embedUrl": "https://rutube.ru/play/embed/2aa8a0e6826bf3e46045eecb71bd5c79/?p=2T6hMV1kNdzs5h8yoG8tPg",
     "title": "Свадебный фильм",
     "short": false,
-    "poster": "assets/images/video/2aa8a0e6826bf3e46045eecb71bd5c79.webp"
+    "poster": "assets/images/video/2aa8a0e6826bf3e46045eecb71bd5c79.webp",
+    "durationSeconds": 5593.92
   },
   "videos": [
     {
@@ -12,49 +13,64 @@
       "embedUrl": "https://rutube.ru/play/embed/dce3791858a8c4f4d45240bd0546f831/?p=YX0tUQ8MTLNOIbKh6Q9R7A",
       "title": "Свадебный клип",
       "short": false,
-      "poster": "assets/images/video/dce3791858a8c4f4d45240bd0546f831.webp"
+      "poster": "assets/images/video/dce3791858a8c4f4d45240bd0546f831.webp",
+      "durationSeconds": 85.36
     },
     {
       "watchUrl": "https://rutube.ru/video/private/c7563d3c6c86b63c31e29658ef85e551/?p=9ifhGagDfUUfiSYWgFxcxw",
       "embedUrl": "https://rutube.ru/play/embed/c7563d3c6c86b63c31e29658ef85e551/?p=9ifhGagDfUUfiSYWgFxcxw",
       "title": "Первый свадебный танец",
       "short": false,
-      "poster": "assets/images/video/c7563d3c6c86b63c31e29658ef85e551.webp"
+      "poster": "assets/images/video/c7563d3c6c86b63c31e29658ef85e551.webp",
+      "durationSeconds": 138.92
+    },
+    {
+      "watchUrl": "https://rutube.ru/video/private/fa1d650e5442546e01a1a5b62952560d/?p=X7fSA7X4m4p7D__x9lmDXw",
+      "embedUrl": "https://rutube.ru/play/embed/fa1d650e5442546e01a1a5b62952560d/?p=X7fSA7X4m4p7D__x9lmDXw",
+      "title": "Мой кумир",
+      "short": false,
+      "poster": "assets/images/video/fa1d650e5442546e01a1a5b62952560d.webp",
+      "durationSeconds": 16.96
     },
     {
       "watchUrl": "https://rutube.ru/video/private/9c8903c5fa380444d83aa0aaed02d818/?p=OIFnXUEJLtyVrqt_LjCneg",
       "embedUrl": "https://rutube.ru/play/embed/9c8903c5fa380444d83aa0aaed02d818/?p=OIFnXUEJLtyVrqt_LjCneg",
       "title": "Любовь объединяет",
       "short": true,
-      "poster": "assets/images/video/9c8903c5fa380444d83aa0aaed02d818.webp"
+      "poster": "assets/images/video/9c8903c5fa380444d83aa0aaed02d818.webp",
+      "durationSeconds": 12.4
     },
     {
       "watchUrl": "https://rutube.ru/video/private/2720e16fc9133e65e72b248e61561d9a/?p=BSexHC65Uci29ZbSzzI4qA",
       "embedUrl": "https://rutube.ru/play/embed/2720e16fc9133e65e72b248e61561d9a/?p=BSexHC65Uci29ZbSzzI4qA",
       "title": "Love Me",
       "short": true,
-      "poster": "assets/images/video/2720e16fc9133e65e72b248e61561d9a.webp"
+      "poster": "assets/images/video/2720e16fc9133e65e72b248e61561d9a.webp",
+      "durationSeconds": 10.733
     },
     {
       "watchUrl": "https://rutube.ru/video/private/0e6683c00f172e70440e99c08390a428/?p=77o1ETMQOBhCnZ9ed-qyUg",
       "embedUrl": "https://rutube.ru/play/embed/0e6683c00f172e70440e99c08390a428/?p=77o1ETMQOBhCnZ9ed-qyUg",
       "title": "Утро невесты",
       "short": true,
-      "poster": "assets/images/video/0e6683c00f172e70440e99c08390a428.webp"
+      "poster": "assets/images/video/0e6683c00f172e70440e99c08390a428.webp",
+      "durationSeconds": 12.933
     },
     {
       "watchUrl": "https://rutube.ru/video/private/e5d738ec1167defb4ceba883ca352a45/?p=oEBkKQ3I2uxntCzf6hiwqQ",
       "embedUrl": "https://rutube.ru/play/embed/e5d738ec1167defb4ceba883ca352a45/?p=oEBkKQ3I2uxntCzf6hiwqQ",
       "title": "Невеста и её подруги",
       "short": true,
-      "poster": "assets/images/video/e5d738ec1167defb4ceba883ca352a45.webp"
+      "poster": "assets/images/video/e5d738ec1167defb4ceba883ca352a45.webp",
+      "durationSeconds": 7.533
     },
     {
       "watchUrl": "https://rutube.ru/video/private/95aa84cd9718e30c4ff942a5342a701a/?p=D3hxCWVSgFX3cgtp1xcn-g",
       "embedUrl": "https://rutube.ru/play/embed/95aa84cd9718e30c4ff942a5342a701a/?p=D3hxCWVSgFX3cgtp1xcn-g",
       "title": "Свадебная прогулка с друзьями",
       "short": true,
-      "poster": "assets/images/video/95aa84cd9718e30c4ff942a5342a701a.webp"
+      "poster": "assets/images/video/95aa84cd9718e30c4ff942a5342a701a.webp",
+      "durationSeconds": 10.267
     }
   ]
 }

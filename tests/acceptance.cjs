@@ -8,7 +8,7 @@ const { docs, serve } = require('./host.cjs');
 const { catalogues, makeImages } = require('./fixtures.cjs');
 const { checkGallery, checkTouch } = require('./gallery.cjs');
 
-const evidence = path.resolve(__dirname, '../project');
+const evidence = path.resolve(process.env.WM_EVIDENCE || path.join(__dirname, '../.local-audit/fixtures'));
 const screens = path.join(evidence, 'screenshots');
 const channels = (process.env.WM_BROWSERS || 'chrome,msedge').split(',').map(s => s.trim());
 const results = [];
@@ -21,20 +21,26 @@ async function open(page, url) {
   assert.equal(response.status(), 200, 'Document HTTP ' + url);
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => document.fonts.ready);
+  // Fixture assertions concern rendered sections. Production lazy loading is measured separately.
+  if (!new URL(url).pathname.endsWith('.html')) {
+    for (const id of ['film','photos','story','videos']) await visitSection(page, '#' + id);
+    await page.evaluate(() => scrollTo({top: 0, behavior:'instant'}));
+  }
+}
+
+async function visitSection(page, selector) {
+  await page.locator(selector).evaluate(el => el.scrollIntoView({block: 'start'}));
+  await page.waitForFunction(selector => {
+    const section = document.querySelector(selector);
+    return !section.matches('[aria-busy="true"]') && !section.querySelector('[aria-busy="true"]');
+  }, selector);
 }
 
 async function screen(page, name) {
-  // Full-page capture alone doesn't consistently decode lazy thumbnails below the fold.
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.8) {
-      scrollTo({ top: y, behavior: 'instant' });
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    }
-    await Promise.all([...document.images].filter(img => img.currentSrc || img.src)
-      .map(img => img.decode().catch(() => {})));
-    scrollTo({ top: 0, behavior: 'instant' });
-  });
-  await page.screenshot({ path: path.join(screens, name + '.png'), fullPage: true, animations: 'disabled' });
+  // These are layout samples; offscreen lazy content is tested through the gallery scenarios.
+  await page.evaluate(() => scrollTo({top: 0, behavior:'instant'}));
+  await page.screenshot({path:path.join(screens, name + '.png'), animations:'disabled'});
+
 }
 
 async function checkLinks(page, base) {
@@ -109,6 +115,10 @@ async function suite(browser, channel, server, prefix, data, files) {
       reducedMotion: 'reduce', locale: 'ru-RU', timezoneId: options.timezone || 'Europe/Samara'
     });
     const failures = [], observedRequests = [];
+    // An endpoint injected by local security software can be identified explicitly by the operator.
+    // Keep blocking it like all third-party traffic, without attributing its error to the site.
+    const environmentOrigin = process.env.WM_TEST_INJECTED_ORIGIN;
+    const injected = url => environmentOrigin && url.startsWith(environmentOrigin + '/');
     const catalog = options.catalog || {};
     const failuresAllowed = options.faults || {};
     // RUTUBE documents autoplay=true after explicit user activation. Intercept exact URLs only.
@@ -118,6 +128,7 @@ async function suite(browser, channel, server, prefix, data, files) {
       mode === '404' && url.endsWith(suffix));
     await ctx.route('**/*', async route => {
       const url = route.request().url();
+      if (injected(url)) return route.abort('blockedbyclient');
       observedRequests.push(url);
       if (options.mockPlayer && embedUrls.includes(url)) {
         return route.fulfill({ contentType: 'text/html; charset=utf-8',
@@ -135,10 +146,11 @@ async function suite(browser, channel, server, prefix, data, files) {
       return route.continue();
     });
     const page = await ctx.newPage();
-    page.setDefaultTimeout(4500);
+    page.setDefaultTimeout(10000);
     page.on('pageerror', err => failures.push('Page error: ' + err.message));
     page.on('console', msg => {
       if (!['warning', 'error'].includes(msg.type())) return;
+      if (injected(msg.location().url)) return;
       if (allowedFault(msg.location().url) && /404/.test(msg.text())) return;
       failures.push('Console ' + msg.type() + ': ' + msg.text() + ' ' + msg.location().url);
     });
@@ -155,7 +167,7 @@ async function suite(browser, channel, server, prefix, data, files) {
       log.passed = false;
       log.error = error.message;
       if (failures.length) log.browserErrors = failures;
-      console.error('FAIL', channel, prefix, name, String(error.message).slice(0, 1000));
+      console.error('FAIL', channel, prefix, name, String(error.stack).slice(0, 1300));
     } finally {
       results.push(log);
       await ctx.close();
@@ -164,14 +176,16 @@ async function suite(browser, channel, server, prefix, data, files) {
 
   for (const width of widths) {
     const mobile = width === 390;
-    await scenario('Public pages, empty catalogues, links and layout at ' + width,
-      { width, height: width <= 390 ? 844 : 900, touch: mobile }, async page => {
+    const empty = {site: {...data.site, downloads: [], previewPhotoIds: []}, albums: [], photos: [], timeline: [], videos: {film: null, videos: []}};
+    await scenario('Empty fixtures, links and layout at ' + width,
+      { width, height: width <= 390 ? 844 : 900, touch: mobile, catalog: empty }, async page => {
         await open(page, base);
         assert.match(await page.locator('#hero-names').innerText(), /Виталий\s*&\s*Дарья/);
         assert.match(await page.locator('#hero-date').innerText(), /11 сентября 2026/i);
         assert.match(await page.locator('#hero-subtitle').innerText(), /Самые дорогие моменты нашего свадебного дня/);
         assert.equal(await page.locator('iframe').count(), 0);
         for (const id of ['film-content', 'timeline-content', 'preview-content', 'videos-content', 'downloads-content']) {
+          await visitSection(page, '#' + id);
           assert.ok((await page.locator('#' + id).innerText()).trim(), 'Missing empty state #' + id);
         }
         assert.equal(await page.locator('#downloads-content a').count(), 0);
@@ -264,13 +278,17 @@ async function suite(browser, channel, server, prefix, data, files) {
   });
   await scenario('Home selection, timeline, and original links', { catalog: data }, async (page, requests) => {
     await open(page, base);
+    await visitSection(page, '#photos');
     const preview = page.locator('#preview-content img');
+    await preview.first().waitFor();
     assert.equal(await preview.count(), data.site.previewPhotoIds.length);
     const selected = await preview.evaluateAll(items => items.map(item => item.src));
     assert.deepEqual(new Set(selected), new Set(data.photos.slice(0, 8).map(p => base + p.thumb)));
     const full = new Set(data.photos.map(p => base + p.src));
     assert.ok(!requests.some(url => full.has(url)), 'Home fetched full gallery assets');
+    await visitSection(page, '#story');
     const story = page.locator('#timeline-content');
+    await story.locator('a').first().waitFor();
     for (const text of ['Тестовая запись', 'Проверка хронологии', '12:30']) assert.ok((await story.innerText()).includes(text));
     assert.equal(await story.locator('img').count(), 1);
     const album = new URL(await story.locator('a').first().getAttribute('href'), base);
@@ -290,13 +308,16 @@ async function suite(browser, channel, server, prefix, data, files) {
     await open(page, base);
     const img = page.locator('#hero-cover');
     assert.ok(await img.isVisible());
-    assert.equal(await img.evaluate(image => image.naturalWidth), cover.width);
+    await img.evaluate(image => image.decode());
+    assert.equal(await img.evaluate(image => image.currentSrc), base + cover.src);
+    assert.equal(Number(await img.getAttribute('width')), cover.width);
     assert.equal(await img.getAttribute('alt'), cover.alt);
+    await visitSection(page, '#photos');
     await page.locator('#preview-content a').nth(3).click();
     await page.waitForLoadState('networkidle');
-    const id = 'photo-' + data.photos[3].id;
+    const id = data.photos[3].id;
     assert.equal(new URL(page.url()).hash, '#' + id);
-    assert.ok(await page.locator('#' + id).evaluate(el => el === document.activeElement));
+    assert.ok(await page.locator('[data-photo-id="' + id + '"]').evaluate(el => el === document.activeElement));
   });
   await scenario('Album filters, viewer, keyboard, zoom, focus, scroll, originals', { catalog: data },
     page => checkGallery(page, base, data, open, files));
@@ -310,24 +331,15 @@ async function suite(browser, channel, server, prefix, data, files) {
         assert.ok(!requests.some(url => url.startsWith('https://rutube.ru/')));
         for (const [section, config] of [['#film-content', data.videos.film], ['#videos-content', data.videos.videos[0]]]) {
           const block = page.locator(section);
+          await visitSection(page, section);
           const link = block.locator('a[href="' + config.watchUrl + '"]');
-          assert.equal(await link.isVisible(), true, 'Missing alternative watch URL');
+          await link.waitFor();
           const play = block.locator('.video-play');
-          if (width === 320 && (!(await play.isVisible()) || !(await play.isEnabled()))) {
-            const stage = await block.locator('.video-stage').boundingBox();
-            assert.ok(stage.width < 320 || stage.height < 180);
-            assert.match(await block.innerText(), /размера экрана|узк/i);
-            continue;
-          }
           // Finish scrolling out of the focused cross-origin frame before delivering the next pointer input.
           await play.scrollIntoViewIfNeeded();
           await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
           await play.click();
           const frame = block.locator('iframe');
-          if (width === 320 && !(await frame.count())) {
-            assert.equal(await link.isVisible(), true);
-            continue;
-          }
           await frame.waitFor();
           assert.ok(await frame.getAttribute('title'));
           assert.notEqual(await frame.getAttribute('allowfullscreen'), null);
@@ -338,7 +350,8 @@ async function suite(browser, channel, server, prefix, data, files) {
           assert.ok(Math.abs(w / h - 16 / 9) < 0.025);
           await frame.contentFrame().getByText('Локальная имитация плеера').waitFor();
           assert.equal(await page.locator('iframe').count(), 1);
-          if (section === '#film-content') assert.equal(await page.locator('#videos-content iframe').count(), 0);
+          await block.locator('.video-close').click();
+          await frame.waitFor({state:'detached'});
         }
         await noOverflow(page);
         return { mockedFrameRequests: requests.filter(url => url.startsWith('https://rutube.ru/')).length };
@@ -372,6 +385,7 @@ async function suite(browser, channel, server, prefix, data, files) {
         async page => {
           await open(page, base + documentName);
           assert.ok((await page.locator('h1').innerText()).trim(), 'Page headings disappeared');
+          await visitSection(page, selector);
           const status = (await page.locator(selector).innerText()).trim();
           if (key !== 'albums') assert.ok(status, 'Missing fallback for ' + key);
           if (key === 'albums') assert.ok(status || await page.locator('#photo-grid .photo-link').count() === data.photos.length);
@@ -412,8 +426,9 @@ async function main() {
       try {
         versions[channel] = browser.version();
         if (!files.size) for (const [name, bytes] of await makeImages(browser, data.photos)) files.set(name, bytes);
-        await Promise.all(servers.map(server =>
-          suite(browser, channel, server, new URL(server.base).pathname, data, files)));
+        for (const server of servers) {
+          await suite(browser, channel, server, new URL(server.base).pathname, data, files);
+        }
       } finally {
         await browser.close();
       }

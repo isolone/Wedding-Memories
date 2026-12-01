@@ -1,33 +1,119 @@
 import {
-  albumCatalog, counted, element, isRecord, photoCatalog, readCatalog, setOriginalLink, text, thumbnail
+  albumCatalog, counted, downloadURL, element, handleThumbnailError, isRecord,
+  photoCatalog, readCatalog, setOriginalLink, text, thumbnail
 } from './catalog.js';
 import { setWeddingDates } from './calendar.js';
 
-const grid = document.getElementById('photo-grid');
-const filters = document.getElementById('album-filters');
-const count = document.getElementById('photo-count');
-const status = document.getElementById('gallery-status');
-const empty = document.getElementById('gallery-empty');
+const byId = id => document.getElementById(id);
+const grid = byId('photo-grid');
+const filters = byId('album-filters');
+const jump = byId('photo-jump');
+const number = byId('jump-number');
+const albumToggle = byId('album-toggle');
+const jumpToggle = byId('jump-toggle');
+const status = byId('gallery-status');
+const initialPhoto = byId('initial-photo').content.querySelector('a');
+let closeViewer;
 
-function photoLink(photo, firstOnScreen) {
-  const link = element('a', 'photo-link');
-  link.id = 'photo-' + photo.id;
-  link.href = photo.src;
-  link.dataset.photoId = photo.id;
-  link.dataset.pswpWidth = photo.width;
-  link.dataset.pswpHeight = photo.height;
-  link.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);
-  link.append(thumbnail(photo, firstOnScreen));
-  return link;
+function setPanel(panel, open) {
+  const button = panel === filters ? albumToggle : jumpToggle;
+  button.setAttribute('aria-expanded', String(open));
+  panel.hidden = !open;
 }
 
-async function enableViewer(photos) {
+function togglePanel(panel, other) {
+  const open = panel.hidden;
+  setPanel(other, false);
+  setPanel(panel, open);
+  if (!open) return;
+  if (panel === jump) number.focus();
+  else panel.querySelector('button[aria-pressed="true"]')?.focus();
+}
+
+document.querySelector('.gallery-toolbar').addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const panel = [filters, jump].find(node => !node.hidden);
+  if (!panel) return;
+  setPanel(panel, false);
+  (panel === filters ? albumToggle : jumpToggle).focus();
+  event.preventDefault();
+});
+
+function loadViewerStyles() {
+  return new Promise((resolve, reject) => {
+    const stylesheet = element('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = 'assets/vendor/photoswipe/photoswipe.css';
+    stylesheet.onload = resolve;
+    stylesheet.onerror = reject;
+    document.head.append(stylesheet);
+  });
+}
+
+function updateFrameUrl(id) {
+  const url = new URL(location.href);
+  url.hash = id;
+  if (url.href !== location.href) history.replaceState(null, '', url);
+}
+
+function viewerCaption(caption, pswp, currentPhoto, folder) {
+  const description = element('p');
+  description.setAttribute('aria-live', 'polite');
+  const details = element('details');
+  const summary = element('summary', '', 'Найти оригинал');
+  const filename = element('span', 'original-name');
+  const copy = element('button', '', 'Скопировать имя');
+  copy.type = 'button';
+  const notice = element('span', 'copy-status');
+  notice.setAttribute('role', 'status');
+  const actions = element('div', 'original-actions');
+  actions.append(filename, copy);
+  if (folder) {
+    const link = element('a', '', 'Папка «Для гостей»');
+    link.href = folder;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    actions.append(link);
+  }
+  actions.append(notice);
+  details.append(summary, actions);
+  caption.append(description, details);
+  copy.addEventListener('click', async () => {
+    const name = filename.textContent;
+    try {
+      await navigator.clipboard.writeText(name);
+      if (filename.textContent === name) notice.textContent = 'Имя скопировано';
+    } catch {
+      const selection = window.getSelection();
+      if (selection) {
+        const range = document.createRange();
+        range.selectNodeContents(filename);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+      notice.textContent = 'Скопируйте выделенное имя вручную';
+    }
+  });
+  pswp.on('change', () => {
+    const photo = currentPhoto();
+    if (!photo) return;
+    updateFrameUrl(photo.id);
+    description.replaceChildren(element('span', 'frame-id', photo.id), ' · ', photo.alt);
+    details.open = false;
+    details.hidden = !photo.originalName;
+    summary.textContent = photo.originalUrl ? 'Имя файла' : 'Найти оригинал';
+    filename.textContent = photo.originalName || '';
+    notice.textContent = '';
+  });
+}
+
+async function enableViewer(photos, folder) {
   let PhotoSwipeLightbox, PhotoSwipe;
   try {
-    // Load the viewer only after the visitor requests a full-size photograph.
     [{ default: PhotoSwipeLightbox }, { default: PhotoSwipe }] = await Promise.all([
       import('../vendor/photoswipe/photoswipe-lightbox.esm.min.js'),
-      import('../vendor/photoswipe/photoswipe.esm.min.js')
+      import('../vendor/photoswipe/photoswipe.esm.min.js'),
+      loadViewerStyles()
     ]);
   } catch {
     status.textContent = 'Фотографии можно открыть отдельно по ссылкам в галерее.';
@@ -39,7 +125,7 @@ async function enableViewer(photos) {
     arrowPrevTitle: 'Предыдущая фотография', arrowNextTitle: 'Следующая фотография',
     errorMsg: 'Не удалось загрузить фотографию.', indexIndicatorSep: ' из ',
     returnFocus: false, bgOpacity: 0.97, showHideAnimationType: 'none',
-    padding: { top: 54, bottom: 56, left: 0, right: 0 }
+    paddingFn: viewport => ({ top: 54, bottom: viewport.y < 480 ? 52 : 88, left: 0, right: 0 })
   });
   let trigger, scrollX, scrollY;
   grid.addEventListener('click', event => {
@@ -55,8 +141,10 @@ async function enableViewer(photos) {
     viewer.pswp.element.setAttribute('aria-label', 'Просмотр фотографий');
     viewer.pswp.element.setAttribute('aria-modal', 'true');
     document.documentElement.classList.add('viewer-open');
+    closeViewer = () => viewer.pswp?.close();
   });
   viewer.on('destroy', () => {
+    closeViewer = null;
     document.documentElement.classList.remove('viewer-open');
     queueMicrotask(() => {
       if (!trigger?.isConnected) return;
@@ -75,7 +163,16 @@ async function enableViewer(photos) {
         pswp.on('change', () => {
           const url = currentPhoto()?.originalUrl;
           link.hidden = !url;
-          if (url) setOriginalLink(link, url);
+          if (url) {
+            setOriginalLink(link, url);
+            if (new URL(url).origin !== location.origin) {
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+            } else {
+              link.removeAttribute('target');
+              link.removeAttribute('rel');
+            }
+          }
           else {
             link.removeAttribute('href');
             link.removeAttribute('download');
@@ -85,17 +182,14 @@ async function enableViewer(photos) {
     });
     pswp.ui.registerElement({
       name: 'photo-caption', appendTo: 'root',
-      onInit(caption) {
-        caption.setAttribute('aria-live', 'polite');
-        pswp.on('change', () => { caption.textContent = currentPhoto()?.alt || ''; });
-      }
+      onInit(caption) { viewerCaption(caption, pswp, currentPhoto, folder); }
     });
   });
   viewer.init();
   return true;
 }
 
-function enableOnFirstOpen(photos) {
+function enableOnFirstOpen(photos, folder) {
   let initializing;
   let latestLink;
   async function open(event) {
@@ -103,7 +197,7 @@ function enableOnFirstOpen(photos) {
     if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     latestLink = link;
-    initializing ??= enableViewer(photos);
+    initializing ??= enableViewer(photos, folder);
     const ready = await initializing;
     if (latestLink !== link) return;
     latestLink = null;
@@ -115,14 +209,47 @@ function enableOnFirstOpen(photos) {
   grid.addEventListener('click', open);
 }
 
+function resolveFrame(raw, photos) {
+  const value = raw.trim().toLowerCase();
+  if (photos.has(value)) return photos.get(value);
+  // Links from the original archive added a second "photo-" to every catalogue ID.
+  if (value.startsWith('photo-') && photos.has(value.slice(6))) return photos.get(value.slice(6));
+  const parts = /^(?:(photo|extra)-)?(\d{1,3})$/.exec(value);
+  return parts && photos.get((parts[1] || 'photo') + '-' + parts[2].padStart(3, '0'));
+}
+
+function photoLink(photo, priority, observer) {
+  const link = element('a', 'photo-link');
+  link.id = photo.id;
+  link.href = photo.src;
+  link.dataset.photoId = photo.id;
+  link.dataset.pswpWidth = photo.width;
+  link.dataset.pswpHeight = photo.height;
+  link.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);
+  const image = thumbnail(photo, priority, true);
+  link.append(image);
+  if (!observer || priority) image.src = photo.thumb;
+  else observer.observe(link);
+  return link;
+}
+
 async function start() {
   const [rows, albumRows, site] = await Promise.all([
     readCatalog('photos', Array.isArray), readCatalog('albums', Array.isArray), readCatalog('site', isRecord)
   ]);
   const photos = photoCatalog(rows, site?.allowedDownloadHosts);
   const albums = albumCatalog(albumRows);
-  const buttons = new Map();
   const photoError = rows === null || (rows.length > 0 && !photos.size);
+  const buttons = new Map();
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected) continue;
+      const image = target.querySelector('img');
+      if (image && !image.hasAttribute('src')) image.src = photos.get(target.dataset.photoId).thumb;
+      observer.unobserve(target);
+    }
+  }, { rootMargin: '100px 0px' }) : null;
+
   setWeddingDates(site?.weddingDate, document.querySelectorAll('.gallery-dateline time, .site-footer time'));
   if (Array.isArray(site?.names) && site.names.length === 2 && site.names.every(name => text(name))) {
     const dateline = document.querySelector('.gallery-dateline');
@@ -131,63 +258,127 @@ async function start() {
   }
 
   function render() {
-    const requested = new URL(location.href).searchParams.get('album');
-    const selected = albums.has(requested) ? requested : null;
+    observer?.disconnect();
+    const url = new URL(location.href);
+    const requested = url.searchParams.get('album');
+    let selected = albums.has(requested) ? requested : null;
+    let fragmentId = '';
+    try { fragmentId = decodeURIComponent(url.hash.slice(1)); } catch { /* Invalid fragment. */ }
+    const target = resolveFrame(fragmentId, photos);
+    if (target && selected && !target.albumIds.includes(selected)) {
+      selected = target.albumIds.find(id => albums.has(id)) || null;
+      if (selected) url.searchParams.set('album', selected);
+      else url.searchParams.delete('album');
+    }
+    if (target) {
+      url.hash = target.id;
+      if (url.href !== location.href) history.replaceState(null, '', url);
+    }
     const visible = [...photos.values()].filter(photo => !selected || photo.albumIds.includes(selected));
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === selected));
+    const first = grid.querySelector('a');
     const fragment = document.createDocumentFragment();
-    for (const [index, photo] of visible.entries()) fragment.append(photoLink(photo, index === 0));
+    for (const [index, photo] of visible.entries()) {
+      const priority = target ? target.id === photo.id : index === 0;
+      if (priority && first?.dataset.photoId === initialPhoto.dataset.photoId && first.id === photo.id &&
+          first.href === photo.src && first.querySelector('img')?.src === photo.thumb) {
+        const image = first.querySelector('img');
+        image.alt = photo.alt;
+        first.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);
+        handleThumbnailError(image, photo);
+        fragment.append(first);
+      } else {
+        fragment.append(photoLink(photo, priority, observer));
+      }
+    }
     grid.replaceChildren(fragment);
     grid.setAttribute('aria-busy', 'false');
-    count.textContent = photoError ? '—' : counted(visible.length, 'кадр', 'кадра', 'кадров');
-    empty.hidden = Boolean(photos.size || photoError);
+    byId('album-title').textContent = albums.get(selected) || 'Все фотографии';
+    byId('photo-count').textContent = photoError ? '—' : counted(visible.length, 'кадр', 'кадра', 'кадров');
+    byId('gallery-empty').hidden = Boolean(photos.size || photoError);
     const notices = [];
     if (photoError) notices.push('Не удалось загрузить каталог фотографий.');
     if (albumRows === null) notices.push('Список альбомов недоступен.');
     if (!photoError && selected && !visible.length) notices.push('В этом альбоме пока нет фотографий.');
+    if (!photoError && /^(?:photo-|extra-)/i.test(fragmentId) && !target) notices.push('Фотография не найдена.');
     status.textContent = notices.join(' ');
+    if (target) {
+      const link = byId(target.id);
+      link?.focus({ preventScroll: true });
+      link?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
   }
-  function filterButton(id, title) {
+
+  function filterButton(id, title, cover) {
     const button = element('button', 'album-filter', title);
     button.type = 'button';
+    if (cover) {
+      const image = thumbnail(cover, false, true);
+      image.alt = '';
+      image.dataset.src = cover.thumb;
+      button.prepend(image);
+    }
     button.addEventListener('click', () => {
       const url = new URL(location.href);
       if (id) url.searchParams.set('album', id);
       else url.searchParams.delete('album');
       url.hash = '';
       if (url.href !== location.href) history.pushState(null, '', url);
+      setPanel(filters, false);
       render();
+      albumToggle.focus();
     });
     buttons.set(id, button);
     return button;
   }
-  const all = filterButton(null, 'Все фотографии');
-  const albumButtons = (albumRows ?? []).filter(row => albums.has(row?.id)).map(row => {
-    const button = filterButton(row.id, albums.get(row.id));
-    const cover = photos.get(row.coverPhotoId);
-    if (cover) {
-      const image = thumbnail(cover);
-      image.alt = '';
-      button.prepend(image);
+  filters.replaceChildren(filterButton(null, 'Все фотографии'));
+  for (const row of albumRows ?? []) {
+    if (albums.has(row?.id) && !buttons.has(row.id)) {
+      filters.append(filterButton(row.id, albums.get(row.id), photos.get(row.coverPhotoId)));
     }
-    return button;
+  }
+  albumToggle.disabled = !albums.size;
+  jumpToggle.disabled = !photos.size;
+  albumToggle.addEventListener('click', () => {
+    for (const img of filters.querySelectorAll('img[data-src]')) {
+      img.src = img.dataset.src;
+      delete img.dataset.src;
+    }
+    togglePanel(filters, jump);
   });
-  filters.replaceChildren(all, ...albumButtons);
-  count.setAttribute('aria-live', 'polite');
-  render();
-  window.addEventListener('popstate', render);
-  if (photos.size) {
-    enableOnFirstOpen(photos);
-    // The preview links to a particular photograph whose element is created asynchronously.
-    if (location.hash.startsWith('#photo-')) {
-      try {
-        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        target?.focus({ preventScroll: true });
-        target?.scrollIntoView({ block: 'center' });
-      } catch {
-        // An invalid URL fragment does not affect the gallery.
-      }
+  jumpToggle.addEventListener('click', () => togglePanel(jump, filters));
+  number.addEventListener('input', () => {
+    byId('jump-result').textContent = '';
+    number.removeAttribute('aria-invalid');
+  });
+  jump.addEventListener('submit', event => {
+    event.preventDefault();
+    const target = resolveFrame(number.value, photos);
+    if (!target) {
+      number.setAttribute('aria-invalid', 'true');
+      byId('jump-result').textContent = 'Фотография не найдена. Проверьте номер кадра.';
+      number.focus();
+      return;
     }
+    const url = new URL(location.href);
+    const album = target.albumIds.find(id => albums.has(id));
+    if (album) url.searchParams.set('album', album);
+    else url.searchParams.delete('album');
+    url.hash = target.id;
+    if (url.href !== location.href) history.pushState(null, '', url);
+    setPanel(jump, false);
+    render();
+  });
+  render();
+  window.addEventListener('popstate', () => {
+    closeViewer?.();
+    setPanel(jump, false);
+    setPanel(filters, false);
+    render();
+  });
+  if (photos.size) {
+    const folder = downloadURL(site?.downloads?.[0]?.url, site?.allowedDownloadHosts);
+    enableOnFirstOpen(photos, folder);
   }
 }
 

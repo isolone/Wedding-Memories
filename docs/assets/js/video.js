@@ -41,23 +41,90 @@ export function videoRecord(row, base = document.baseURI) {
     const path = embed.url.searchParams.has('p') ? 'video/private/' : 'video/';
     watchUrl = 'https://rutube.ru/' + path + embed.id + '/' + embed.url.search;
   }
-  return { title, short: row.short === true, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
+  const durationSeconds = Number.isFinite(row.durationSeconds) && row.durationSeconds > 0 ? row.durationSeconds : null;
+  return { title, short: row.short === true, durationSeconds, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
 }
 
-let stopActivePlayer;
+function durationLabel(seconds) {
+  if (seconds < 60) return seconds.toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' с';
+  const rounded = Math.round(seconds);
+  const hours = Math.floor(rounded / 3600);
+  const minutes = Math.floor(rounded / 60) % 60;
+  return (hours ? hours + ':' + String(minutes).padStart(2, '0') : minutes) + ':' + String(rounded % 60).padStart(2, '0');
+}
 
-export function videoCard(video) {
+let activePlayer;
+
+function launchPlayer(video, card, play, alternate) {
+  activePlayer?.close();
+  const dialog = element('dialog', 'video-dialog');
+  dialog.setAttribute('aria-label', video.title + ' — видеоплеер');
+  const controls = element('div', 'player-controls');
+  const close = element('button', 'video-close', 'Закрыть плеер');
+  close.type = 'button';
+  close.autofocus = true;
+  const loading = element('p', 'player-loading', 'Загружаем плеер RUTUBE…');
+  loading.setAttribute('role', 'status');
+  const stage = element('div', 'player-screen');
+  controls.append(close, alternate.cloneNode(true));
+  dialog.append(controls, stage, loading);
+  card.append(dialog);
+  dialog.showModal();
+  const rect = stage.getBoundingClientRect();
+  if (rect.width < 320 || rect.height < 180) {
+    dialog.close();
+    dialog.remove();
+    alternate.focus();
+    return;
+  }
+  activePlayer = dialog;
+  document.documentElement.classList.add('player-open');
+
+  const frame = element('iframe');
+  frame.title = video.title + ' — RUTUBE';
+  frame.allow = 'autoplay; clipboard-write; picture-in-picture';
+  frame.allowFullscreen = true;
+  frame.referrerPolicy = 'strict-origin-when-cross-origin';
+  const source = new URL(video.embedUrl);
+  source.searchParams.set('autoplay', 'true');
+  frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
+  frame.src = source.href;
+  stage.append(frame);
+
+  const resize = new ResizeObserver(() => {
+    if (dialog.open && stage.clientWidth < 320) dialog.close();
+  });
+  resize.observe(stage);
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    resize.disconnect();
+    frame.remove();
+    dialog.remove();
+    if (activePlayer === dialog) {
+      activePlayer = null;
+      document.documentElement.classList.remove('player-open');
+      (play.hidden ? alternate : play).focus({ preventScroll: true });
+    }
+  }, { once: true });
+}
+
+export function videoCard(video, main = false) {
   const card = element('article', video.short ? 'video-card short-video' : 'video-card');
+  card.setAttribute('aria-label', video.title);
   const stage = element('div', 'video-stage');
   const details = element('div', 'video-details');
-  const title = element('h3', 'video-title', video.title);
+  if (!main) details.append(element('h4', 'video-title', video.title));
+  if (video.durationSeconds) {
+    const duration = element('time', 'video-duration', durationLabel(video.durationSeconds));
+    duration.dateTime = 'PT' + video.durationSeconds + 'S';
+    duration.setAttribute('aria-label', 'Длительность ' + duration.textContent);
+    details.append(duration);
+  }
   const alternate = element('a', 'video-alternate', 'Открыть на RUTUBE');
   alternate.href = video.watchUrl;
   alternate.setAttribute('aria-label', 'Открыть на RUTUBE — ' + video.title);
-  const detailsNote = element('p', 'video-size-note');
-  details.append(title, alternate, detailsNote);
+  details.append(alternate);
   card.append(stage, details);
-
   if (video.poster) {
     const img = element('img', 'video-poster');
     img.alt = '';
@@ -69,62 +136,15 @@ export function videoCard(video) {
     img.src = video.poster;
     stage.append(img);
   }
-  if (!video.embedUrl) {
-    detailsNote.textContent = 'Запись доступна по ссылке на RUTUBE.';
-    return card;
+  if (video.embedUrl) {
+    const play = element('button', 'video-play', 'Смотреть');
+    play.type = 'button';
+    play.setAttribute('aria-label', 'Смотреть видео — ' + video.title);
+    play.setAttribute('aria-haspopup', 'dialog');
+    play.addEventListener('click', () => launchPlayer(video, card, play, alternate));
+    const note = element('p', 'video-size-note', 'На этом экране запись можно посмотреть на RUTUBE.');
+    stage.append(play);
+    details.append(note);
   }
-
-  const play = element('button', 'video-play', 'Смотреть');
-  play.type = 'button';
-  play.hidden = true;
-  play.setAttribute('aria-label', 'Смотреть видео — ' + video.title);
-  stage.append(play);
-  let frame;
-
-  function fits() {
-    if (video.short && !frame) return card.parentElement?.clientWidth >= 320;
-    const rect = stage.getBoundingClientRect();
-    return rect.width >= 320 && rect.height >= 180;
-  }
-  function updateSize() {
-    const available = fits();
-    if (!available && frame) {
-      if (document.activeElement === frame) alternate.focus({ preventScroll: true });
-      stop();
-    }
-    play.hidden = !available || Boolean(frame);
-    detailsNote.hidden = available;
-    detailsNote.textContent = available ? '' : 'Для этого размера экрана откройте видео на RUTUBE.';
-  }
-  function stop() {
-    frame?.remove();
-    frame = null;
-    card.classList.remove('is-playing');
-    play.hidden = !fits();
-    if (stopActivePlayer === stop) stopActivePlayer = null;
-  }
-  play.addEventListener('click', () => {
-    if (!fits()) {
-      updateSize();
-      alternate.focus({ preventScroll: true });
-      return;
-    }
-    stopActivePlayer?.();
-    stopActivePlayer = stop;
-    card.classList.add('is-playing');
-    frame = element('iframe');
-    frame.title = video.title + ' — RUTUBE';
-    frame.allow = 'autoplay; clipboard-write; picture-in-picture';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    const source = new URL(video.embedUrl);
-    source.searchParams.set('autoplay', 'true');
-    frame.src = source.href;
-    play.hidden = true;
-    stage.append(frame);
-    if (video.short) card.scrollIntoView({ block: 'nearest' });
-    frame.focus({ preventScroll: true });
-  });
-  new ResizeObserver(updateSize).observe(stage);
   return card;
 }

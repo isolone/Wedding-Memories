@@ -4,8 +4,7 @@
   line-height: 1.6;
 }
 
-.preview-grid,
-#photo-grid {
+.preview-grid {
   columns: 3;
   column-gap: clamp(12px, 2vw, 26px);
 }
@@ -144,10 +143,6 @@
   color: #e7d8ad;
 }
 
-#videos-content .video-card + .video-card {
-  margin-top: 32px;
-}
-
 .timeline-list,
 .download-list {
   margin: 0;
@@ -155,23 +150,10 @@
   list-style: none;
 }
 
-.timeline-event {
-  border-left: 1px solid #a18c77;
-  padding: 0 0 32px 22px;
-  overflow-wrap: anywhere;
-}
-
-.timeline-event:last-child {
-  padding-bottom: 0;
-}
+.timeline-event { overflow-wrap: anywhere; }
 
 .timeline-event p {
   margin-block: 10px;
-}
-
-.timeline-event img {
-  margin-top: 18px;
-  max-width: 30rem;
 }
 
 .event-time {
@@ -224,39 +206,88 @@ html.viewer-open {
 }
 
 @media (max-width: 800px) {
-  .preview-grid,
-  #photo-grid {
+  .preview-grid {
     columns: 2;
   }
 }
 
 @media (max-width: 480px) {
-  .preview-grid, #photo-grid { columns: 2; column-gap: 10px; }
+  .preview-grid { column-gap: 10px; }
 }
 
-.gallery-toolbar { align-items: flex-start; }
-#album-filters button { display: inline-flex; align-items: center; gap: 8px; }
-#album-filters button:has(img) { padding: 4px 12px 4px 5px; }
-#album-filters img { width: 40px; height: 40px; object-fit: contain; flex: none; }
-.gallery-toolbar .count { white-space: nowrap; }
-@media (max-width: 760px) {
-  .gallery-toolbar { display: grid; gap: 8px; }
-  #album-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #album-filters button { text-align: left; line-height: 1.2; }
-  #album-filters button:first-child { grid-column: 1 / -1; }
-  #album-filters img { width: 32px; height: 38px; }
-}
-
-.video-group-title { margin: 0 0 1rem; font: inherit; font-size: 1.5rem; }
-.video-group-title:not(:first-child) { margin-top: 3rem; }
-.wedding-video-grid, .short-video-grid { display: grid; gap: 1.5rem; align-items: start; }
-.short-video-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-#videos-content .video-card + .video-card { margin-top: 0; }
+.catalog-loading { color: inherit; margin: 0; }
+.film-slot[aria-busy] { display: grid; width: 100%; aspect-ratio: 16 / 9; place-items: center; }
+.video-group-title { margin: 0 0 1rem; font: 500 1.2rem/1.35 var(--sans); }
+.video-group-title:not(:first-child) { margin-top: clamp(2rem, 5vw, 4rem); }
+.wedding-video-grid, .short-video-grid { display: grid; gap: clamp(.85rem, 2vw, 2rem); align-items: start; }
+.wedding-video-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
+.short-video-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .short-video .video-stage { aspect-ratio: 9 / 16; }
-.short-video.is-playing { grid-column: 1 / -1; }
-.short-video.is-playing .video-stage { aspect-ratio: 16 / 9; }
-.short-video .video-details { flex-wrap: wrap; }
+.video-title { flex-basis: 100%; margin: 0; }
+.short-video .video-title { font-size: clamp(1.35rem, 2vw, 1.9rem); }
+.video-details { align-items: center; padding-block: .6rem 0; gap: .2rem .85rem; }
+.video-duration { font-variant-numeric: tabular-nums; color: var(--cream); }
+.video-size-note { display: none; }
+.player-open { overflow: hidden; }
+.video-dialog {
+  box-sizing: border-box;
+  width: min(100%, 72rem, max(320px, calc((100dvh - 7rem) * 1.77778)));
+  max-width: 100%;
+  max-height: 100dvh;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  color: var(--milk);
+  background: #110f10;
+  overflow: auto;
+}
+.video-dialog::backdrop { background: rgb(5 5 5 / .90); }
+.player-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .15rem 1rem; padding: .3rem .75rem; }
+.video-close { padding: .35rem .7rem; min-height: 44px; border: 1px solid var(--taupe); background: var(--ink); color: var(--milk); cursor: pointer; }
+.video-dialog :focus-visible { outline-offset: -3px; }
+.player-screen { position: relative; width: 100%; min-height: 180px; aspect-ratio: 16 / 9; background: #050505; }
+.player-screen iframe { display: block; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-loading { padding: .35rem .75rem; color: var(--cream); }
+.timeline-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 2vw, 2rem); }
+.timeline-event { border: 0; padding: 0; }
+.event-photo { display: block; text-align: center; }
+.event-photo img { width: 100%; height: clamp(11rem, 17vw, 16rem); object-fit: contain; object-position: center bottom; margin: 0 0 .85rem; }
+.event-photo:focus-visible .event-title, .event-photo:hover .event-title { text-decoration: underline; text-underline-offset: .15em; }
+.event-title { font-size: clamp(1.55rem, 2.4vw, 2.35rem); }
+.downloads-section { padding-block: clamp(2.4rem, 4vw, 4.5rem); }
+.downloads-section .wrap { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 1rem 2rem; align-items: start; }
+.downloads-section .section-heading { margin: 0; }
+.download-summary { font-size: clamp(1.12rem, 1.55vw, 1.4rem); font-weight: 500; }
+.download-note { max-width: 52ch; color: var(--paper-text); margin-block: .5rem; }
+.download-link {
+  min-height: 44px;
+  max-width: 100%;
+  justify-content: center;
+  padding: .6rem 1.2rem;
+  background: var(--wine);
+  color: var(--milk);
+  font-weight: 500;
+  text-decoration: none;
+}
+.download-link:hover { text-decoration: underline; }
+.download-link:focus-visible { outline: 3px solid var(--wine); outline-offset: 3px; }
+.download-destination { display: block; margin-top: .35rem; color: var(--paper-text); }
+.downloads-section :focus-visible { outline-color: var(--wine); }
+@media (max-width: 900px) {
+  .timeline-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .event-photo img { height: clamp(9rem, 30vw, 16rem); }
+  .short-video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
-  .short-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .short-video .video-play { padding-inline: .5rem; }
+  .short-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .85rem; }
+  .short-video .video-play { padding-inline: .6rem; }
+  .downloads-section .wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 359px) {
+  .timeline-list { gap: 1.75rem .75rem; }
+  .event-title { font-size: 1.35rem; }
+}
+@media (width < 320px) {
+  .video-play { display: none; }
+  .video-size-note { display: block; }
 }

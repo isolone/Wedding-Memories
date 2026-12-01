@@ -3,7 +3,7 @@ import {
   setOriginalLink, showIssue, text, thumbnail, validSize
 } from './catalog.js';
 import { setWeddingDates, startCounter } from './calendar.js';
-import { videoCard, videoRecord } from './video.js';
+
 
 const byId = id => document.getElementById(id);
 
@@ -46,12 +46,23 @@ function renderDownloads(site) {
     const url = downloadURL(row?.url, site.allowedDownloadHosts);
     if (!url || !text(row?.title)) continue;
     const item = element('li');
+    if (text(row.summary)) item.append(element('p', 'download-summary', text(row.summary)));
+    if (text(row.note)) item.append(element('p', 'download-note', text(row.note)));
     const link = element('a', 'download-link', text(row.title));
     setOriginalLink(link, url);
     item.append(link);
+    if (text(row.destinationNote)) item.append(element('small', 'download-destination', text(row.destinationNote)));
     list.append(item);
   }
   if (list.childElementCount) target.replaceChildren(list);
+  else showIssue(target, 'Материалов для скачивания пока нет.');
+}
+
+function photoLink(photo, albumId) {
+  const url = new URL('gallery.html', document.baseURI);
+  if (albumId) url.searchParams.set('album', albumId);
+  url.hash = encodeURIComponent(photo.id);
+  return url.href;
 }
 
 function renderPreview(site, photos) {
@@ -65,84 +76,135 @@ function renderPreview(site, photos) {
     const photo = photos.get(id);
     if (!photo) continue;
     const link = element('a');
-    link.href = 'gallery.html#photo-' + encodeURIComponent(id);
+    link.href = photoLink(photo);
     link.setAttribute('aria-label', 'Посмотреть в галерее — ' + photo.alt);
     link.append(thumbnail(photo));
     grid.append(link);
     if (grid.childElementCount === 12) break;
   }
   if (grid.childElementCount) target.replaceChildren(grid);
+  else showIssue(target, 'В подборке пока нет фотографий.');
 }
 
 function renderTimeline(rows, photos, albums) {
   const target = byId('timeline-content');
-  if (!rows) {
+  if (!rows || !photos || !albums) {
     showIssue(target, 'Не удалось загрузить историю свадебного дня.');
     return;
   }
   const list = element('ol', 'timeline-list');
   for (const row of rows) {
-    if (!text(row?.title)) continue;
+    const title = text(row?.title);
+    if (!title) continue;
     const entry = element('li', 'timeline-event');
+    const photo = photos.get(row.photoId);
+    const album = albums.get(row.albumId);
+    const heading = element('h3', 'event-title', title);
+    if (photo) {
+      const link = element('a', 'event-photo');
+      link.href = photoLink(photo, album ? row.albumId : null);
+      link.setAttribute('aria-label', title + ' — открыть фотографию' + (album ? ' в альбоме «' + album + '»' : ''));
+      link.append(thumbnail(photo), heading);
+      entry.append(link);
+    } else {
+      entry.append(heading);
+    }
     if (/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(text(row.time))) {
       const time = element('time', 'event-time', row.time);
       time.dateTime = row.time;
       entry.append(time);
     }
-    entry.append(element('h3', 'event-title', text(row.title)));
     if (text(row.description)) entry.append(element('p', '', text(row.description)));
-    const photo = photos?.get(row.photoId);
-    if (photo) entry.append(thumbnail(photo));
-    if (albums.has(row.albumId)) {
-      const link = element('a', 'event-album', 'Альбом «' + albums.get(row.albumId) + '»');
-      link.href = 'gallery.html?album=' + encodeURIComponent(row.albumId);
-      entry.append(link);
-    }
     list.append(entry);
   }
   if (list.childElementCount) target.replaceChildren(list);
+  else showIssue(target, 'В истории дня пока нет эпизодов.');
 }
 
-function renderVideos(catalog) {
-  const filmTarget = byId('film-content');
-  const archive = byId('videos-content');
+function renderFilm(catalog, { videoCard, videoRecord }) {
+  const target = byId('film-content');
   if (!catalog || !Object.hasOwn(catalog, 'film')) {
-    showIssue(filmTarget, 'Не удалось загрузить сведения о свадебном фильме.');
-  } else if (catalog.film !== null) {
+    showIssue(target, 'Не удалось загрузить сведения о свадебном фильме.');
+  } else if (catalog.film === null) {
+    showIssue(target, 'Свадебный фильм пока не добавлен.');
+  } else {
     const film = videoRecord(catalog.film);
-    if (film) filmTarget.replaceChildren(videoCard(film));
-    else showIssue(filmTarget, 'Ссылка на свадебный фильм недоступна.');
+    if (film) target.replaceChildren(videoCard(film, true));
+    else showIssue(target, 'Ссылка на свадебный фильм недоступна.');
   }
+}
+
+function renderArchive(catalog, { videoCard, videoRecord }) {
+  const target = byId('videos-content');
   if (!Array.isArray(catalog?.videos)) {
-    showIssue(archive, 'Не удалось загрузить видеоархив.');
+    showIssue(target, 'Не удалось загрузить видеоархив.');
     return;
   }
   const videos = catalog.videos.map(row => videoRecord(row)).filter(Boolean);
-  if (videos.length) {
-    archive.replaceChildren();
-    for (const short of [false, true]) {
-      const group = videos.filter(video => video.short === short);
-      if (!group.length) continue;
-      const heading = element('h3', 'video-group-title', short ? 'Короткие моменты' : 'Свадебные видео');
-      const grid = element('div', short ? 'short-video-grid' : 'wedding-video-grid');
-      grid.append(...group.map(videoCard));
-      archive.append(heading, grid);
-    }
+  if (!videos.length) {
+    showIssue(target, catalog.videos.length ? 'Ссылки на видеозаписи недоступны.' : 'Дополнительных видеозаписей пока нет.');
+    return;
   }
-  else if (catalog.videos.length) showIssue(archive, 'Ссылки на видеозаписи недоступны.');
+  target.replaceChildren();
+  for (const short of [false, true]) {
+    const group = videos.filter(video => video.short === short);
+    if (!group.length) continue;
+    const heading = element('h3', 'video-group-title', short ? 'Короткие моменты' : 'Свадебные видео');
+    const grid = element('div', short ? 'short-video-grid' : 'wedding-video-grid');
+    grid.append(...group.map(video => videoCard(video)));
+    target.append(heading, grid);
+  }
 }
 
 const siteReady = readCatalog('site', isRecord);
-const photoRows = readCatalog('photos', Array.isArray);
-const albumRows = readCatalog('albums', Array.isArray);
-const timeline = readCatalog('timeline', Array.isArray);
-readCatalog('videos', isRecord).then(renderVideos);
 siteReady.then(site => {
   renderSite(site);
   renderDownloads(site);
+  byId('downloads-content').removeAttribute('aria-busy');
 });
-const photosReady = photoRows.then(rows => rows && photoCatalog(rows, []));
-Promise.all([siteReady, photosReady]).then(([site, photos]) => renderPreview(site, photos));
-Promise.all([timeline, photosReady, albumRows]).then(([rows, photos, albums]) => {
-  renderTimeline(rows, photos, albumCatalog(albums));
+
+let photosReady, videosReady;
+function loadPhotos() {
+  return photosReady ??= readCatalog('photos', Array.isArray).then(rows => rows && photoCatalog(rows, []));
+}
+function loadVideos() {
+  return videosReady ??= Promise.all([readCatalog('videos', isRecord), import('./video.js')]);
+}
+
+// Observe each content area separately so viewing the film never downloads the archive's posters.
+function onApproach(id, render) {
+  const target = byId(id);
+  async function load() {
+    try {
+      await render();
+    } catch {
+      showIssue(target, 'Не удалось загрузить раздел. Обновите страницу, чтобы повторить.');
+    } finally {
+      target.removeAttribute('aria-busy');
+    }
+  }
+  if (!('IntersectionObserver' in window)) {
+    load();
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      load();
+    }
+  });
+  observer.observe(target);
+}
+
+onApproach('film-content', async () => renderFilm(...await loadVideos()));
+onApproach('videos-content', async () => renderArchive(...await loadVideos()));
+onApproach('preview-content', async () => {
+  const [site, photos] = await Promise.all([siteReady, loadPhotos()]);
+  renderPreview(site, photos);
+});
+onApproach('timeline-content', async () => {
+  const [rows, photos, albums] = await Promise.all([
+    readCatalog('timeline', Array.isArray), loadPhotos(), readCatalog('albums', Array.isArray)
+  ]);
+  renderTimeline(rows, photos, albums && albumCatalog(albums));
 });
