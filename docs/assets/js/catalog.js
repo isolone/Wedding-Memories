@@ -63,6 +63,9 @@ export function validSize(value) {
   return Number.isSafeInteger(value) && value > 0;
 }
 
+// These approved web copies conceal private information on documents.
+const protectedFrames = new Set(['photo-036', 'photo-037', 'photo-038', 'photo-039', 'photo-061', 'photo-062']);
+
 export function photoCatalog(rows, allowedHosts) {
   const photos = new Map();
   for (const row of rows ?? []) {
@@ -71,12 +74,16 @@ export function photoCatalog(rows, allowedHosts) {
     const src = imageURL(row.src);
     const alt = text(row.alt);
     if (!id || photos.has(id) || !src || !alt || !validSize(row.width) || !validSize(row.height)) continue;
+    const hasThumbSize = validSize(row.thumbWidth) && validSize(row.thumbHeight);
     photos.set(id, {
       id, src, alt, width: row.width, height: row.height, thumb: imageURL(row.thumb) || src,
+      thumbWidth: hasThumbSize ? row.thumbWidth : row.width,
+      thumbHeight: hasThumbSize ? row.thumbHeight : row.height,
       albumIds: Array.isArray(row.albumIds) ? row.albumIds.map(text).filter(Boolean) : [],
-      originalName: typeof row.originalName === 'string' && /^(?!\.{1,2}$)[^\\/:*?"<>|\u0000-\u001f]{1,255}$/.test(row.originalName)
+      protected: protectedFrames.has(id),
+      originalName: !protectedFrames.has(id) && typeof row.originalName === 'string' && /^(?!\.{1,2}$)[^\\/:*?"<>|\u0000-\u001f]{1,255}$/.test(row.originalName)
         ? row.originalName : null,
-      originalUrl: downloadURL(row.originalUrl, allowedHosts)
+      originalUrl: protectedFrames.has(id) ? null : downloadURL(row.originalUrl, allowedHosts)
     });
   }
   return photos;
@@ -107,8 +114,8 @@ export function showIssue(container, message) {
 
 export function thumbnail(photo, firstOnScreen = false, deferSource = false) {
   const img = element('img');
-  img.width = photo.width;
-  img.height = photo.height;
+  img.width = photo.thumbWidth || photo.width;
+  img.height = photo.thumbHeight || photo.height;
   img.alt = photo.alt;
   img.loading = firstOnScreen ? 'eager' : 'lazy';
   if (firstOnScreen) img.fetchPriority = 'high';
@@ -123,7 +130,7 @@ export function handleThumbnailError(img, photo) {
     const missing = element('span', 'missing-photo', 'Миниатюра недоступна');
     missing.setAttribute('role', 'img');
     missing.setAttribute('aria-label', 'Миниатюра недоступна. ' + photo.alt);
-    missing.style.aspectRatio = photo.width + ' / ' + photo.height;
+    missing.style.aspectRatio = (photo.thumbWidth || photo.width) + ' / ' + (photo.thumbHeight || photo.height);
     img.replaceWith(missing);
   };
   img.addEventListener('error', onError, { once: true });

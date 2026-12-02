@@ -202,6 +202,9 @@ async function suite(browser, channel, server, prefix, data, files) {
         await page.waitForLoadState('networkidle');
         assert.equal(new URL(page.url()).pathname, new URL(base + 'gallery.html').pathname);
         await noOverflow(page);
+        assert.equal(new URL(page.url()).searchParams.get('view'), 'albums');
+        await page.locator('#photos-mode').click();
+        await page.waitForLoadState('networkidle');
         const galleryLinks = await checkLinks(page, base);
         assert.equal(await page.locator('#photo-grid .photo-link').count(), 0);
         assert.match(await page.locator('#photo-count').innerText(), /0/);
@@ -243,12 +246,14 @@ async function suite(browser, channel, server, prefix, data, files) {
   });
   await scenario('Desktop section navigation', { width: 1440 }, async page => {
     await open(page, base);
-    for (const section of ['film', 'photos', 'story', 'videos', 'downloads', 'home']) {
+    for (const section of ['film', 'story', 'videos', 'downloads', 'home']) {
       await page.locator('.site-nav a[href="#' + section + '"]').click();
       assert.equal(new URL(page.url()).hash, '#' + section);
       const rect = await page.locator('#' + section).boundingBox();
       assert.ok(rect.y < 860 && rect.y + rect.height > 0, 'Section out of view: ' + section);
     }
+    await page.locator('.site-nav a[href="gallery.html?view=albums"]').click();
+    assert.equal(new URL(page.url()).searchParams.get('view'), 'albums');
   });
   await scenario('Mobile keyboard navigation', { width: 390, touch: true }, async page => {
     for (const name of ['', 'gallery.html']) {

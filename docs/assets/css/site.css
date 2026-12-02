@@ -32,6 +32,18 @@ button { font: inherit; color: inherit; }
 [tabindex="-1"]:focus { outline: none; }
 .editorial :focus-visible, .gallery-page :focus-visible { outline-color: var(--wine); }
 .gallery-page .site-footer :focus-visible { outline-color: #e8ba72; }
+.missing-photo {
+  display: grid;
+  width: 100%;
+  min-height: 48px;
+  place-content: center;
+  padding: 8px;
+  background: #e9dfca;
+  color: #442830;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .skip { position: absolute; z-index: 20; top: 8px; left: 8px; padding: 10px 20px; transform: translateY(-160%); color: var(--ink); background: var(--milk); }
 .skip:focus { transform: none; }
 .wrap { width: min(calc(100% - var(--gutter) * 2), var(--wrap)); margin-inline: auto; }

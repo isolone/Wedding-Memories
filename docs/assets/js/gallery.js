@@ -3,39 +3,28 @@ import {
   photoCatalog, readCatalog, setOriginalLink, text, thumbnail
 } from './catalog.js';
 import { setWeddingDates } from './calendar.js';
+import { justifiedWidths } from './gallery-layout.js';
 
 const byId = id => document.getElementById(id);
 const grid = byId('photo-grid');
-const filters = byId('album-filters');
+const index = byId('album-index');
 const jump = byId('photo-jump');
 const number = byId('jump-number');
-const albumToggle = byId('album-toggle');
 const jumpToggle = byId('jump-toggle');
 const status = byId('gallery-status');
-const initialPhoto = byId('initial-photo').content.querySelector('a');
 let closeViewer;
 
-function setPanel(panel, open) {
-  const button = panel === filters ? albumToggle : jumpToggle;
-  button.setAttribute('aria-expanded', String(open));
-  panel.hidden = !open;
-}
-
-function togglePanel(panel, other) {
-  const open = panel.hidden;
-  setPanel(other, false);
-  setPanel(panel, open);
-  if (!open) return;
-  if (panel === jump) number.focus();
-  else panel.querySelector('button[aria-pressed="true"]')?.focus();
+function setJump(open) {
+  jumpToggle.setAttribute('aria-expanded', String(open));
+  jump.hidden = !open;
+  if (open) number.focus();
 }
 
 document.querySelector('.gallery-toolbar').addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
-  const panel = [filters, jump].find(node => !node.hidden);
-  if (!panel) return;
-  setPanel(panel, false);
-  (panel === filters ? albumToggle : jumpToggle).focus();
+  if (jump.hidden) return;
+  setJump(false);
+  jumpToggle.focus();
   event.preventDefault();
 });
 
@@ -60,6 +49,8 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
   const description = element('p');
   description.setAttribute('aria-live', 'polite');
   const details = element('details');
+  const privacy = element('p', 'privacy-note', 'Персональные сведения на документе закрыты.');
+  privacy.hidden = true;
   const summary = element('summary', '', 'Найти оригинал');
   const filename = element('span', 'original-name');
   const copy = element('button', '', 'Скопировать имя');
@@ -77,7 +68,7 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
   }
   actions.append(notice);
   details.append(summary, actions);
-  caption.append(description, details);
+  caption.append(description, privacy, details);
   copy.addEventListener('click', async () => {
     const name = filename.textContent;
     try {
@@ -99,6 +90,7 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
     if (!photo) return;
     updateFrameUrl(photo.id);
     description.replaceChildren(element('span', 'frame-id', photo.id), ' · ', photo.alt);
+    privacy.hidden = !photo.protected;
     details.open = false;
     details.hidden = !photo.originalName;
     summary.textContent = photo.originalUrl ? 'Имя файла' : 'Найти оригинал';
@@ -225,6 +217,7 @@ function photoLink(photo, priority, observer) {
   link.dataset.photoId = photo.id;
   link.dataset.pswpWidth = photo.width;
   link.dataset.pswpHeight = photo.height;
+  link.style.aspectRatio = photo.thumbWidth + ' / ' + photo.thumbHeight;
   link.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);
   const image = thumbnail(photo, priority, true);
   link.append(image);
@@ -234,13 +227,29 @@ function photoLink(photo, priority, observer) {
 }
 
 async function start() {
+  let openingLinks = [...grid.children];
   const [rows, albumRows, site] = await Promise.all([
     readCatalog('photos', Array.isArray), readCatalog('albums', Array.isArray), readCatalog('site', isRecord)
   ]);
   const photos = photoCatalog(rows, site?.allowedDownloadHosts);
   const albums = albumCatalog(albumRows);
   const photoError = rows === null || (rows.length > 0 && !photos.size);
-  const buttons = new Map();
+  let visible = [];
+  let previousLayout = '';
+  const compactScreen = matchMedia('(max-width: 600px), (max-width: 1000px) and (max-height: 510px)');
+  function fitRows() {
+    if (grid.hidden || !visible.length) return;
+    const width = grid.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(grid).columnGap);
+    const key = [width, gap, compactScreen.matches].join('/');
+    if (previousLayout === key) return;
+    previousLayout = key;
+    const widths = justifiedWidths(visible, width, gap, compactScreen.matches);
+    const links = grid.children;
+    for (let i = 0; i < widths.length; i++) links[i].style.width = widths[i] + 'px';
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(fitRows).observe(grid);
+  window.addEventListener('resize', fitRows);
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || !target.isConnected) continue;
@@ -248,13 +257,36 @@ async function start() {
       if (image && !image.hasAttribute('src')) image.src = photos.get(target.dataset.photoId).thumb;
       observer.unobserve(target);
     }
-  }, { rootMargin: '100px 0px' }) : null;
+  }) : null;
 
   setWeddingDates(site?.weddingDate, document.querySelectorAll('.gallery-dateline time, .site-footer time'));
   if (Array.isArray(site?.names) && site.names.length === 2 && site.names.every(name => text(name))) {
     const dateline = document.querySelector('.gallery-dateline');
     const date = dateline.querySelector('time');
     dateline.replaceChildren(text(site.names[0]) + ' ', element('i', '', '&'), ' ' + text(site.names[1]), element('br'), date);
+  }
+
+  function renderAlbumIndex() {
+    if (index.childElementCount) return;
+    const covers = new Map((albumRows ?? []).map(row => [row?.id, row?.coverPhotoId]));
+    const all = [...photos.values()];
+    for (const [id, title] of albums) {
+      const members = all.filter(photo => photo.albumIds.includes(id));
+      const cover = photos.get(covers.get(id)) ?? members[0];
+      const card = element('a', 'album-card');
+      card.dataset.albumId = id;
+      card.href = 'gallery.html?album=' + encodeURIComponent(id);
+      if (cover) {
+        const image = thumbnail(cover, index.childElementCount === 0);
+        image.alt = '';
+        card.append(image);
+        if (!index.childElementCount && cover.thumbHeight > cover.thumbWidth) card.classList.add('album-card-lead');
+      }
+      const caption = element('div', 'album-card-caption');
+      caption.append(element('h2', '', title), element('span', 'count', counted(members.length, 'кадр', 'кадра', 'кадров')));
+      card.append(caption);
+      index.append(card);
+    }
   }
 
   function render() {
@@ -265,40 +297,59 @@ async function start() {
     let fragmentId = '';
     try { fragmentId = decodeURIComponent(url.hash.slice(1)); } catch { /* Invalid fragment. */ }
     const target = resolveFrame(fragmentId, photos);
-    if (target && selected && !target.albumIds.includes(selected)) {
-      selected = target.albumIds.find(id => albums.has(id)) || null;
+    if (target) {
+      if (!target.albumIds.includes(selected)) selected = target.albumIds.find(id => albums.has(id)) || null;
       if (selected) url.searchParams.set('album', selected);
       else url.searchParams.delete('album');
-    }
-    if (target) {
+      url.searchParams.delete('view');
       url.hash = target.id;
       if (url.href !== location.href) history.replaceState(null, '', url);
     }
-    const visible = [...photos.values()].filter(photo => !selected || photo.albumIds.includes(selected));
-    for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === selected));
-    const first = grid.querySelector('a');
+    const showIndex = !selected && !target && url.searchParams.get('view') === 'albums';
+    index.hidden = !showIndex;
+    grid.hidden = showIndex;
+    if (showIndex) renderAlbumIndex();
+    for (const [id, active] of [['albums-mode', showIndex || Boolean(selected)], ['photos-mode', !showIndex && !selected]]) {
+      const link = byId(id);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+
+    visible = showIndex ? [] : [...photos.values()].filter(photo => !selected || photo.albumIds.includes(selected));
+    const keepOpening = !selected && !target && openingLinks.length > 0 && openingLinks.every((link, i) => {
+      const photo = visible[i];
+      return photo && link.id === photo.id && link.href === photo.src && link.querySelector('img').src === photo.thumb;
+    });
     const fragment = document.createDocumentFragment();
-    for (const [index, photo] of visible.entries()) {
-      const priority = target ? target.id === photo.id : index === 0;
-      if (priority && first?.dataset.photoId === initialPhoto.dataset.photoId && first.id === photo.id &&
-          first.href === photo.src && first.querySelector('img')?.src === photo.thumb) {
-        const image = first.querySelector('img');
+    for (const [i, photo] of visible.entries()) {
+      const priority = target ? target.id === photo.id : i === 0;
+      if (keepOpening && i < openingLinks.length) {
+        // Keep already painted nodes in place while the rest of the catalog is attached.
+        const link = openingLinks[i];
+        const image = link.querySelector('img');
         image.alt = photo.alt;
-        first.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);
+        link.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);
+        link.style.aspectRatio = photo.thumbWidth + ' / ' + photo.thumbHeight;
         handleThumbnailError(image, photo);
-        fragment.append(first);
       } else {
         fragment.append(photoLink(photo, priority, observer));
       }
     }
-    grid.replaceChildren(fragment);
+    if (keepOpening) grid.append(fragment);
+    else grid.replaceChildren(fragment);
+    openingLinks = [];
+    previousLayout = '';
+    fitRows();
     grid.setAttribute('aria-busy', 'false');
-    byId('album-title').textContent = albums.get(selected) || 'Все фотографии';
-    byId('photo-count').textContent = photoError ? '—' : counted(visible.length, 'кадр', 'кадра', 'кадров');
-    byId('gallery-empty').hidden = Boolean(photos.size || photoError);
+    byId('album-title').hidden = !selected;
+    byId('album-title').textContent = albums.get(selected) || '';
+    byId('photo-count').textContent = showIndex ? counted(albums.size, 'альбом', 'альбома', 'альбомов')
+      : photoError ? '—' : counted(visible.length, 'кадр', 'кадра', 'кадров');
+    byId('gallery-empty').hidden = Boolean(photos.size || photoError || showIndex);
     const notices = [];
     if (photoError) notices.push('Не удалось загрузить каталог фотографий.');
     if (albumRows === null) notices.push('Список альбомов недоступен.');
+    if (showIndex && albumRows && !albums.size) notices.push('Альбомов пока нет.');
     if (!photoError && selected && !visible.length) notices.push('В этом альбоме пока нет фотографий.');
     if (!photoError && /^(?:photo-|extra-)/i.test(fragmentId) && !target) notices.push('Фотография не найдена.');
     status.textContent = notices.join(' ');
@@ -309,44 +360,8 @@ async function start() {
     }
   }
 
-  function filterButton(id, title, cover) {
-    const button = element('button', 'album-filter', title);
-    button.type = 'button';
-    if (cover) {
-      const image = thumbnail(cover, false, true);
-      image.alt = '';
-      image.dataset.src = cover.thumb;
-      button.prepend(image);
-    }
-    button.addEventListener('click', () => {
-      const url = new URL(location.href);
-      if (id) url.searchParams.set('album', id);
-      else url.searchParams.delete('album');
-      url.hash = '';
-      if (url.href !== location.href) history.pushState(null, '', url);
-      setPanel(filters, false);
-      render();
-      albumToggle.focus();
-    });
-    buttons.set(id, button);
-    return button;
-  }
-  filters.replaceChildren(filterButton(null, 'Все фотографии'));
-  for (const row of albumRows ?? []) {
-    if (albums.has(row?.id) && !buttons.has(row.id)) {
-      filters.append(filterButton(row.id, albums.get(row.id), photos.get(row.coverPhotoId)));
-    }
-  }
-  albumToggle.disabled = !albums.size;
   jumpToggle.disabled = !photos.size;
-  albumToggle.addEventListener('click', () => {
-    for (const img of filters.querySelectorAll('img[data-src]')) {
-      img.src = img.dataset.src;
-      delete img.dataset.src;
-    }
-    togglePanel(filters, jump);
-  });
-  jumpToggle.addEventListener('click', () => togglePanel(jump, filters));
+  jumpToggle.addEventListener('click', () => setJump(jump.hidden));
   number.addEventListener('input', () => {
     byId('jump-result').textContent = '';
     number.removeAttribute('aria-invalid');
@@ -366,14 +381,14 @@ async function start() {
     else url.searchParams.delete('album');
     url.hash = target.id;
     if (url.href !== location.href) history.pushState(null, '', url);
-    setPanel(jump, false);
+    setJump(false);
     render();
   });
   render();
   window.addEventListener('popstate', () => {
     closeViewer?.();
-    setPanel(jump, false);
-    setPanel(filters, false);
+    setJump(false);
+
     render();
   });
   if (photos.size) {

@@ -7,34 +7,48 @@
   <meta name="theme-color" content="#f6f0e1">
   <meta name="description" content="Фотогалерея свадебного дня Виталия и Дарьи.">
   <title>Фотогалерея — Виталий &amp; Дарья</title>
-  <template id="initial-photo">
+  <template id="initial-photos">
     <a class="photo-link" id="photo-001" data-photo-id="photo-001" href="assets/photos/001.webp" data-pswp-width="1707" data-pswp-height="2560" aria-label="Открыть фотографию — Портрет невесты у окна под фатой">
-      <img width="1707" height="2560" alt="Портрет невесты у окна под фатой" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 800px) 44vw, (max-width: 1000px) and (max-height: 510px) 44vw, min(30vw, 430px)" srcset="assets/thumbs/001-240.webp 240w, assets/thumbs/001.webp 427w" src="assets/thumbs/001.webp">
+      <img width="1707" height="2560" alt="Портрет невесты у окна под фатой" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 600px) 44vw, (max-width: 1000px) and (max-height: 510px) 44vw, 240px" srcset="assets/thumbs/001-240.webp 240w, assets/thumbs/001.webp 427w" src="assets/thumbs/001.webp">
+    </a>
+    <a class="photo-link" id="photo-002" data-photo-id="photo-002" href="assets/photos/002.webp" data-pswp-width="1707" data-pswp-height="2560" aria-label="Открыть фотографию — Невеста сидит у светлой занавески, за её спиной виден жених">
+      <img width="1707" height="2560" alt="Невеста сидит у светлой занавески, за её спиной виден жених" loading="eager" fetchpriority="high" decoding="async" src="assets/thumbs/002.webp">
     </a>
   </template>
   <script>
-    // A folder or frame link has a different first image. Keep the template inert on that route.
-    if (!location.hash && !new URLSearchParams(location.search).has('album')) {
-      const image = document.getElementById('initial-photo').content.querySelector('img');
-      const preload = document.createElement('link');
-      preload.rel = 'preload';
-      preload.as = 'image';
-      preload.imageSizes = image.sizes;
-      preload.imageSrcset = image.srcset;
-      preload.href = image.getAttribute('src');
-      preload.fetchPriority = 'high';
-      document.head.append(preload);
+    // Either member of the opening pair can be the largest element on a phone.
+    const galleryQuery = new URLSearchParams(location.search);
+    const opensPhotoList = !location.hash && !galleryQuery.has('album') && galleryQuery.get('view') !== 'albums';
+    if (opensPhotoList) {
+      for (const image of document.getElementById('initial-photos').content.querySelectorAll('img')) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'image';
+        if (image.srcset) {
+          preload.imageSizes = image.sizes;
+          preload.imageSrcset = image.srcset;
+        }
+        preload.href = image.getAttribute('src');
+        preload.fetchPriority = 'high';
+        document.head.append(preload);
+      }
     }
+    const catalogHint = document.createElement('link');
+    catalogHint.rel = 'preload';
+    catalogHint.as = 'fetch';
+    catalogHint.crossOrigin = 'anonymous';
+    catalogHint.href = 'data/photos.json';
+    catalogHint.fetchPriority = opensPhotoList ? 'low' : 'high';
+    document.head.append(catalogHint);
   </script>
-  <link rel="preload" href="data/photos.json" as="fetch" crossorigin>
   <link rel="preload" href="data/albums.json" as="fetch" crossorigin>
   <link rel="preload" href="data/site.json" as="fetch" crossorigin>
   <link rel="modulepreload" href="assets/js/catalog.js">
+  <link rel="modulepreload" href="assets/js/gallery-layout.js">
   <link rel="modulepreload" href="assets/js/calendar.js">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/gallery.css">
   <script type="module" src="assets/js/nav.js"></script>
   <script type="module" src="assets/js/gallery.js"></script>
@@ -48,7 +62,7 @@
       <nav class="site-nav" id="main-nav" aria-label="Главная навигация">
         <a href="index.html">Главная</a>
         <a href="index.html#film">Фильм</a>
-        <a href="gallery.html" aria-current="page">Фотографии</a>
+        <a href="gallery.html?view=albums" aria-current="page">Фотографии</a>
         <a href="index.html#story">История</a>
         <a href="index.html#videos">Видео</a>
         <a href="index.html#downloads">Скачивание</a>
@@ -62,23 +76,26 @@
       <p class="gallery-dateline">Виталий <i>&amp;</i> Дарья<br><time datetime="2026-09-11">11 сентября 2026</time></p>
     </header>
     <div class="gallery-toolbar">
-      <div class="album-summary"><span id="album-title">Все фотографии</span><span class="count" id="photo-count" aria-live="polite"></span></div>
+      <nav id="gallery-modes" class="gallery-modes" aria-label="Режим галереи">
+        <a id="albums-mode" href="gallery.html?view=albums">Альбомы</a>
+        <a id="photos-mode" href="gallery.html" aria-current="page">Все фотографии</a>
+      </nav>
       <div class="gallery-actions">
-        <button id="album-toggle" type="button" aria-controls="album-filters" aria-expanded="false" disabled>Выбрать альбом</button>
         <button id="jump-toggle" type="button" aria-controls="photo-jump" aria-expanded="false" disabled>Перейти к номеру</button>
       </div>
-      <div id="album-filters" role="group" aria-label="Альбомы" hidden></div>
       <form id="photo-jump" hidden>
         <label for="jump-number">Номер кадра <span>(например, 119 или extra-010)</span></label>
         <div><input id="jump-number" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" required><button type="submit">Перейти</button></div>
         <p id="jump-result" role="status"></p>
       </form>
     </div>
+    <div class="album-summary"><h2 id="album-title" hidden></h2><span class="count" id="photo-count" aria-live="polite"></span></div>
     <p id="gallery-status" role="status" aria-live="polite"></p>
+    <section id="album-index" class="album-index" aria-label="Тематические альбомы" hidden></section>
     <div id="photo-grid" aria-busy="true"></div>
     <script>
-      if (!location.hash && !new URLSearchParams(location.search).has('album')) {
-        document.getElementById('photo-grid').append(document.getElementById('initial-photo').content.cloneNode(true));
+      if (opensPhotoList) {
+        document.getElementById('photo-grid').append(document.getElementById('initial-photos').content.cloneNode(true));
       } else {
         document.getElementById('gallery-status').textContent = 'Загружаем фотографии…';
       }
@@ -92,7 +109,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top"><a class="signature" href="index.html"><span class="monogram">В <i>&amp;</i> Д</span><span class="wordmark" lang="en">Wedding Memories</span></a></div>
-      <div class="footer-bottom"><time datetime="2026-09-11">11 сентября 2026</time><nav aria-label="Навигация в подвале"><a href="index.html#film">Фильм</a><a href="gallery.html">Галерея</a><a href="https://isolone.github.io/Wedding-Invitation/">Свадебное приглашение <span aria-hidden="true">↗</span></a></nav></div>
+      <div class="footer-bottom"><time datetime="2026-09-11">11 сентября 2026</time><nav aria-label="Навигация в подвале"><a href="index.html#film">Фильм</a><a href="gallery.html?view=albums">Галерея</a><a href="https://isolone.github.io/Wedding-Invitation/">Свадебное приглашение <span aria-hidden="true">↗</span></a></nav></div>
     </div>
   </footer>
 </body>

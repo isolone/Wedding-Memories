@@ -31,19 +31,11 @@ async function activePhoto(page, photo) {
 
 async function checkGallery(page, base, data, open, files) {
   await open(page, base + 'gallery.html');
-  const filters = page.locator('#album-filters');
-  const toggle = page.getByRole('button', { name: 'Выбрать альбом' });
+  const albums = page.locator('#albums-mode');
+  const all = page.locator('#photos-mode');
   const cards = page.locator('#photo-grid a.photo-link');
   const count = page.locator('#photo-count');
-  assert.ok(!(await filters.isVisible()));
-  await toggle.focus();
-  await page.keyboard.press('Enter');
-  const all = filters.getByRole('button', { name: /Все фотографии/i });
-  assert.equal(await all.getAttribute('aria-pressed'), 'true');
-  assert.ok(await all.evaluate(button => button === document.activeElement));
-  await page.keyboard.press('Escape');
-  assert.ok(await toggle.evaluate(button => button === document.activeElement));
-  assert.ok(!(await filters.isVisible()));
+  assert.equal(await all.getAttribute('aria-current'),'page');
   assert.match(await count.innerText(), /14/);
   const images = await cards.locator('img').evaluateAll(items => items.map(img => ({
     alt: img.alt, loading: img.loading, ratio: Number(img.getAttribute('width')) / Number(img.getAttribute('height'))
@@ -55,12 +47,12 @@ async function checkGallery(page, base, data, open, files) {
     assert.ok(Math.abs(images[i].ratio - data.photos[i].width / data.photos[i].height) < 0.01);
   }
   for (const album of data.albums) {
-    await toggle.click();
-    const button = filters.getByRole('button', { name: new RegExp(album.title, 'i') });
-    await button.focus();
+    await albums.focus();
     await page.keyboard.press('Enter');
-    assert.ok(!(await filters.isVisible()));
-    assert.ok(await toggle.evaluate(button => button === document.activeElement));
+    const card = page.locator('#album-index').getByRole('link', {name:new RegExp(album.title, 'i')});
+    await card.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('#photo-grid[aria-busy="false"]').waitFor();
     assert.equal(await page.locator('#album-title').innerText(), album.title);
     const expected = data.photos.filter(p => p.albumIds.includes(album.id));
     assert.equal(await cards.count(), expected.length);
@@ -68,8 +60,8 @@ async function checkGallery(page, base, data, open, files) {
     assert.deepEqual(new Set(await cards.evaluateAll(items => items.map(item => item.href))),
       new Set(expected.map(photo => base + photo.src)));
   }
-  await toggle.click();
   await all.click();
+  await page.locator('#photo-grid[aria-busy="false"]').waitFor();
   const opener = cards.first();
   await opener.scrollIntoViewIfNeeded();
   await opener.focus();
@@ -195,6 +187,7 @@ async function checkReleaseGallery(page, base) {
     const opening = await first.locator('img').evaluate(img => new URL(img.currentSrc).pathname);
     assert.ok(opening.endsWith('001-240.webp') || opening.endsWith('/001.webp'));
     assert.equal(requests.filter(path => path === opening).length, 1, 'Opening frame fetched exactly once');
+    assert.equal(requests.filter(path => path.endsWith('/thumbs/002.webp')).length, 1, 'Second opening frame fetched exactly once');
     assert.ok(!requests.some(path => path.includes('photoswipe')), 'Viewer stays deferred');
     const loadedThumbs = requests.filter(url => url.includes('/thumbs/'));
     assert.ok(loadedThumbs.length <= 12, 'Cold visible thumbnails: ' + loadedThumbs.length);
@@ -221,6 +214,7 @@ async function checkReleaseGallery(page, base) {
       await activePhoto(page, photo);
       const viewer = page.getByRole('dialog');
       assert.equal(await viewer.locator('.frame-id').innerText(), id);
+      assert.equal(await viewer.locator('.privacy-note').isVisible(), id === 'photo-036');
       const details = viewer.locator('.pswp__photo-caption details');
       const original = viewer.locator('.pswp__original');
       assert.equal(await original.isVisible(), Boolean(photo.originalUrl));
@@ -248,7 +242,7 @@ async function checkReleaseGallery(page, base) {
     assert.equal(new URL(page.url()).hash, '#photo-119');
     assert.ok(await page.locator('#photo-119').evaluate(el => el === document.activeElement));
     assert.equal(new URL(page.url()).searchParams.get('album'), photos.find(p => p.id === 'photo-119').albumIds[0]);
-    assert.ok(!requests.some(path => /\/001(?:-240)?\.webp$/.test(path)), 'Deep link fetched default portrait');
+    assert.ok(!requests.some(path => /\/00(?:1(?:-240)?|2)\.webp$/.test(path)), 'Deep link fetched default portraits');
     console.log('Gallery', base, 'mobile row y=' + rowY, 'cold thumbs=' + loadedThumbs.length, 'opening=' + opening);
   } finally {
     page.off('request', recordRequest);

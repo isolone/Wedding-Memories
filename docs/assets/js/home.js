@@ -141,17 +141,25 @@ function renderArchive(catalog, { videoCard, videoRecord }) {
     return;
   }
   const videos = catalog.videos.map(row => videoRecord(row)).filter(Boolean);
-  if (!videos.length) {
+  const evening = (Array.isArray(catalog.evening) ? catalog.evening : [])
+    .filter(row => row?.verified === true)
+    .map(row => videoRecord(row))
+    .filter(video => video?.embedUrl);
+  if (!videos.length && !evening.length) {
     showIssue(target, catalog.videos.length ? 'Ссылки на видеозаписи недоступны.' : 'Дополнительных видеозаписей пока нет.');
     return;
   }
   target.replaceChildren();
-  for (const short of [false, true]) {
-    const group = videos.filter(video => video.short === short);
-    if (!group.length) continue;
-    const heading = element('h3', 'video-group-title', short ? 'Короткие моменты' : 'Свадебные видео');
-    const grid = element('div', short ? 'short-video-grid' : 'wedding-video-grid');
-    grid.append(...group.map(video => videoCard(video)));
+  const groups = [
+    { title: 'Свадебные видео', layout: 'wedding-video-grid', recordings: videos.filter(video => !video.short) },
+    { title: 'Свадебный вечер', layout: 'wedding-video-grid', recordings: evening },
+    { title: 'Короткие моменты', layout: 'short-video-grid', recordings: videos.filter(video => video.short) }
+  ];
+  for (const { title, layout, recordings } of groups) {
+    if (!recordings.length) continue;
+    const heading = element('h3', 'video-group-title', title);
+    const grid = element('div', layout);
+    grid.append(...recordings.map(video => videoCard(video)));
     target.append(heading, grid);
   }
 }

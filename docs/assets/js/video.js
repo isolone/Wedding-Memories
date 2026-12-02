@@ -42,7 +42,7 @@ export function videoRecord(row, base = document.baseURI) {
     watchUrl = 'https://rutube.ru/' + path + embed.id + '/' + embed.url.search;
   }
   const durationSeconds = Number.isFinite(row.durationSeconds) && row.durationSeconds > 0 ? row.durationSeconds : null;
-  return { title, short: row.short === true, durationSeconds, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
+  return { title, author: text(row.author), short: row.short === true, durationSeconds, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
 }
 
 function durationLabel(seconds) {
@@ -114,6 +114,7 @@ export function videoCard(video, main = false) {
   const stage = element('div', 'video-stage');
   const details = element('div', 'video-details');
   if (!main) details.append(element('h4', 'video-title', video.title));
+  if (video.author) details.append(element('p', 'video-author', 'Автор — ' + video.author));
   if (video.durationSeconds) {
     const duration = element('time', 'video-duration', durationLabel(video.durationSeconds));
     duration.dateTime = 'PT' + video.durationSeconds + 'S';

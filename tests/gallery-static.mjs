@@ -2,32 +2,37 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 
-test('gallery opening frame and responsive image sources match the released catalogue', async () => {
+test('the opening pair matches the catalog and both thumbnails are discoverable before JSON', async () => {
   const docs = new URL('../docs/', import.meta.url);
   const [html, raw] = await Promise.all(['gallery.html', 'data/photos.json'].map(file =>
     readFile(new URL(file, docs), 'utf8')));
-  const first = JSON.parse(raw)[0];
-  const template = html.match(/<template id="initial-photo">([\s\S]*?)<\/template>/)[1];
-  function attributes(tag) {
-    return Object.fromEntries([...template.match(new RegExp('<' + tag + ' ([^>]+)>'))[1]
+  const photos = JSON.parse(raw);
+  const template = html.match(/<template id="initial-photos">([\s\S]*?)<\/template>/)[1];
+  const anchors = [...template.matchAll(/<a [\s\S]*?<\/a>/g)].map(match => match[0]);
+  assert.equal(anchors.length, 2);
+  function attributes(anchor, tag) {
+    return Object.fromEntries([...anchor.match(new RegExp('<' + tag + ' ([^>]+)>'))[1]
       .matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value.replaceAll('&amp;', '&').replaceAll('&quot;', '"')]));
   }
-  const link = attributes('a');
-  const img = attributes('img');
-  assert.equal(first.id, link.id);
-  assert.equal(link['data-photo-id'], first.id);
-  assert.equal(link['aria-label'], 'Открыть фотографию — ' + first.alt);
-  assert.equal(link.href, first.src);
-  assert.equal(img.alt, first.alt);
-  assert.equal(img.src, first.thumb);
-  for (const axis of ['width', 'height']) {
-    assert.equal(Number(link['data-pswp-' + axis]), first[axis]);
-    assert.equal(Number(img[axis]), first[axis]);
+  for (const [i, anchor] of anchors.entries()) {
+    const photo = photos[i], link = attributes(anchor, 'a'), img = attributes(anchor, 'img');
+    assert.equal(link.id, photo.id);
+    assert.equal(link['data-photo-id'], photo.id);
+    assert.equal(link['aria-label'], 'Открыть фотографию — ' + photo.alt);
+    assert.equal(link.href, photo.src);
+    assert.equal(img.alt, photo.alt);
+    assert.equal(img.src, photo.thumb);
+    assert.equal(img.loading, 'eager');
+    assert.equal(img.fetchpriority, 'high');
+    for (const axis of ['width', 'height']) {
+      assert.equal(Number(link['data-pswp-' + axis]), photo[axis]);
+      assert.equal(Number(img[axis]), photo[axis]);
+    }
   }
-  assert.equal(img.fetchpriority, 'high');
-  const choices = img.srcset.split(',').map(part => part.trim().split(/\s+/));
-  assert.deepEqual(choices.at(-1), [first.thumb, '427w']);
-  assert.ok(img.sizes);
+  const first = attributes(anchors[0], 'img');
+  const choices = first.srcset.split(',').map(part => part.trim().split(/\s+/));
+  assert.deepEqual(choices.at(-1), [photos[0].thumb, '427w']);
+  assert.ok(first.sizes);
   const sizes = await Promise.all(choices.map(async ([file]) => (await stat(new URL(file, docs))).size));
   assert.ok(sizes[0] < sizes.at(-1));
 });
