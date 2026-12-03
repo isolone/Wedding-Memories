@@ -71,10 +71,12 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
   caption.append(description, privacy, details);
   copy.addEventListener('click', async () => {
     const name = filename.textContent;
+    const photoId = currentPhoto()?.id;
     try {
       await navigator.clipboard.writeText(name);
-      if (filename.textContent === name) notice.textContent = 'Имя скопировано';
+      if (currentPhoto()?.id === photoId) notice.textContent = 'Имя скопировано';
     } catch {
+      if (currentPhoto()?.id !== photoId) return;
       const selection = window.getSelection();
       if (selection) {
         const range = document.createRange();
@@ -93,7 +95,6 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
     privacy.hidden = !photo.protected;
     details.open = false;
     details.hidden = !photo.originalName;
-    summary.textContent = photo.originalUrl ? 'Имя файла' : 'Найти оригинал';
     filename.textContent = photo.originalName || '';
     notice.textContent = '';
   });
@@ -206,7 +207,7 @@ function resolveFrame(raw, photos) {
   if (photos.has(value)) return photos.get(value);
   // Links from the original archive added a second "photo-" to every catalogue ID.
   if (value.startsWith('photo-') && photos.has(value.slice(6))) return photos.get(value.slice(6));
-  const parts = /^(?:(photo|extra)-)?(\d{1,3})$/.exec(value);
+  const parts = /^(?:(photo|extra)-)?(\d+)$/.exec(value);
   return parts && photos.get((parts[1] || 'photo') + '-' + parts[2].padStart(3, '0'));
 }
 
@@ -272,15 +273,17 @@ async function start() {
     const all = [...photos.values()];
     for (const [id, title] of albums) {
       const members = all.filter(photo => photo.albumIds.includes(id));
-      const cover = photos.get(covers.get(id)) ?? members[0];
+      const cover = members.find(photo => photo.id === covers.get(id)) ?? members[0];
       const card = element('a', 'album-card');
       card.dataset.albumId = id;
       card.href = 'gallery.html?album=' + encodeURIComponent(id);
       if (cover) {
-        const image = thumbnail(cover, index.childElementCount === 0);
+        const first = index.childElementCount === 0;
+        card.dataset.photoId = cover.id;
+        const image = thumbnail(cover, first, observer && !first);
         image.alt = '';
         card.append(image);
-        if (!index.childElementCount && cover.thumbHeight > cover.thumbWidth) card.classList.add('album-card-lead');
+        if (first && cover.thumbHeight > cover.thumbWidth) card.classList.add('album-card-lead');
       }
       const caption = element('div', 'album-card-caption');
       caption.append(element('h2', '', title), element('span', 'count', counted(members.length, 'кадр', 'кадра', 'кадров')));
@@ -308,7 +311,10 @@ async function start() {
     const showIndex = !selected && !target && url.searchParams.get('view') === 'albums';
     index.hidden = !showIndex;
     grid.hidden = showIndex;
-    if (showIndex) renderAlbumIndex();
+    if (showIndex) {
+      renderAlbumIndex();
+      for (const image of index.querySelectorAll('img:not([src])')) observer?.observe(image.parentElement);
+    }
     for (const [id, active] of [['albums-mode', showIndex || Boolean(selected)], ['photos-mode', !showIndex && !selected]]) {
       const link = byId(id);
       if (active) link.setAttribute('aria-current', 'page');

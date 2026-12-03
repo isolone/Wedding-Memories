@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { access, readdir, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { imageURL, downloadURL } from '../docs/assets/js/catalog.js';
+import { imageURL, downloadURL, photoCatalog } from '../docs/assets/js/catalog.js';
 import { calendarDays } from '../docs/assets/js/calendar.js';
 import { videoRecord } from '../docs/assets/js/video.js';
 
@@ -51,51 +52,163 @@ test('a link-only RUTUBE video keeps its access parameter on the matching player
   assert.equal(new URL(different.watchUrl).search, '');
 });
 
-test('public catalogues contain the approved media and valid references', async () => {
-  const data = async name => JSON.parse(await readFile(new URL('../docs/data/' + name + '.json', import.meta.url), 'utf8'));
-  const [site, albums, photos, events, videos] = await Promise.all(['site','albums','photos','timeline','videos'].map(data));
-  const ids = new Set(photos.map(photo => photo.id));
-  const albumIds = new Set(albums.map(album => album.id));
-  const masked = new Set('036 037 038 039 061 062'.split(' ').map(n => 'photo-' + n));
-  assert.equal(photos.length, 338);
-  assert.equal(ids.size, photos.length);
-  assert.equal(albumIds.size, 7);
-  assert.equal(site.cover.id, 'photo-243');
-  assert.equal(new Set(site.previewPhotoIds).size, 12);
-  for (const id of site.previewPhotoIds) assert.ok(ids.has(id));
+test('document protection suppresses originals even when a catalog supplies them', () => {
+  const values = ['photo-036', 'photo-1000'].map(id => ({
+    id, src: 'assets/photos/001.webp', thumb: 'assets/thumbs/001.webp', width: 10, height: 20,
+    alt: 'Документ закрыт', protected: id === 'photo-1000',
+    originalName: 'Кадр.JPG', originalUrl: 'https://store.example/shared/file.jpg'
+  }));
+  const records = photoCatalog(values, ['store.example'], base);
+  for (const record of records.values()) {
+    assert.equal(record.protected, true);
+    assert.equal(record.originalName, null);
+    assert.equal(record.originalUrl, null);
+  }
+  assert.equal(records.size, 2);
+});
+
+const docs = new URL('../docs/', import.meta.url);
+const data = async name => JSON.parse(await readFile(new URL('data/' + name + '.json', docs), 'utf8'));
+const approved = JSON.parse(await readFile(new URL('./approved-media.json', import.meta.url), 'utf8'));
+const [site, albums, photos, events, videos] = await Promise.all(['site','albums','photos','timeline','videos'].map(data));
+const records = [videos.film, ...videos.videos, ...(videos.evening ?? [])];
+const albumIds = new Set(albums.map(row => row.id));
+const photoById = new Map(photos.map(row => [row.id, row]));
+const originalNames = photos.filter(row => row.originalName).map(row => row.originalName);
+const originalLinks = photos.filter(row => row.originalUrl);
+const requiredProtection = new Set(approved.protectedPhotoIds);
+const catalogPhotoId = /^(photo|extra)-\d{3,}$/;
+const idFromVideo = url => new URL(url).pathname.split('/').filter(Boolean).at(-1);
+
+async function localAsset(file, label) {
+  const url = imageURL(file, base);
+  assert.ok(url, label + ': expected a site-relative image');
+  const relative = decodeURIComponent(new URL(url).pathname.slice('/Wedding-Memories/'.length));
+  const parts = relative.split('/');
+  const name = parts.pop();
+  assert.ok((await readdir(new URL(parts.join('/') + '/', docs))).includes(name), label + ': missing file or wrong case');
+}
+
+test('photo, album, cover, featured and timeline references are structurally valid', async () => {
+  assert.equal(photos.length, photoById.size);
+  assert.equal(albums.length, albumIds.size);
+  const files = { photos: new Set(), thumbs: new Set(Object.keys(approved.gallerySeedThumbs).map(file => file.split('/').at(-1))) };
+  for (const row of photos) {
+    assert.match(row.id, catalogPhotoId);
+    assert.ok(Number.isSafeInteger(row.width) && Number.isSafeInteger(row.height) && row.width > 0 && row.height > 0, row.id);
+    if (row.thumbWidth !== undefined || row.thumbHeight !== undefined) {
+      assert.ok(Number.isSafeInteger(row.thumbWidth) && Number.isSafeInteger(row.thumbHeight) && row.thumbWidth > 0 && row.thumbHeight > 0, row.id);
+    }
+    assert.ok(row.albumIds.length && new Set(row.albumIds).size === row.albumIds.length &&
+      row.albumIds.every(album => albumIds.has(album)), row.id);
+    assert.ok(row.alt.trim() && !/^Свадебная фотография №/.test(row.alt), row.id);
+    assert.ok(row.protected === undefined || row.protected === true || row.protected === false, row.id);
+    for (const [dir, field] of [['photos','src'], ['thumbs','thumb']]) {
+      const prefix = 'assets/' + dir + '/';
+      const basename = row[field].slice(prefix.length);
+      assert.ok(row[field].startsWith(prefix) && /^[a-z0-9-]+\.webp$/.test(basename), row.id);
+      assert.ok(!files[dir].has(basename), 'Repeated image file at ' + row.id);
+      files[dir].add(basename);
+    }
+  }
+  for (const [directory, expected] of Object.entries(files)) {
+    assert.deepEqual(new Set(await readdir(new URL('assets/' + directory + '/', docs))), expected);
+  }
+  for (const album of albums) {
+    assert.match(album.id, /^[a-z0-9-]+$/);
+    assert.ok(album.title.trim() && photoById.get(album.coverPhotoId)?.albumIds.includes(album.id), album.id);
+  }
+  const coverPhoto = photoById.get(site.cover.id);
+  assert.ok(coverPhoto && site.cover.src === coverPhoto.src && site.cover.width === coverPhoto.width &&
+    site.cover.height === coverPhoto.height, 'Cover differs from its photo');
+  assert.equal(site.previewPhotoIds.length, new Set(site.previewPhotoIds).size);
+  for (const id of site.previewPhotoIds) assert.ok(photoById.has(id), id);
+  for (const event of events) assert.ok(photoById.get(event.photoId)?.albumIds.includes(event.albumId), event.title);
+});
+
+test('approved guest folder metadata and individual references are consistent', () => {
   assert.deepEqual(site.allowedDownloadHosts, ['disk.yandex.ru']);
   assert.equal(site.downloads.length, 1);
-  assert.equal(site.downloads[0].url, 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
-  for (const photo of photos) {
-    assert.ok(photo.albumIds.length && photo.albumIds.every(id => albumIds.has(id)));
-    assert.ok(photo.alt.trim() && !/^Свадебная фотография №/.test(photo.alt));
-    if (masked.has(photo.id)) assert.ok(!photo.originalName && !photo.originalUrl);
-    else if (photo.id === 'photo-315') assert.equal(photo.originalName, '320');
-    else assert.match(photo.originalName, /^[^/\\]+\.jpg$/i);
-    for (const file of [photo.thumb, photo.src]) await access(new URL('../docs/' + file, import.meta.url));
+  const folder = site.downloads[0];
+  assert.equal(folder.url, 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
+  assert.ok(Number.isSafeInteger(folder.originalBytes) && folder.originalBytes > 0);
+  assert.equal(originalNames.length, new Set(originalNames).size);
+  for (const row of photos) {
+    if (requiredProtection.has(row.id)) assert.equal(row.protected, true, row.id);
+    if (row.protected || requiredProtection.has(row.id)) {
+      assert.ok(row.originalName === undefined && row.originalUrl === undefined, row.id);
+      continue;
+    }
+    if (row.originalName !== undefined) {
+      assert.match(row.originalName, /^(?!\.{1,2}$)[^\\/:*?"<>|\u0000-\u001f]{1,255}$/u);
+    }
+    if (row.originalUrl !== undefined) {
+      assert.ok(row.originalName, row.id);
+      assert.equal(row.originalUrl, folder.url + '/' + encodeURIComponent(row.originalName), row.id);
+    }
   }
-  assert.equal(new Set(photos.map(p => p.originalName).filter(Boolean)).size,332);
-  for (const [directory, field] of [['photos','src'], ['thumbs','thumb']]) {
-    const expected = new Set(photos.map(photo => photo[field].split('/').pop()));
-    if (directory === 'thumbs') expected.add('001-240.webp');
-    assert.deepEqual(new Set(await readdir(new URL('../docs/assets/' + directory + '/', import.meta.url))), expected);
+});
+
+test('video entries use unique RUTUBE IDs and matched watch and player parameters', async () => {
+  const ids = new Set();
+  for (const row of records) {
+    assert.ok(row.title.trim());
+    const label = row.title;
+    assert.ok(videoRecord(row, base)?.embedUrl, label);
+    const watch = new URL(row.watchUrl);
+    const embed = new URL(row.embedUrl);
+    const id = idFromVideo(row.watchUrl);
+    assert.match(id, /^[0-9a-f]{32}$/);
+    assert.ok(!ids.has(id), 'Video repeated: ' + label);
+    ids.add(id);
+    assert.ok([watch, embed].every(url => url.origin === 'https://rutube.ru' && !url.username && !url.password &&
+      !url.hash && [...url.searchParams].every(([key]) => key === 'p') && url.searchParams.getAll('p').length <= 1), label);
+    assert.ok(['/video/', '/video/private/'].some(prefix => watch.pathname === prefix + id + '/'), label);
+    assert.equal(embed.pathname, '/play/embed/' + id + '/', label);
+    assert.equal(watch.searchParams.get('p'), embed.searchParams.get('p'), label);
+    if (watch.pathname.startsWith('/video/private/')) assert.ok(watch.searchParams.get('p'), label);
+    if (row.verified !== undefined) assert.equal(row.verified, true, label);
+    await localAsset(row.poster, label);
   }
-  for (const photo of photos.filter(p => p.originalUrl)) {
-    assert.equal(photo.originalUrl, site.downloads[0].url + '/' + encodeURIComponent(photo.originalName));
+});
+
+test('approved photographs remain in order with the same files and SHA-256', async () => {
+  const approvedIds = new Set(approved.photos.map(row => row.id));
+  assert.deepEqual(photos.filter(row => approvedIds.has(row.id)).map(row => row.id), [...approvedIds]);
+  const reservedThrough = new Map();
+  for (const id of approvedIds) {
+    const [prefix, serial] = id.split('-');
+    reservedThrough.set(prefix, Math.max(reservedThrough.get(prefix) || 0, Number(serial)));
   }
-  const titles = [videos.film, ...videos.videos].map(row => row.title);
-  assert.equal(new Set(titles).size, titles.length);
-  for (const title of ['Свадебный фильм', 'Свадебный клип', 'Первый свадебный танец',
-    'Мой кумир', 'Любовь объединяет', 'Love Me', 'Утро невесты', 'Невеста и её подруги', 'Свадебная прогулка с друзьями']) {
-    assert.ok(titles.includes(title), 'Missing approved video: ' + title);
+  for (const row of photos) {
+    if (approvedIds.has(row.id)) continue;
+    const [prefix, serial] = row.id.split('-');
+    assert.ok(Number(serial) > reservedThrough.get(prefix), 'Reused archive ID ' + row.id);
   }
-  for (const album of albums) assert.ok(ids.has(album.coverPhotoId));
-  assert.equal(events.length,8);
-  for (const event of events) assert.ok(photos.find(p => p.id === event.photoId).albumIds.includes(event.albumId));
-  for (const video of [videos.film, ...videos.videos]) {
-    assert.ok(videoRecord(video, base)?.embedUrl);
-    await access(new URL('../docs/' + video.poster, import.meta.url));
+  const sha256 = async file => createHash('sha256').update(await readFile(new URL(file, docs))).digest('hex');
+  for (const row of approved.photos) {
+    const current = photoById.get(row.id);
+    assert.equal(current.src, row.src, row.id);
+    assert.equal(current.thumb, row.thumb, row.id);
+    assert.deepEqual(current.albumIds, row.albumIds, row.id);
+    assert.equal(await sha256(row.src), row.srcSha256, row.src);
+    assert.equal(await sha256(row.thumb), row.thumbSha256, row.thumb);
   }
+  for (const [file, hash] of Object.entries(approved.gallerySeedThumbs)) assert.equal(await sha256(file), hash, file);
+  for (const id of approved.albums) assert.ok(albumIds.has(id), id);
+  assert.equal(site.cover.id, approved.cover);
+  assert.deepEqual(site.previewPhotoIds, approved.previewPhotoIds);
+  assert.deepEqual(events.map(event => event.photoId), approved.timeline);
+  const videoIds = new Set(records.map(row => idFromVideo(row.watchUrl)));
+  for (const id of approved.videoIds) assert.ok(videoIds.has(id), 'Previously approved video is missing');
+});
+
+const releaseFile = process.env.WM_RELEASE_MANIFEST;
+test('release counts match its explicitly selected manifest', { skip: !releaseFile }, async () => {
+  const { release, ...counts } = JSON.parse(await readFile(releaseFile, 'utf8'));
+  assert.match(release, /^v\d+\.\d+\.\d+$/);
+  assert.deepEqual(counts, { photos: photos.length, albums: albums.length, originals: originalNames.length,
+    originalLinks: originalLinks.length, videos: records.length, timeline: events.length, featured: site.previewPhotoIds.length });
 });
 
 test('all public pages opt out of indexing', async () => {

@@ -196,7 +196,7 @@ async function checkReleaseGallery(page, base) {
     const toggle = page.locator('#jump-toggle');
     const number = page.locator('#jump-number');
     await toggle.click();
-    await number.fill('999');
+    await number.fill('несуществующий');
     await number.press('Enter');
     assert.match(await page.locator('#jump-result').innerText(), /не найдена/);
     await number.press('Escape');
@@ -243,6 +243,15 @@ async function checkReleaseGallery(page, base) {
     assert.ok(await page.locator('#photo-119').evaluate(el => el === document.activeElement));
     assert.equal(new URL(page.url()).searchParams.get('album'), photos.find(p => p.id === 'photo-119').albumIds[0]);
     assert.ok(!requests.some(path => /\/00(?:1(?:-240)?|2)\.webp$/.test(path)), 'Deep link fetched default portraits');
+    await page.setViewportSize({ width: 390, height: 650 });
+    await page.goto(base + 'gallery.html?view=albums', { waitUntil: 'networkidle' });
+    const covers = page.locator('#album-index .album-card img');
+    const deferred = await covers.evaluateAll(images => images.filter(img => img.getBoundingClientRect().top > innerHeight && !img.hasAttribute('src')).length);
+    assert.ok(deferred > 0, 'Album covers below the mobile viewport must wait for scrolling');
+    const lastCover = covers.last();
+    await lastCover.locator('..').scrollIntoViewIfNeeded();
+    await lastCover.and(page.locator('img[src]')).waitFor();
+    await lastCover.evaluate(img => img.decode());
     console.log('Gallery', base, 'mobile row y=' + rowY, 'cold thumbs=' + loadedThumbs.length, 'opening=' + opening);
   } finally {
     page.off('request', recordRequest);

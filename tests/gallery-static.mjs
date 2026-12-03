@@ -36,15 +36,3 @@ test('the opening pair matches the catalog and both thumbnails are discoverable 
   const sizes = await Promise.all(choices.map(async ([file]) => (await stat(new URL(file, docs))).size));
   assert.ok(sizes[0] < sizes.at(-1));
 });
-
-test('individual original links correspond to verified files in the approved guest folder', async () => {
-  const photos = JSON.parse(await readFile(new URL('../docs/data/photos.json', import.meta.url), 'utf8'));
-  const verified = ['photo-001','photo-144','photo-166','photo-182','photo-214','photo-314','photo-315','extra-001'];
-  const linked = photos.filter(photo => photo.originalUrl);
-  const guestFolder = 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q';
-  assert.deepEqual(new Set(linked.map(photo => photo.id)), new Set(verified));
-  for (const photo of linked) {
-    assert.ok(photo.originalName);
-    assert.equal(photo.originalUrl, guestFolder + '/' + encodeURIComponent(photo.originalName));
-  }
-});

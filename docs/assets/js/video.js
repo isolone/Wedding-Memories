@@ -42,11 +42,12 @@ export function videoRecord(row, base = document.baseURI) {
     watchUrl = 'https://rutube.ru/' + path + embed.id + '/' + embed.url.search;
   }
   const durationSeconds = Number.isFinite(row.durationSeconds) && row.durationSeconds > 0 ? row.durationSeconds : null;
-  return { title, author: text(row.author), short: row.short === true, durationSeconds, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
+  return { title, author: text(row.author), short: row.short === true, durationSeconds,
+    clockDuration: row.clockDuration === true, poster: imageURL(row.poster, base), embedUrl: embed?.url.href, watchUrl };
 }
 
-function durationLabel(seconds) {
-  if (seconds < 60) return seconds.toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' с';
+function durationLabel(seconds, clockDuration) {
+  if (seconds < 60 && !clockDuration) return seconds.toLocaleString('ru-RU', { maximumFractionDigits: 1 }) + ' с';
   const rounded = Math.round(seconds);
   const hours = Math.floor(rounded / 3600);
   const minutes = Math.floor(rounded / 60) % 60;
@@ -56,17 +57,19 @@ function durationLabel(seconds) {
 let activePlayer;
 
 function launchPlayer(video, card, play, alternate) {
-  activePlayer?.close();
+  activePlayer?.(false);
   const dialog = element('dialog', 'video-dialog');
   dialog.setAttribute('aria-label', video.title + ' — видеоплеер');
   const controls = element('div', 'player-controls');
   const close = element('button', 'video-close', 'Закрыть плеер');
   close.type = 'button';
   close.autofocus = true;
+  const retry = element('button', 'video-retry', 'Повторить запуск');
+  retry.type = 'button';
   const loading = element('p', 'player-loading', 'Загружаем плеер RUTUBE…');
   loading.setAttribute('role', 'status');
   const stage = element('div', 'player-screen');
-  controls.append(close, alternate.cloneNode(true));
+  controls.append(close, retry, alternate.cloneNode(true));
   dialog.append(controls, stage, loading);
   card.append(dialog);
   dialog.showModal();
@@ -77,35 +80,75 @@ function launchPlayer(video, card, play, alternate) {
     alternate.focus();
     return;
   }
-  activePlayer = dialog;
   document.documentElement.classList.add('player-open');
 
-  const frame = element('iframe');
-  frame.title = video.title + ' — RUTUBE';
-  frame.allow = 'autoplay; clipboard-write; picture-in-picture';
-  frame.allowFullscreen = true;
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
   const source = new URL(video.embedUrl);
   source.searchParams.set('autoplay', 'true');
-  frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
-  frame.src = source.href;
-  stage.append(frame);
+  const hint = 'Если видео не началось, повторите запуск или откройте его на RUTUBE.';
+  let frame;
+  let timer;
+
+  function showOffline() {
+    loading.textContent = 'Соединение потеряно. После восстановления сети повторите запуск.';
+  }
+
+  function start() {
+    clearTimeout(timer);
+    const next = element('iframe');
+    next.title = video.title + ' — RUTUBE';
+    next.allow = 'autoplay; clipboard-write; picture-in-picture';
+    next.allowFullscreen = true;
+    next.referrerPolicy = 'strict-origin-when-cross-origin';
+    next.addEventListener('load', () => {
+      if (frame !== next || !dialog.open) return;
+      clearTimeout(timer);
+      // The provider may have loaded a playback page or an error document.
+      if (navigator.onLine) loading.textContent = hint;
+    }, { once: true });
+    frame = next;
+    if (navigator.onLine) loading.textContent = 'Загружаем плеер RUTUBE…';
+    else showOffline();
+    next.src = source.href;
+    stage.replaceChildren(next);
+    timer = setTimeout(() => {
+      if (navigator.onLine) loading.textContent = 'Плеер загружается дольше обычного. ' + hint;
+    }, 8000);
+  }
+
+  function showRestored() {
+    loading.textContent = 'Соединение восстановлено. ' + hint;
+  }
 
   const resize = new ResizeObserver(() => {
-    if (dialog.open && stage.clientWidth < 320) dialog.close();
+    if (dialog.open && stage.clientWidth < 320) stop();
   });
   resize.observe(stage);
-  close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => {
+  window.addEventListener('offline', showOffline);
+  window.addEventListener('online', showRestored);
+  close.addEventListener('click', () => stop());
+  retry.addEventListener('click', start);
+  function stop(restoreFocus = true) {
+    if (activePlayer !== stop) return;
+    activePlayer = null;
+    clearTimeout(timer);
+    window.removeEventListener('offline', showOffline);
+    window.removeEventListener('online', showRestored);
     resize.disconnect();
-    frame.remove();
+    frame?.remove();
+    if (dialog.open) dialog.close();
     dialog.remove();
-    if (activePlayer === dialog) {
-      activePlayer = null;
-      document.documentElement.classList.remove('player-open');
-      (play.hidden ? alternate : play).focus({ preventScroll: true });
+    document.documentElement.classList.remove('player-open');
+    if (restoreFocus) {
+      (getComputedStyle(play).display === 'none' ? alternate : play).focus({ preventScroll: true });
     }
-  }, { once: true });
+  }
+  activePlayer = stop;
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    stop();
+  });
+  dialog.addEventListener('close', () => stop(), { once: true });
+  start();
 }
 
 export function videoCard(video, main = false) {
@@ -116,7 +159,7 @@ export function videoCard(video, main = false) {
   if (!main) details.append(element('h4', 'video-title', video.title));
   if (video.author) details.append(element('p', 'video-author', 'Автор — ' + video.author));
   if (video.durationSeconds) {
-    const duration = element('time', 'video-duration', durationLabel(video.durationSeconds));
+    const duration = element('time', 'video-duration', durationLabel(video.durationSeconds, video.clockDuration));
     duration.dateTime = 'PT' + video.durationSeconds + 'S';
     duration.setAttribute('aria-label', 'Длительность ' + duration.textContent);
     details.append(duration);

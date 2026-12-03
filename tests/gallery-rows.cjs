@@ -6,8 +6,11 @@ const { serve } = require('./host.cjs');
 const photos = require('../docs/data/photos.json');
 const albums = require('../docs/data/albums.json');
 
-const viewports = [[320,690],[360,800],[390,844],[430,900],[768,960],[844,390],[1024,768],
-  [1280,800],[1440,900],[1920,1080],[2560,1440]];
+const viewports = [
+  ...[320,360,375,390,414,430,560,561,600,710,760,761,768,1024,1280,1440,1920,2560]
+    .map(width => [width, width <= 768 ? 844 : 900]),
+  [667,375], [844,390]
+];
 
 async function checkOpeningPair(page, base) {
   let release;
@@ -26,7 +29,7 @@ async function checkOpeningPair(page, base) {
       window.openingFrames = [...document.querySelectorAll('#photo-grid a')];
       return window.openingFrames.map(a => ({id:a.id,y:a.getBoundingClientRect().y}));
     });
-    assert.deepEqual(opening.map(item => item.id), ['photo-001','photo-002']);
+    assert.deepEqual(opening.map(item => item.id), photos.slice(0,2).map(row => row.id));
     release();
     await page.locator('#photo-grid[aria-busy="false"]').waitFor();
     const settled = await page.evaluate(() => window.openingFrames.map(a => ({
@@ -105,18 +108,22 @@ async function run(browser, base) {
     await page.goto(base + 'gallery.html?view=albums');
     const cards = page.locator('#album-index .album-card');
     await cards.first().waitFor();
-    assert.equal(await cards.count(),7);
+    assert.equal(await cards.count(),albums.length);
     for (const [i,album] of albums.entries()) {
       const card = cards.nth(i), cover = photos.find(p => p.id === album.coverPhotoId);
       assert.equal(await card.getAttribute('data-album-id'),album.id);
-      assert.equal(await card.locator('img').getAttribute('src'),base + cover.thumb);
+      await card.scrollIntoViewIfNeeded();
+      const image = card.locator('img[src]');
+      await image.waitFor();
+      assert.equal(await image.getAttribute('src'),base + cover.thumb);
       assert.equal(await card.locator('h2').innerText(),album.title);
       assert.equal(parseInt(await card.locator('.count').innerText(),10),photos.filter(p => p.albumIds.includes(album.id)).length);
     }
     await page.goto(base + 'gallery.html#photo-119');
     await page.waitForFunction(() => document.activeElement?.id === 'photo-119');
     assert.equal(new URL(page.url()).searchParams.get('album'),photos.find(p => p.id === 'photo-119').albumIds[0]);
-    for (const id of ['photo-036','photo-037','photo-038','photo-039','photo-061','photo-062']) {
+    const protectedIds = photos.filter(row => row.protected).map(row => row.id);
+    for (const id of protectedIds) {
       await page.goto(base + 'gallery.html#' + id);
       const link = page.locator('#' + id), item = photos.find(p => p.id === id);
       await link.focus();
@@ -131,7 +138,9 @@ async function run(browser, base) {
       await page.locator('.pswp').waitFor({state:'detached'});
     }
     assert.deepEqual(faults,[]);
-    console.log(JSON.stringify({layouts:8*viewports.length,albums:7,protectedFrames:6,summary},null,2));
+    console.log(JSON.stringify({
+      layouts:(1+albums.length)*viewports.length, albums:albums.length, protectedFrames:protectedIds.length, summary
+    },null,2));
   } finally { await page.close(); }
 }
 

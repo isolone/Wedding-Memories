@@ -2,6 +2,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { serve } = require('./host.cjs');
+const photos = require('../docs/data/photos.json');
 
 async function run(browser, base) {
   const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
@@ -40,7 +41,7 @@ async function run(browser, base) {
     await page.goto(events[2]);
     await page.waitForFunction(()=>document.querySelector('#photo-grid [data-photo-id="photo-119"]'));
     await page.goto(base+'gallery.html');
-    await page.waitForFunction(()=>document.querySelectorAll('#photo-grid a').length===338);
+    await page.waitForFunction(count => document.querySelectorAll('#photo-grid a').length === count, photos.length);
     for (const width of [320,360,390,430,768,1024,1280,1440,1920,2560,844]) {
       await page.setViewportSize({width,height:width===844?390:844});
       const boxes=await page.locator('#photo-grid a').evaluateAll(as=>as.slice(0,3).map(a=>{const r=a.getBoundingClientRect();return [a.dataset.photoId,r.x,r.y]}));

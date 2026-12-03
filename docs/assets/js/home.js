@@ -1,5 +1,5 @@
 import {
-  albumCatalog, element, imageURL, downloadURL, isRecord, photoCatalog, readCatalog,
+  albumCatalog, counted, element, imageURL, downloadURL, isRecord, photoCatalog, readCatalog,
   setOriginalLink, showIssue, text, thumbnail, validSize
 } from './catalog.js';
 import { setWeddingDates, startCounter } from './calendar.js';
@@ -35,18 +35,24 @@ function renderSite(site) {
   }
 }
 
-function renderDownloads(site) {
+function renderDownloads(site, photos) {
   const target = byId('downloads-content');
   if (!Array.isArray(site?.downloads)) {
     showIssue(target, 'Не удалось загрузить список материалов для скачивания.');
     return;
   }
+  const originalCount = photos && new Set([...photos.values()].map(photo => photo.originalName).filter(Boolean)).size;
   const list = element('ul', 'download-list');
   for (const row of site.downloads) {
     const url = downloadURL(row?.url, site.allowedDownloadHosts);
     if (!url || !text(row?.title)) continue;
     const item = element('li');
-    if (text(row.summary)) item.append(element('p', 'download-summary', text(row.summary)));
+    const hasGuestTotals = validSize(originalCount) && validSize(row.originalBytes);
+    const summary = hasGuestTotals
+      ? counted(originalCount, 'оригинал', 'оригинала', 'оригиналов') + ' · ' +
+        new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(row.originalBytes / 1e9) + ' ГБ · Яндекс Диск'
+      : text(row.summary);
+    if (summary) item.append(element('p', 'download-summary', summary));
     if (text(row.note)) item.append(element('p', 'download-note', text(row.note)));
     const link = element('a', 'download-link', text(row.title));
     setOriginalLink(link, url);
@@ -165,11 +171,7 @@ function renderArchive(catalog, { videoCard, videoRecord }) {
 }
 
 const siteReady = readCatalog('site', isRecord);
-siteReady.then(site => {
-  renderSite(site);
-  renderDownloads(site);
-  byId('downloads-content').removeAttribute('aria-busy');
-});
+siteReady.then(renderSite);
 
 let photosReady, videosReady;
 function loadPhotos() {
@@ -206,6 +208,11 @@ function onApproach(id, render) {
 
 onApproach('film-content', async () => renderFilm(...await loadVideos()));
 onApproach('videos-content', async () => renderArchive(...await loadVideos()));
+onApproach('downloads-content', async () => {
+  const site = await siteReady;
+  const hasGuestTotals = Array.isArray(site?.downloads) && site.downloads.some(row => validSize(row?.originalBytes));
+  renderDownloads(site, hasGuestTotals ? await loadPhotos() : null);
+});
 onApproach('preview-content', async () => {
   const [site, photos] = await Promise.all([siteReady, loadPhotos()]);
   renderPreview(site, photos);

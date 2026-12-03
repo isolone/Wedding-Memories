@@ -9,6 +9,16 @@
   },
   "videos": [
     {
+      "title": "Wedding Story",
+      "short": true,
+      "durationSeconds": 54.767,
+      "clockDuration": true,
+      "poster": "assets/images/video/wedding-story.webp",
+      "watchUrl": "https://rutube.ru/video/private/857e6fef108a4530640ee66823eb8a0b/?p=oYvlELyz2v5tYlXrF5d7Sw",
+      "embedUrl": "https://rutube.ru/play/embed/857e6fef108a4530640ee66823eb8a0b/?p=oYvlELyz2v5tYlXrF5d7Sw",
+      "verified": true
+    },
+    {
       "watchUrl": "https://rutube.ru/video/private/dce3791858a8c4f4d45240bd0546f831/?p=YX0tUQ8MTLNOIbKh6Q9R7A",
       "embedUrl": "https://rutube.ru/play/embed/dce3791858a8c4f4d45240bd0546f831/?p=YX0tUQ8MTLNOIbKh6Q9R7A",
       "title": "Свадебный клип",
@@ -73,5 +83,36 @@
       "durationSeconds": 10.267
     }
   ],
-  "evening": []
+  "evening": [
+    {
+      "title": "Танцы и весёлые моменты",
+      "author": "Анна Якимович",
+      "watchUrl": "https://rutube.ru/video/private/3fb3e005f19125161bdd66b8985c39c0/?p=mZT1T5McjzS7oTis7Iu8PA",
+      "embedUrl": "https://rutube.ru/play/embed/3fb3e005f19125161bdd66b8985c39c0/?p=mZT1T5McjzS7oTis7Iu8PA",
+      "poster": "assets/images/video/evening-1.webp",
+      "durationSeconds": 54,
+      "clockDuration": true,
+      "verified": true
+    },
+    {
+      "title": "Моменты свадебного вечера",
+      "author": "Анна Якимович",
+      "watchUrl": "https://rutube.ru/video/private/838eb812f45fe3f0e58c2b6562efea92/?p=OgAxZuLDIunIuCE41YGBFA",
+      "embedUrl": "https://rutube.ru/play/embed/838eb812f45fe3f0e58c2b6562efea92/?p=OgAxZuLDIunIuCE41YGBFA",
+      "poster": "assets/images/video/evening-2.webp",
+      "durationSeconds": 25.567,
+      "clockDuration": true,
+      "verified": true
+    },
+    {
+      "title": "Свадебный вечер глазами ведущей",
+      "author": "Анна Якимович",
+      "watchUrl": "https://rutube.ru/video/private/53bf49ed560528a152436426dc4c50fe/?p=EQExeTBhKhfxgUmvaPPsvQ",
+      "embedUrl": "https://rutube.ru/play/embed/53bf49ed560528a152436426dc4c50fe/?p=EQExeTBhKhfxgUmvaPPsvQ",
+      "poster": "assets/images/video/evening-3.webp",
+      "durationSeconds": 254.2,
+      "clockDuration": true,
+      "verified": true
+    }
+  ]
 }

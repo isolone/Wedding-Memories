@@ -117,8 +117,8 @@ async function suite(browser, channel, server, prefix, data, files) {
     const failures = [], observedRequests = [];
     // An endpoint injected by local security software can be identified explicitly by the operator.
     // Keep blocking it like all third-party traffic, without attributing its error to the site.
-    const environmentOrigin = process.env.WM_TEST_INJECTED_ORIGIN;
-    const injected = url => environmentOrigin && url.startsWith(environmentOrigin + '/');
+    const environmentOrigins = (process.env.WM_TEST_INJECTED_ORIGIN || '').split(',').map(origin => origin.trim()).filter(Boolean);
+    const injected = url => environmentOrigins.some(origin => url.startsWith(origin + '/'));
     const catalog = options.catalog || {};
     const failuresAllowed = options.faults || {};
     // RUTUBE documents autoplay=true after explicit user activation. Intercept exact URLs only.
@@ -298,6 +298,7 @@ async function suite(browser, channel, server, prefix, data, files) {
     assert.equal(await story.locator('img').count(), 1);
     const album = new URL(await story.locator('a').first().getAttribute('href'), base);
     assert.equal(album.searchParams.get('album'), 'line');
+    await visitSection(page, '#downloads');
     const downloads = page.locator('#downloads-content a');
     assert.equal(await downloads.count(), 2);
     const external = downloads.locator('xpath=self::a[starts-with(@href,"https:")]');
@@ -306,6 +307,18 @@ async function suite(browser, channel, server, prefix, data, files) {
     await story.locator('a').first().click();
     await page.waitForLoadState('networkidle');
     assert.equal(await page.locator('#photo-grid .photo-link').count(), 5);
+  });
+  const guestFolder = { ...data.site.downloads[1], originalBytes: 1000000000 };
+  const guestPhotos = data.photos.map((photo, index) => index < 3
+    ? { ...photo, originalName: 'Кадр ' + index + '.JPG', protected: index === 2 }
+    : photo);
+  const guestSite = { ...data.site, downloads: [guestFolder] };
+  await scenario('Guest original count follows the photo catalogue', {
+    catalog: { ...data, site: guestSite, photos: guestPhotos }
+  }, async page => {
+    await open(page, base);
+    await visitSection(page, '#downloads');
+    assert.match(await page.locator('#downloads-content').innerText(), /2 оригинала · 1 ГБ/);
   });
   const cover = data.photos[1];
   const coverSite = { ...data.site, cover: { src: cover.src, alt: cover.alt, width: cover.width, height: cover.height } };

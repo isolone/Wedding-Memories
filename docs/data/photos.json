@@ -9,8 +9,7 @@
     "albumIds": [
       "portraits-details"
     ],
-    "originalName": "1.jpg",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/1.jpg"
+    "originalName": "1.jpg"
   },
   {
     "id": "photo-002",
@@ -369,7 +368,8 @@
     "alt": "Жених склоняется над белой стойкой, рядом стоит невеста с букетом",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "protected": true
   },
   {
     "id": "photo-037",
@@ -380,7 +380,8 @@
     "alt": "Чёрно-белый кадр: жених и невеста наклонили головы над стойкой в зале",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "protected": true
   },
   {
     "id": "photo-038",
@@ -391,7 +392,8 @@
     "alt": "Невеста наклоняется к белой стойке, жених стоит у неё за плечом",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "protected": true
   },
   {
     "id": "photo-039",
@@ -402,7 +404,8 @@
     "alt": "Невеста с букетом склоняется над стойкой на фоне флагов",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "protected": true
   },
   {
     "id": "photo-040",
@@ -667,7 +670,8 @@
     "alt": "Молодожёны позируют у витража с документом, его содержимое закрыто",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "protected": true
   },
   {
     "id": "photo-062",
@@ -680,7 +684,8 @@
     "alt": "Чёрно-белый портрет молодожёнов у витража с закрытым документом в руках",
     "albumIds": [
       "registration"
-    ]
+    ],
+    "protected": true
   },
   {
     "id": "photo-063",
@@ -1568,8 +1573,7 @@
     "albumIds": [
       "couple-walk"
     ],
-    "originalName": "148.JPG",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/148.JPG"
+    "originalName": "148.JPG"
   },
   {
     "id": "photo-145",
@@ -1833,8 +1837,7 @@
     "albumIds": [
       "couple-walk"
     ],
-    "originalName": "170.JPG",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/170.JPG"
+    "originalName": "170.JPG"
   },
   {
     "id": "photo-167",
@@ -2026,8 +2029,7 @@
     "albumIds": [
       "guests-walk"
     ],
-    "originalName": "186.JPG",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/186.JPG"
+    "originalName": "186.JPG"
   },
   {
     "id": "photo-183",
@@ -2411,8 +2413,7 @@
     "albumIds": [
       "guests-walk"
     ],
-    "originalName": "219.JPG",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/219.JPG"
+    "originalName": "219.JPG"
   },
   {
     "id": "photo-215",
@@ -3612,8 +3613,7 @@
     "albumIds": [
       "park-portraits"
     ],
-    "originalName": "319.JPG",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/319.JPG"
+    "originalName": "319.JPG"
   },
   {
     "id": "photo-315",
@@ -3625,8 +3625,7 @@
     "albumIds": [
       "park-portraits"
     ],
-    "originalName": "320",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/320"
+    "originalName": "320"
   },
   {
     "id": "photo-316",
@@ -3902,8 +3901,7 @@
     ],
     "width": 2560,
     "height": 1707,
-    "originalName": "1.JPG",
-    "originalUrl": "https://disk.yandex.ru/d/r5fUaxpLxL5I6Q/1.JPG"
+    "originalName": "1.JPG"
   },
   {
     "id": "extra-003",
