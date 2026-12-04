@@ -51,6 +51,11 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
   const details = element('details');
   const privacy = element('p', 'privacy-note', 'Персональные сведения на документе закрыты.');
   privacy.hidden = true;
+  const webDownload = element('a', '', 'Скачать веб-версию');
+  const webActions = element('div', 'original-actions');
+  webActions.hidden = true;
+  webActions.append(webDownload);
+  const publicPhotos = new URL('assets/photos/', document.baseURI).href;
   const summary = element('summary', '', 'Найти оригинал');
   const filename = element('span', 'original-name');
   const copy = element('button', '', 'Скопировать имя');
@@ -68,7 +73,8 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
   }
   actions.append(notice);
   details.append(summary, actions);
-  caption.append(description, privacy, details);
+  if (folder) details.append(element('p', '', 'Яндекс Диск может попросить войти в Яндекс ID.'));
+  caption.append(description, privacy, webActions, details);
   copy.addEventListener('click', async () => {
     const name = filename.textContent;
     const photoId = currentPhoto()?.id;
@@ -92,6 +98,14 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
     if (!photo) return;
     updateFrameUrl(photo.id);
     description.replaceChildren(element('span', 'frame-id', photo.id), ' · ', photo.alt);
+    webActions.hidden = !photo.src.startsWith(publicPhotos) || !photo.src.endsWith('.webp');
+    if (webActions.hidden) {
+      webDownload.removeAttribute('href');
+      webDownload.removeAttribute('download');
+    } else {
+      webDownload.href = photo.src;
+      webDownload.download = photo.id + '.webp';
+    }
     privacy.hidden = !photo.protected;
     details.open = false;
     details.hidden = !photo.originalName;

@@ -1,8 +1,50 @@
 'use strict';
 const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const { readFile } = require('node:fs/promises');
 const { chromium } = require('playwright');
 const { serve } = require('./host.cjs');
 const photos = require('../docs/data/photos.json');
+const approved = require('./approved-media.json');
+
+async function checkWebDownloads(browser, base) {
+  for (const [width, height] of [[1440, 900], [390, 844], [844, 390]]) {
+    const mobile = width !== 1440;
+    const page = await browser.newPage({
+      viewport: { width, height },
+      isMobile: mobile, hasTouch: mobile, acceptDownloads: true, reducedMotion: 'reduce'
+    });
+    try {
+      for (const id of ['photo-001', ...approved.protectedPhotoIds]) {
+        await page.goto(base + 'gallery.html#' + id);
+        const tile = page.locator('#' + id);
+        await tile.click();
+        const viewer = page.getByRole('dialog');
+        for (const currentId of id === 'photo-001' ? [id, 'photo-002'] : [id]) {
+          if (currentId !== id) await page.keyboard.press('ArrowRight');
+          await viewer.locator('.frame-id').filter({ hasText: currentId }).waitFor();
+          const record = approved.photos.find(photo => photo.id === currentId);
+          const link = viewer.getByRole('link', { name: 'Скачать веб-версию' });
+          await link.waitFor({ timeout: 5000 });
+          assert.equal(await link.getAttribute('href'), base + record.src);
+          const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+          assert.equal(download.suggestedFilename(), currentId + '.webp');
+          const bytes = await readFile(await download.path());
+          assert.equal(createHash('sha256').update(bytes).digest('hex'), record.srcSha256, currentId);
+        }
+        const details = viewer.locator('.pswp__photo-caption details');
+        if (approved.protectedPhotoIds.includes(id)) {
+          assert.ok(!await details.isVisible());
+          assert.ok(!await viewer.locator('.pswp__original').isVisible());
+        } else {
+          await details.locator('summary').click();
+          assert.match(await details.innerText(), /может попросить войти в Яндекс ID/i);
+        }
+      }
+      console.log('PASS WebP downloads:', width + '×' + height, base);
+    } finally { await page.close(); }
+  }
+}
 
 async function run(browser, base) {
   const page = await browser.newPage({ reducedMotion: 'reduce', viewport: { width: 390, height: 844 } });
@@ -26,6 +68,7 @@ async function run(browser, base) {
       assert.ok(u.searchParams.get('album') && u.hash);
     }
     assert.equal(await page.locator('#downloads-content a').first().getAttribute('href'), 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
+    assert.match(await page.locator('#downloads-content').innerText(), /может попросить войти в Яндекс ID/i);
     const play = page.locator('#film .video-play');
     for (const width of [320,360,390,430,560,561,600,710,760,761,768,1024,1280,1440,1920,2560,844]) {
       await page.setViewportSize({width,height:width===844?390:900});
@@ -60,7 +103,11 @@ async function run(browser, base) {
   try {
     for(const prefix of ['/','/Wedding-Memories/']){
       const server=await serve(prefix);
-      try {await run(browser,server.base);console.log('PASS',prefix);} finally {await server.close();}
+      try {
+        await checkWebDownloads(browser, server.base);
+        await run(browser,server.base);
+        console.log('PASS',prefix);
+      } finally {await server.close();}
     }
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
