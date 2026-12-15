@@ -201,7 +201,12 @@ async function checkReleaseGallery(page, base) {
     assert.match(await page.locator('#jump-result').innerText(), /не найдена/);
     await number.press('Escape');
     assert.ok(await toggle.evaluate(el => el === document.activeElement));
-    for (const [value, id] of [['119', 'photo-119'], ['EXTRA-010', 'extra-010'], ['photo-315', 'photo-315'], ['036', 'photo-036']]) {
+    // The previously masked documents were subsequently removed from the public set.
+    for (const code of ['036', '037', '038', '039', '061', '062']) {
+      assert.ok(!photos.some(row => row.id === 'photo-' + code));
+      assert.equal(await page.locator('#photo-' + code).count(), 0);
+    }
+    for (const [value, id] of [['119', 'photo-119'], ['EXTRA-010', 'extra-010'], ['photo-315', 'photo-315'], ['1757', 'photo-1757']]) {
       const photo = photos.find(row => row.id === id);
       await toggle.click();
       await number.fill(value);
@@ -214,7 +219,7 @@ async function checkReleaseGallery(page, base) {
       await activePhoto(page, photo);
       const viewer = page.getByRole('dialog');
       assert.equal(await viewer.locator('.frame-id').innerText(), id);
-      assert.equal(await viewer.locator('.privacy-note').isVisible(), id === 'photo-036');
+      assert.equal(await viewer.locator('.privacy-note').isVisible(), Boolean(photo.protected));
       const details = viewer.locator('.pswp__photo-caption details');
       const original = viewer.locator('.pswp__original');
       assert.equal(await original.isVisible(), Boolean(photo.originalUrl));

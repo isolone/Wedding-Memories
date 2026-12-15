@@ -31,7 +31,7 @@ test('the opening pair matches the catalog and both thumbnails are discoverable 
   }
   const first = attributes(anchors[0], 'img');
   const choices = first.srcset.split(',').map(part => part.trim().split(/\s+/));
-  assert.deepEqual(choices.at(-1), [photos[0].thumb, '427w']);
+  assert.deepEqual(choices.at(-1), [photos[0].thumb, photos[0].thumbWidth + 'w']);
   assert.ok(first.sizes);
   const sizes = await Promise.all(choices.map(async ([file]) => (await stat(new URL(file, docs))).size));
   assert.ok(sizes[0] < sizes.at(-1));

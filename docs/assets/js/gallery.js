@@ -103,7 +103,9 @@ function viewerCaption(caption, pswp, currentPhoto, folder) {
       webDownload.removeAttribute('href');
       webDownload.removeAttribute('download');
     } else {
-      webDownload.href = photo.src;
+      webDownload.href = photo.large || photo.src;
+      const pixels = Math.max(photo.largeWidth, photo.largeHeight);
+      webDownload.textContent = pixels === 3840 ? 'Скачать 4K' : 'Скачать · ' + pixels + ' px';
       webDownload.download = photo.id + '.webp';
     }
     privacy.hidden = !photo.protected;
@@ -128,6 +130,7 @@ async function enableViewer(photos, folder) {
   }
   const viewer = new PhotoSwipeLightbox({
     gallery: grid, children: 'a.photo-link', pswpModule: PhotoSwipe,
+    secondaryZoomLevel: 1,
     closeTitle: 'Закрыть просмотр', zoomTitle: 'Изменить масштаб',
     arrowPrevTitle: 'Предыдущая фотография', arrowNextTitle: 'Следующая фотография',
     errorMsg: 'Не удалось загрузить фотографию.', indexIndicatorSep: ' из ',
@@ -143,6 +146,12 @@ async function enableViewer(photos, folder) {
   viewer.addFilter('domItemData', (item, node) => {
     item.alt = photos.get(node.dataset.photoId)?.alt || '';
     return item;
+  });
+  viewer.addFilter('srcsetSizesWidth', (width, content) => {
+    const photo = photos.get(content.data.element?.dataset.photoId);
+    if (!photo?.large || width > window.innerWidth || window.innerWidth > 600) return width;
+    // Keep the fitted view light on high-density phones. Zoom can request the full file.
+    return Math.min(width, Math.floor(photo.width / (window.devicePixelRatio || 1)));
   });
   viewer.on('afterInit', () => {
     viewer.pswp.element.setAttribute('aria-label', 'Просмотр фотографий');
@@ -225,13 +234,21 @@ function resolveFrame(raw, photos) {
   return parts && photos.get((parts[1] || 'photo') + '-' + parts[2].padStart(3, '0'));
 }
 
+function setViewerSize(link, photo) {
+  link.dataset.pswpWidth = photo.largeWidth;
+  link.dataset.pswpHeight = photo.largeHeight;
+  // PhotoSwipe adjusts sizes as the visitor zooms in.
+  if (photo.large) {
+    link.dataset.pswpSrcset = photo.src + ' ' + photo.width + 'w, ' + photo.large + ' ' + photo.largeWidth + 'w';
+  }
+}
+
 function photoLink(photo, priority, observer) {
   const link = element('a', 'photo-link');
   link.id = photo.id;
   link.href = photo.src;
   link.dataset.photoId = photo.id;
-  link.dataset.pswpWidth = photo.width;
-  link.dataset.pswpHeight = photo.height;
+  setViewerSize(link, photo);
   link.style.aspectRatio = photo.thumbWidth + ' / ' + photo.thumbHeight;
   link.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);
   const image = thumbnail(photo, priority, true);
@@ -346,6 +363,7 @@ async function start() {
       if (keepOpening && i < openingLinks.length) {
         // Keep already painted nodes in place while the rest of the catalog is attached.
         const link = openingLinks[i];
+        setViewerSize(link, photo);
         const image = link.querySelector('img');
         image.alt = photo.alt;
         link.setAttribute('aria-label', 'Открыть фотографию — ' + photo.alt);

@@ -56,11 +56,13 @@ test('document protection suppresses originals even when a catalog supplies them
   const values = ['photo-036', 'photo-1000'].map(id => ({
     id, src: 'assets/photos/001.webp', thumb: 'assets/thumbs/001.webp', width: 10, height: 20,
     alt: 'Документ закрыт', protected: id === 'photo-1000',
+    large: 'assets/large/001.webp', largeWidth: 100, largeHeight: 200,
     originalName: 'Кадр.JPG', originalUrl: 'https://store.example/shared/file.jpg'
   }));
   const records = photoCatalog(values, ['store.example'], base);
   for (const record of records.values()) {
     assert.equal(record.protected, true);
+    assert.equal(record.large, null);
     assert.equal(record.originalName, null);
     assert.equal(record.originalUrl, null);
   }
@@ -93,6 +95,7 @@ test('photo, album, cover, featured and timeline references are structurally val
   assert.equal(photos.length, photoById.size);
   assert.equal(albums.length, albumIds.size);
   const files = { photos: new Set(), thumbs: new Set(Object.keys(approved.gallerySeedThumbs).map(file => file.split('/').at(-1))) };
+  files.large = new Set();
   for (const row of photos) {
     assert.match(row.id, catalogPhotoId);
     assert.ok(Number.isSafeInteger(row.width) && Number.isSafeInteger(row.height) && row.width > 0 && row.height > 0, row.id);
@@ -103,7 +106,7 @@ test('photo, album, cover, featured and timeline references are structurally val
       row.albumIds.every(album => albumIds.has(album)), row.id);
     assert.ok(row.alt.trim() && !/^Свадебная фотография №/.test(row.alt), row.id);
     assert.ok(row.protected === undefined || row.protected === true || row.protected === false, row.id);
-    for (const [dir, field] of [['photos','src'], ['thumbs','thumb']]) {
+    for (const [dir, field] of [['photos','src'], ['thumbs','thumb'], ['large','large']]) {
       const prefix = 'assets/' + dir + '/';
       const basename = row[field].slice(prefix.length);
       assert.ok(row[field].startsWith(prefix) && /^[a-z0-9-]+\.webp$/.test(basename), row.id);
@@ -131,7 +134,9 @@ test('approved guest folder metadata and individual references are consistent', 
   assert.equal(site.downloads.length, 1);
   const folder = site.downloads[0];
   assert.equal(folder.url, 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
-  assert.ok(Number.isSafeInteger(folder.originalBytes) && folder.originalBytes > 0);
+  // The linked folder contains the previous series, independent of the site's current photo count.
+  assert.equal(folder.originalBytes, undefined);
+  assert.equal(folder.summary, 'Прежняя серия · 332 оригинала · 4,58 ГБ · Яндекс Диск');
   assert.equal(originalNames.length, new Set(originalNames).size);
   for (const row of photos) {
     if (requiredProtection.has(row.id)) assert.equal(row.protected, true, row.id);
@@ -193,6 +198,8 @@ test('approved photographs remain in order with the same files and SHA-256', asy
     assert.deepEqual(current.albumIds, row.albumIds, row.id);
     assert.equal(await sha256(row.src), row.srcSha256, row.src);
     assert.equal(await sha256(row.thumb), row.thumbSha256, row.thumb);
+    assert.equal(current.large, row.large, row.id);
+    assert.equal(await sha256(row.large), row.largeSha256, row.large);
   }
   for (const [file, hash] of Object.entries(approved.gallerySeedThumbs)) assert.equal(await sha256(file), hash, file);
   for (const id of approved.albums) assert.ok(albumIds.has(id), id);

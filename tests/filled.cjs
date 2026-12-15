@@ -24,13 +24,14 @@ async function checkWebDownloads(browser, base) {
           if (currentId !== id) await page.keyboard.press('ArrowRight');
           await viewer.locator('.frame-id').filter({ hasText: currentId }).waitFor();
           const record = approved.photos.find(photo => photo.id === currentId);
-          const link = viewer.getByRole('link', { name: 'Скачать веб-версию' });
+          const high = !approved.protectedPhotoIds.includes(currentId) && record.large;
+          const link = viewer.getByRole('link', { name: /^Скачать (4K|· \d+ px)$/ });
           await link.waitFor({ timeout: 5000 });
-          assert.equal(await link.getAttribute('href'), base + record.src);
+          assert.equal(await link.getAttribute('href'), base + (high || record.src));
           const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
           assert.equal(download.suggestedFilename(), currentId + '.webp');
           const bytes = await readFile(await download.path());
-          assert.equal(createHash('sha256').update(bytes).digest('hex'), record.srcSha256, currentId);
+          assert.equal(createHash('sha256').update(bytes).digest('hex'), high ? record.largeSha256 : record.srcSha256, currentId);
         }
         const details = viewer.locator('.pswp__photo-caption details');
         if (approved.protectedPhotoIds.includes(id)) {

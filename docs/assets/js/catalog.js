@@ -76,8 +76,12 @@ export function photoCatalog(rows, allowedHosts, base = document.baseURI) {
     if (!id || photos.has(id) || !src || !alt || !validSize(row.width) || !validSize(row.height)) continue;
     const hasThumbSize = validSize(row.thumbWidth) && validSize(row.thumbHeight);
     const protectedOriginal = row.protected === true || protectedFrames.has(id);
+    const large = !protectedOriginal && validSize(row.largeWidth) && validSize(row.largeHeight)
+      && row.largeWidth > row.width && /^assets\/large\/(extra-)?\d+\.webp$/.test(row.large)
+      ? imageURL(row.large, base) : null;
     photos.set(id, {
       id, src, alt, width: row.width, height: row.height, thumb: imageURL(row.thumb, base) || src,
+      large, largeWidth: large ? row.largeWidth : row.width, largeHeight: large ? row.largeHeight : row.height,
       thumbWidth: hasThumbSize ? row.thumbWidth : row.width,
       thumbHeight: hasThumbSize ? row.thumbHeight : row.height,
       albumIds: Array.isArray(row.albumIds) ? row.albumIds.map(text).filter(Boolean) : [],

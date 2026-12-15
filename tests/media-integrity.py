@@ -78,7 +78,7 @@ def verify():
     rows = json.loads((DOCS/'data/photos.json').read_text('utf8'))
     decoded = 0
     for row in rows:
-        for field in ('src','thumb'):
+        for field in ('src','thumb','large'):
             path = check_file(row[field])
             with Image.open(path) as image:
                 image.load()
@@ -86,6 +86,10 @@ def verify():
                 assert not image.getexif() and not image.info.get('xmp'), row['id']
                 if field == 'src':
                     assert image.size == (row['width'],row['height']), row['id']
+                elif field == 'large':
+                    assert image.size == (row['largeWidth'],row['largeHeight']), row['id']
+                    assert max(image.size) <= 3840 and image.width >= row['width'], row['id']
+                    assert abs((image.width/image.height)/(row['width']/row['height'])-1)<0.002, row['id']
                 elif 'thumbWidth' in row:
                     assert image.size == (row['thumbWidth'],row['thumbHeight']), row['id']
                 else:
