@@ -1,5 +1,5 @@
 // Public write-only web app URL. Never put credentials or the journal URL here.
-const endpoint = '';
+const endpoint = 'https://script.google.com/macros/s/AKfycbwbcqH7hy2WFPJKODrinv8vBwdL0EigohL3xcgmwFXSsXT3P_nC-_ZVk0r0T0OvuYUjqQ/exec';
 const memory = new Map();
 const failed = new Set();
 const prefix = 'wm-feedback-v2/';
