@@ -80,7 +80,7 @@ export function photoCatalog(rows, allowedHosts, base = document.baseURI) {
       && row.largeWidth > row.width && /^assets\/large\/(extra-)?\d+\.webp$/.test(row.large)
       ? imageURL(row.large, base) : null;
     photos.set(id, {
-      id, src, alt, width: row.width, height: row.height, thumb: imageURL(row.thumb, base) || src,
+      id, frame: row.frame ?? id, src, alt, width: row.width, height: row.height, thumb: imageURL(row.thumb, base) || src,
       large, largeWidth: large ? row.largeWidth : row.width, largeHeight: large ? row.largeHeight : row.height,
       thumbWidth: hasThumbSize ? row.thumbWidth : row.width,
       thumbHeight: hasThumbSize ? row.thumbHeight : row.height,

@@ -33,14 +33,8 @@ async function checkWebDownloads(browser, base) {
           const bytes = await readFile(await download.path());
           assert.equal(createHash('sha256').update(bytes).digest('hex'), high ? record.largeSha256 : record.srcSha256, currentId);
         }
-        const details = viewer.locator('.pswp__photo-caption details');
-        if (approved.protectedPhotoIds.includes(id)) {
-          assert.ok(!await details.isVisible());
-          assert.ok(!await viewer.locator('.pswp__original').isVisible());
-        } else {
-          await details.locator('summary').click();
-          assert.match(await details.innerText(), /может попросить войти в Яндекс ID/i);
-        }
+        assert.equal(await viewer.locator('.pswp__original, .pswp__photo-caption details').count(), 0);
+        assert.ok(await viewer.locator('.suggest').isVisible());
       }
       console.log('PASS WebP downloads:', width + '×' + height, base);
     } finally { await page.close(); }
@@ -55,10 +49,10 @@ async function run(browser, base) {
   try {
     await page.goto(base);
     assert.equal(await page.locator('iframe').count(), 0);
-    for (const id of ['film','photos','story','videos','downloads']) {
+    for (const id of ['film','photos','story','videos']) {
       const section = page.locator('#' + id);
       await section.scrollIntoViewIfNeeded();
-      await section.locator(id === 'photos' || id === 'story' || id === 'downloads' ? 'a' : 'button.video-play').first().waitFor({state:'attached'});
+      await section.locator(id === 'photos' || id === 'story' ? 'a' : 'button.video-play').first().waitFor({state:'attached'});
     }
     assert.equal(await page.locator('#preview-content img').count(), 12);
     const events = await page.locator('#timeline-content a').evaluateAll(as => as.map(a => a.href));
@@ -68,8 +62,8 @@ async function run(browser, base) {
       const u = new URL(href);
       assert.ok(u.searchParams.get('album') && u.hash);
     }
-    assert.equal(await page.locator('#downloads-content a').first().getAttribute('href'), 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
-    assert.match(await page.locator('#downloads-content').innerText(), /может попросить войти в Яндекс ID/i);
+    assert.equal(await page.locator('#downloads-content, a[href*="disk.yandex"]').count(), 0);
+    assert.equal(await page.locator('#feedback [data-letter]').count(), 1);
     const play = page.locator('#film .video-play');
     for (const width of [320,360,390,430,560,561,600,710,760,761,768,1024,1280,1440,1920,2560,844]) {
       await page.setViewportSize({width,height:width===844?390:900});

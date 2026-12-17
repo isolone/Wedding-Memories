@@ -133,3 +133,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .feedback { padding-top: 8px; }
   .votes { margin-top: 7px; font-size: .9rem; }
 }
+
+#output label { display: block; margin: .9rem 0 .25rem; }
+#reviewer { width: 100%; }
+#receipt { color: var(--wine); padding: 8px 0; }
+#fallback summary { cursor: pointer; padding: 12px 0; text-decoration: underline; text-underline-offset: 3px; }

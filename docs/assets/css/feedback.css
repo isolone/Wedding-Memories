@@ -1,0 +1,30 @@
+body:has(.letter[open]) { overflow: hidden; }
+.guest-note { text-align: center; padding-block: clamp(42px,5vw,74px); }
+.guest-note .wrap { max-width: 680px; }
+.guest-note h2 { font-size: clamp(2.15rem,4vw,3.8rem); line-height: 1.05; text-wrap: balance; }
+.guest-note p { font-size: clamp(1.05rem,1.3vw,1.22rem); margin: 1rem auto; color: var(--paper-text); text-wrap: pretty; }
+.guest-note .signed { color: var(--wine); font: italic 500 clamp(1.55rem,2vw,2rem)/1.2 var(--serif); }
+.letter-submit, .guest-note .btn { display: block; padding: 12px 20px; min-height: 48px; margin: 1.4rem auto 0; background: var(--wine); color: var(--milk); border: none; font-size: 1rem; cursor: pointer; border-radius: 3px; }
+.letter { margin: auto; width: min(94vw,630px); max-width: none; max-height: 93vh; max-height: 93dvh; overscroll-behavior: contain; border: 0; padding: 0 clamp(16px,4vw,30px) 18px; color-scheme: light; color: var(--dark); background: var(--paper); border-radius: 5px; font: 400 1rem/1.4 var(--sans); text-align: left; user-select: text; touch-action: auto; }
+.letter::backdrop { background: #140c10c4; }
+.letter-head { display: flex; position: sticky; top: 0; align-items: center; justify-content: space-between; gap: .3rem; padding: 12px 0; z-index: 1; background: var(--paper); }
+.letter-head h2 { font-size: clamp(1.6rem,4vw,2.1rem); line-height: 1; text-wrap: balance; }
+.letter-head button { font: 400 1.7rem/1 var(--sans); background: transparent; border: 1px solid var(--paper-line); border-radius: 50%; width: 44px; height: 44px; flex: none; cursor: pointer; }
+.letter-subject { color: var(--wine); font-weight: 500; font-size: 1.08rem; }
+.letter-privacy, .letter-saved, .letter-other p { color: var(--paper-text); padding: 5px 0; font-size: .96rem; }
+.letter summary, .letter-other button, .letter-other a { padding: .68rem 0; cursor: pointer; color: var(--wine); min-height: 44px; font: 500 1rem/1.4 var(--sans); background: transparent; border: 0; text-decoration: underline; text-underline-offset: .22em; }
+.letter-other { margin-top: 6px; text-align: center; }
+.letter-other button, .letter-other a { display: inline-block; margin: 0 .45rem; }
+.letter ul { padding-left: 1.2rem; }
+.letter li + li { margin-top: 6px; }
+.letter fieldset { border: none; min-width: 0; padding: 0; margin: 0; }
+.letter .letter-options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 16px; }
+.letter legend, .letter-label { display: block; padding: 9px 0 4px; font-weight: 500; }
+.letter .letter-options label { display: flex; align-items: center; min-height: 44px; gap: 10px; padding: 6px 0; cursor: pointer; line-height: 1.25; }
+.letter input[type="checkbox"] { flex: none; margin: 0; height: 20px; width: 20px; accent-color: var(--wine); }
+.letter-label input, .letter textarea { display: block; resize: vertical; width: 100%; margin-top: 5px; padding: 10px; color: var(--dark); background: var(--milk); border: 1px solid var(--paper-line); border-radius: 3px; font: 400 1rem/1.4 var(--sans); }
+.letter button:disabled { opacity: .7; cursor: progress; }
+.letter .letter-submit { width: 100%; margin-top: 8px; }
+.letter-status:not(:empty) { text-align: center; margin: .8rem 0; color: var(--wine); font-weight: 500; }
+.letter :focus-visible { outline: 2px solid var(--wine); outline-offset: 1px; }
+@media (max-width: 510px) { .letter .letter-options { grid-template-columns: 1fr; } }

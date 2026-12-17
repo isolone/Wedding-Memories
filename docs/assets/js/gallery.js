@@ -1,6 +1,7 @@
+import { feedback } from './feedback.js';
 import {
-  albumCatalog, counted, downloadURL, element, handleThumbnailError, isRecord,
-  photoCatalog, readCatalog, setOriginalLink, text, thumbnail
+  albumCatalog, counted, element, handleThumbnailError, isRecord,
+  photoCatalog, readCatalog, text, thumbnail
 } from './catalog.js';
 import { setWeddingDates } from './calendar.js';
 import { justifiedWidths } from './gallery-layout.js';
@@ -45,78 +46,31 @@ function updateFrameUrl(id) {
   if (url.href !== location.href) history.replaceState(null, '', url);
 }
 
-function viewerCaption(caption, pswp, currentPhoto, folder) {
+function viewerCaption(caption, pswp, currentPhoto) {
   const description = element('p');
   description.setAttribute('aria-live', 'polite');
-  const details = element('details');
   const privacy = element('p', 'privacy-note', 'Персональные сведения на документе закрыты.');
-  privacy.hidden = true;
-  const webDownload = element('a', '', 'Скачать веб-версию');
-  const webActions = element('div', 'original-actions');
-  webActions.hidden = true;
-  webActions.append(webDownload);
-  const publicPhotos = new URL('assets/photos/', document.baseURI).href;
-  const summary = element('summary', '', 'Найти оригинал');
-  const filename = element('span', 'original-name');
-  const copy = element('button', '', 'Скопировать имя');
-  copy.type = 'button';
-  const notice = element('span', 'copy-status');
-  notice.setAttribute('role', 'status');
-  const actions = element('div', 'original-actions');
-  actions.append(filename, copy);
-  if (folder) {
-    const link = element('a', '', 'Папка «Для гостей»');
-    link.href = folder;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    actions.append(link);
-  }
-  actions.append(notice);
-  details.append(summary, actions);
-  if (folder) details.append(element('p', '', 'Яндекс Диск может попросить войти в Яндекс ID.'));
-  caption.append(description, privacy, webActions, details);
-  copy.addEventListener('click', async () => {
-    const name = filename.textContent;
-    const photoId = currentPhoto()?.id;
-    try {
-      await navigator.clipboard.writeText(name);
-      if (currentPhoto()?.id === photoId) notice.textContent = 'Имя скопировано';
-    } catch {
-      if (currentPhoto()?.id !== photoId) return;
-      const selection = window.getSelection();
-      if (selection) {
-        const range = document.createRange();
-        range.selectNodeContents(filename);
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
-      notice.textContent = 'Скопируйте выделенное имя вручную';
-    }
-  });
+  const suggest = element('button', 'suggest', 'Предложить исправление');
+  suggest.type = 'button';
+  suggest.onclick = () => feedback(currentPhoto());
+  const download = element('a');
+  const actions = element('div', 'web-actions');
+  actions.append(suggest, download);
+  caption.append(description, actions, privacy);
   pswp.on('change', () => {
     const photo = currentPhoto();
     if (!photo) return;
     updateFrameUrl(photo.id);
-    description.replaceChildren(element('span', 'frame-id', photo.id), ' · ', photo.alt);
-    webActions.hidden = !photo.src.startsWith(publicPhotos) || !photo.src.endsWith('.webp');
-    if (webActions.hidden) {
-      webDownload.removeAttribute('href');
-      webDownload.removeAttribute('download');
-    } else {
-      webDownload.href = photo.large || photo.src;
-      const pixels = Math.max(photo.largeWidth, photo.largeHeight);
-      webDownload.textContent = pixels === 3840 ? 'Скачать 4K' : 'Скачать · ' + pixels + ' px';
-      webDownload.download = photo.id + '.webp';
-    }
+    description.replaceChildren('Кадр ' + photo.frame + ' · ', element('span', 'frame-id', photo.id));
     privacy.hidden = !photo.protected;
-    details.open = false;
-    details.hidden = !photo.originalName;
-    filename.textContent = photo.originalName || '';
-    notice.textContent = '';
+    download.hidden = photo.protected || !photo.src.startsWith(new URL('assets/photos/', document.baseURI).href);
+    download.href = photo.large || photo.src;
+    download.download = photo.id + '.webp';
+    download.textContent = Math.max(photo.largeWidth, photo.largeHeight) === 3840 ? 'Скачать 4K' : 'Скачать · ' + Math.max(photo.largeWidth, photo.largeHeight) + ' px';
   });
 }
 
-async function enableViewer(photos, folder) {
+async function enableViewer(photos) {
   let PhotoSwipeLightbox, PhotoSwipe;
   try {
     [{ default: PhotoSwipeLightbox }, { default: PhotoSwipe }] = await Promise.all([
@@ -135,7 +89,7 @@ async function enableViewer(photos, folder) {
     arrowPrevTitle: 'Предыдущая фотография', arrowNextTitle: 'Следующая фотография',
     errorMsg: 'Не удалось загрузить фотографию.', indexIndicatorSep: ' из ',
     returnFocus: false, bgOpacity: 0.97, showHideAnimationType: 'none',
-    paddingFn: viewport => ({ top: 54, bottom: viewport.y < 480 ? 52 : 88, left: 0, right: 0 })
+    paddingFn: viewport => ({ top: 54, bottom: viewport.y < 480 ? 52 : 96, left: 0, right: 0 })
   });
   let trigger, scrollX, scrollY;
   grid.addEventListener('click', event => {
@@ -172,40 +126,15 @@ async function enableViewer(photos, folder) {
     const pswp = viewer.pswp;
     const currentPhoto = () => photos.get(pswp.currSlide?.data.element?.dataset.photoId);
     pswp.ui.registerElement({
-      name: 'original', tagName: 'a', order: 8,
-      onInit(link) {
-        link.textContent = 'Оригинал';
-        link.setAttribute('aria-label', 'Открыть оригинал фотографии');
-        pswp.on('change', () => {
-          const url = currentPhoto()?.originalUrl;
-          link.hidden = !url;
-          if (url) {
-            setOriginalLink(link, url);
-            if (new URL(url).origin !== location.origin) {
-              link.target = '_blank';
-              link.rel = 'noopener noreferrer';
-            } else {
-              link.removeAttribute('target');
-              link.removeAttribute('rel');
-            }
-          }
-          else {
-            link.removeAttribute('href');
-            link.removeAttribute('download');
-          }
-        });
-      }
-    });
-    pswp.ui.registerElement({
       name: 'photo-caption', appendTo: 'root',
-      onInit(caption) { viewerCaption(caption, pswp, currentPhoto, folder); }
+      onInit(caption) { viewerCaption(caption, pswp, currentPhoto); }
     });
   });
   viewer.init();
   return true;
 }
 
-function enableOnFirstOpen(photos, folder) {
+function enableOnFirstOpen(photos) {
   let initializing;
   let latestLink;
   async function open(event) {
@@ -213,7 +142,7 @@ function enableOnFirstOpen(photos, folder) {
     if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     latestLink = link;
-    initializing ??= enableViewer(photos, folder);
+    initializing ??= enableViewer(photos);
     const ready = await initializing;
     if (latestLink !== link) return;
     latestLink = null;
@@ -406,7 +335,9 @@ async function start() {
   });
   jump.addEventListener('submit', event => {
     event.preventDefault();
-    const target = resolveFrame(number.value, photos);
+    const raw = number.value.trim();
+    const byFrame = /^\d+$/.test(raw) && [...photos.values()].find(p => p.frame === Number(raw));
+    const target = byFrame || resolveFrame(raw, photos);
     if (!target) {
       number.setAttribute('aria-invalid', 'true');
       byId('jump-result').textContent = 'Фотография не найдена. Проверьте номер кадра.';
@@ -430,8 +361,14 @@ async function start() {
     render();
   });
   if (photos.size) {
-    const folder = downloadURL(site?.downloads?.[0]?.url, site?.allowedDownloadHosts);
-    enableOnFirstOpen(photos, folder);
+    enableOnFirstOpen(photos);
+    const initial = new URL(location.href);
+    if (initial.searchParams.get('open') === '1') {
+      initial.searchParams.delete('open');
+      history.replaceState(null, '', initial);
+      const link = byId(initial.hash.slice(1));
+      if (link && grid.contains(link)) link.click();
+    }
   }
 }
 

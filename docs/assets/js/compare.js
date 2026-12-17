@@ -1,3 +1,5 @@
+import { deliver, read as stored, save as remember, token } from './delivery.js';
+
 const $ = id => document.getElementById(id);
 const modes = [...document.querySelectorAll('[data-mode]')];
 const votes = [...document.querySelectorAll('[data-vote]')];
@@ -105,11 +107,15 @@ function image(src, alt) {
   img.src = src;
   return img;
 }
+function finalAsset(photo, size) {
+  const folder = photo.n >= 324 && photo.n <= 331 ? 'compare-final/' : '';
+  return 'assets/' + folder + size + '/' + photo.key + '.webp';
+}
 function upgrade() {
   if (largeRequested || zoom <= 1.05 || mode === 'before') return;
   largeRequested = true;
   const token = request;
-  const big = image('assets/large/' + current.key + '.webp', $('after').firstChild.alt);
+  const big = image(finalAsset(current, 'large'), $('after').firstChild.alt);
   big.decode().then(() => {
     if (request !== token || zoom === 1) return;
     big.style.cssText = $('after').firstChild.style.cssText;
@@ -262,7 +268,7 @@ async function openPhoto(i) {
   try { localStorage.setItem(storageKey+'last',current.n); } catch { /* Browsing works without storage. */ }
   history.replaceState(null,'','#'+current.n);
   const a = image('assets/compare/'+current.key+'.webp', 'Екатерина. '+current.alt);
-  const b = image('assets/photos/'+current.key+'.webp', 'Final Masterpiece. '+current.alt);
+  const b = image(finalAsset(current, 'photos'), 'Final Masterpiece. '+current.alt);
   try {
     await Promise.all([a.decode(),b.decode()]);
     if (token !== request) return;
@@ -300,7 +306,7 @@ function drawGrid() {
   $('grid').replaceChildren();
   for (const p of subset.slice(page*perPage,(page+1)*perPage)) {
     const tile = document.createElement('button'), thumb = new Image();
-    thumb.loading = 'lazy'; thumb.alt = ''; thumb.src = 'assets/thumbs/'+p.key+'.webp';
+    thumb.loading = 'lazy'; thumb.alt = ''; thumb.src = finalAsset(p, 'thumbs');
     tile.append(thumb,'№ '+p.n);
     if (p === current) tile.setAttribute('aria-current','true');
     if (reviews.has(p.n)) tile.classList.add('rated');
@@ -371,6 +377,7 @@ $('parts').onchange = () => {
 };
 function report() {
   const lines = ['Виталий и Дарья · 11.09.2026', 'Семейный выбор · кадров с отзывами — ' + reviews.size];
+  if ($('reviewer').value.trim()) lines.push($('reviewer').value.trim());
   for (const p of photos) {
     const entry = reviews.get(p.n);
     if (!entry) continue;
@@ -394,6 +401,61 @@ function useParts() {
   textLinks($('message').value);
 }
 $('asText').onclick = useParts;
+let sending = false;
+const reviewer = $('reviewer');
+const receipt = $('receipt');
+const send = $('deliver');
+send.onclick = async () => {
+  const name = reviewer.value.trim();
+  if (!name) {
+    receipt.textContent = 'Укажите имя, чтобы мы узнали ваш отзыв.';
+    reviewer.focus();
+    return;
+  }
+  const rows = photos.filter(p => reviews.has(p.n)).map(p => {
+    const entry = reviews.get(p.n);
+    const id = p.key.startsWith('extra-') ? p.key : 'photo-' + p.key;
+    return { type: 'compare', id, name, tags: [names[entry.vote] || 'Замечание'], text: entry.note };
+  });
+  if (!rows.length || sending) return;
+  const salt = stored('review-key') || token();
+  remember('review-key', salt);
+  remember('name', name);
+  sending = reviewer.disabled = send.disabled = true;
+  const ok = await deliver(rows, salt, receipt);
+  sending = reviewer.disabled = send.disabled = false;
+  if (!ok) {
+    send.textContent = 'Повторить отправку';
+    $('fallback').open = true;
+  } else {
+    send.hidden = true;
+    receipt.textContent += ' Оценки остались в вашем браузере.';
+  }
+};
+reviewer.oninput = () => {
+  remember('name',reviewer.value);
+  receipt.textContent = '';
+  send.hidden = false;
+  prepareBackup();
+};
+function prepareBackup() {
+  if ($('file').hasAttribute('href')) URL.revokeObjectURL($('file').href);
+  const text = report();
+  $('message').value = text;
+  reportFile = new File(['\uFEFF', text], 'Wedding-Memories.txt', {type:'text/plain'});
+  $('file').href = URL.createObjectURL(reportFile);
+  const short = telegramLink(text).length <= 1900;
+  const canShareFile = !!(!short && navigator.share && navigator.canShare?.({files:[reportFile]}));
+  $('parts').hidden = true;
+  $('telegram').hidden = canShareFile;
+  $('native').hidden = $('asText').hidden = !canShareFile;
+  if (short) {
+    textLinks(text);
+    $('how').textContent = 'Выберите личный чат Виталия или Дарьи в Telegram и подтвердите отправку.';
+  } else if (canShareFile) {
+    $('how').textContent = 'Нажмите «Поделиться файлом» и выберите Telegram, чтобы передать весь список сразу.';
+  } else useParts();
+}
 $('results').onclick = () => {
   const count = reviews.size;
   $('empty').hidden = !!count;
@@ -401,21 +463,14 @@ $('results').onclick = () => {
   $('summary').textContent = count ? 'Кадров с отзывами — ' + count + ' из ' + photos.length : '';
   $('status').textContent = '';
   if (count) {
-    const text = report();
-    $('message').value = text;
-    reportFile = new File(['\uFEFF', text], 'Wedding-Memories.txt', {type:'text/plain'});
-    $('file').href = URL.createObjectURL(reportFile);
-    const short = telegramLink(text).length <= 1900;
-    const canShareFile = !!(!short && navigator.share && navigator.canShare?.({files:[reportFile]}));
-    $('parts').hidden = true;
-    $('telegram').hidden = canShareFile;
-    $('native').hidden = $('asText').hidden = !canShareFile;
-    if (short) {
-      textLinks(text);
-      $('how').textContent = 'Нажмите кнопку, выберите чат в Telegram и подтвердите отправку.';
-    } else if (canShareFile) {
-      $('how').textContent = 'Оценок много. Нажмите «Поделиться файлом» и выберите Telegram, чтобы передать весь список сразу.';
-    } else useParts();
+    if (!sending) {
+      reviewer.value = stored('name') || '';
+      receipt.textContent = 'Передадим все сохранённые здесь оценки и замечания. Их увидят только Виталий и Дарья.';
+      send.hidden = false;
+      send.textContent = 'Передать оценки Виталию и Дарье';
+      $('fallback').open = false;
+    }
+    prepareBackup();
   }
   $('share').showModal();
 };
@@ -434,9 +489,10 @@ $('native').onclick = async () => {
 };
 $('copy').onclick = async () => {
   try {
-    await navigator.clipboard.writeText($('message').value);
+    await navigator.clipboard.writeText(report());
     $('status').textContent = 'Скопировано. Вставьте текст в чат Telegram.';
   } catch {
+    $('message').value = report();
     $('message').focus(); $('message').select();
     $('message').setSelectionRange(0, $('message').value.length);
     $('status').textContent = 'Текст выделен. Выберите «Копировать» и вставьте его в чат.';

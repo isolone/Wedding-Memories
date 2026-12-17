@@ -77,14 +77,8 @@ async function test(browser, base) {
     await page.setViewportSize({width:844,height:390});
     await page.keyboard.press('ArrowRight');
     await page.waitForFunction(() => document.querySelector('.pswp .frame-id')?.textContent === 'photo-1001');
-    const details = viewer.locator('details');
-    await details.locator('summary').click();
-    assert.equal(await details.locator('.original-name').innerText(), specialName);
-    await page.evaluate(() => {
-      Object.defineProperty(navigator,'clipboard',{value:{writeText(name){window.copiedOriginal=name;return Promise.resolve()}}});
-    });
-    await details.getByRole('button').click();
-    assert.equal(await page.evaluate(() => window.copiedOriginal), specialName);
+    assert.equal(await viewer.locator('details, .pswp__original').count(),0);
+    assert.ok(await viewer.locator('.suggest').isVisible());
     await page.keyboard.press('Escape');
     await viewer.waitFor({state:'detached'});
     assert.ok(await page.locator('#photo-1000').evaluate(el => el === document.activeElement));

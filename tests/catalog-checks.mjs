@@ -129,14 +129,10 @@ test('photo, album, cover, featured and timeline references are structurally val
   for (const event of events) assert.ok(photoById.get(event.photoId)?.albumIds.includes(event.albumId), event.title);
 });
 
-test('approved guest folder metadata and individual references are consistent', () => {
-  assert.deepEqual(site.allowedDownloadHosts, ['disk.yandex.ru']);
-  assert.equal(site.downloads.length, 1);
-  const folder = site.downloads[0];
-  assert.equal(folder.url, 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
-  // The linked folder contains the previous series, independent of the site's current photo count.
-  assert.equal(folder.originalBytes, undefined);
-  assert.equal(folder.summary, 'Прежняя серия · 332 оригинала · 4,58 ГБ · Яндекс Диск');
+test('family edition contains no guest folder or original links', () => {
+  assert.deepEqual(site.allowedDownloadHosts, []);
+  assert.deepEqual(site.downloads, []);
+  assert.equal(originalLinks.length, 0);
   assert.equal(originalNames.length, new Set(originalNames).size);
   for (const row of photos) {
     if (requiredProtection.has(row.id)) assert.equal(row.protected, true, row.id);
@@ -147,10 +143,7 @@ test('approved guest folder metadata and individual references are consistent', 
     if (row.originalName !== undefined) {
       assert.match(row.originalName, /^(?!\.{1,2}$)[^\\/:*?"<>|\u0000-\u001f]{1,255}$/u);
     }
-    if (row.originalUrl !== undefined) {
-      assert.ok(row.originalName, row.id);
-      assert.equal(row.originalUrl, folder.url + '/' + encodeURIComponent(row.originalName), row.id);
-    }
+    assert.equal(row.originalUrl, undefined);
   }
 });
 

@@ -78,7 +78,7 @@
       </div>
       <textarea id="note" aria-label="Замечание к этому кадру" placeholder="Замечание к кадру, если есть" rows="2"></textarea>
       <p id="saved" role="status"></p>
-      <p class="tip">Когда закончите, нажмите «Отправить оценки» и выберите чат в Telegram.</p>
+      <p class="tip">Когда закончите, нажмите «Отправить оценки» и укажите своё имя.</p>
     </section>
     </div>
   </main>
@@ -95,8 +95,13 @@
   <dialog id="share" aria-labelledby="share-title">
     <div class="dialog-head"><h2 id="share-title">Ваши оценки</h2><button data-close aria-label="Закрыть">×</button></div>
     <p id="summary"></p>
-    <p id="empty">Сначала выберите вариант или напишите замечание к снимку.</p>
+    <p id="empty">Здесь пока нет оценок. Если вы уже оценивали кадры, откройте эту ссылку на том же устройстве и в том же браузере, где оставляли замечания.</p>
     <div id="output" hidden>
+      <label for="reviewer">Ваше имя</label>
+      <input id="reviewer" maxlength="100" autocomplete="given-name" required>
+      <button class="send" id="deliver">Передать оценки Виталию и Дарье</button>
+      <p id="receipt" role="status"></p>
+      <details id="fallback"><summary>Telegram, копия или файл</summary>
       <p id="how">Нажмите кнопку, выберите чат в Telegram и подтвердите отправку.</p>
       <select id="parts" aria-label="Часть сообщения для Telegram" hidden></select>
       <textarea id="message" rows="6" readonly aria-label="Текст для отправки"></textarea>
@@ -105,6 +110,7 @@
       <button id="asText" hidden>Отправить в Telegram по частям</button>
       <div class="alternatives"><button id="copy">Скопировать текст</button><a id="file" download="Wedding-Memories.txt">Сохранить оценки в файл</a></div>
       <p id="status" role="status"></p>
+      </details>
     </div>
   </dialog>
 </body>

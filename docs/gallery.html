@@ -50,6 +50,7 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/gallery.css">
+  <link rel="stylesheet" href="assets/css/feedback.css">
   <script type="module" src="assets/js/nav.js"></script>
   <script type="module" src="assets/js/gallery.js"></script>
 </head>
@@ -65,7 +66,7 @@
         <a href="gallery.html?view=albums" aria-current="page">Фотографии</a>
         <a href="index.html#story">История</a>
         <a href="index.html#videos">Видео</a>
-        <a href="index.html#downloads">Скачивание</a>
+        <a href="index.html#feedback">Отзывы</a>
       </nav>
     </div>
   </header>
@@ -84,7 +85,7 @@
         <button id="jump-toggle" type="button" aria-controls="photo-jump" aria-expanded="false" disabled>Перейти к номеру</button>
       </div>
       <form id="photo-jump" hidden>
-        <label for="jump-number">Номер кадра <span>(например, 119 или extra-010)</span></label>
+        <label for="jump-number">Номер кадра <span>(например, 324 или photo-1324)</span></label>
         <div><input id="jump-number" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24" required><button type="submit">Перейти</button></div>
         <p id="jump-result" role="status"></p>
       </form>

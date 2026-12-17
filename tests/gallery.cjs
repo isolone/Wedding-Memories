@@ -97,18 +97,8 @@ async function checkGallery(page, base, data, open, files) {
   const ring = [luminance(focusRing.color), luminance(focusRing.shadow)].sort((a, b) => b - a);
   const focusContrast = (ring[0] + 0.05) / (ring[1] + 0.05);
   assert.ok(focusContrast >= 3, 'Contrasting focus ring in viewer: ' + focusContrast);
-  const original = page.locator('.pswp__original');
-  assert.equal(await original.isVisible(), true);
-  assert.equal(await original.evaluate(a => a.href), base + data.photos[0].originalUrl);
-  assert.notEqual(await original.getAttribute('download'), null);
-  const pending = page.waitForEvent('download');
-  await original.click();
-  const download = await pending;
-  const stream = await download.createReadStream();
-  const chunks = [];
-  for await (const chunk of stream) chunks.push(chunk);
-  assert.deepEqual(Buffer.concat(chunks), files.get(data.photos[0].originalUrl));
-  await page.bringToFront();
+  assert.equal(await page.locator('.pswp__original').count(), 0);
+  assert.ok(await page.locator('.suggest').isVisible());
   const before = await zoomScale(page);
   await page.locator('.pswp__button--zoom').click();
   const after = await changedScale(page, before);
@@ -116,11 +106,9 @@ async function checkGallery(page, base, data, open, files) {
   await activePhoto(page, data.photos[1]);
   assert.equal(new URL(page.url()).hash, '#' + data.photos[1].id);
   assert.equal(await dialog.locator('.frame-id').innerText(), data.photos[1].id);
-  assert.equal(await original.evaluate(a => a.href), data.photos[1].originalUrl);
-  assert.equal(await original.getAttribute('download'), null);
   await page.keyboard.press('ArrowRight');
   await activePhoto(page, data.photos[2]);
-  assert.ok(!(await original.isVisible()));
+  assert.equal(await page.locator('.pswp__original').count(), 0);
   await page.keyboard.press('ArrowLeft');
   await activePhoto(page, data.photos[1]);
   await page.keyboard.press('Escape');
@@ -206,7 +194,7 @@ async function checkReleaseGallery(page, base) {
       assert.ok(!photos.some(row => row.id === 'photo-' + code));
       assert.equal(await page.locator('#photo-' + code).count(), 0);
     }
-    for (const [value, id] of [['119', 'photo-119'], ['EXTRA-010', 'extra-010'], ['photo-315', 'photo-315'], ['1757', 'photo-1757']]) {
+    for (const [value, id] of [['119', 'photo-190'], ['324', 'photo-1324'], ['EXTRA-010', 'extra-010'], ['photo-315', 'photo-315'], ['1757', 'photo-1757']]) {
       const photo = photos.find(row => row.id === id);
       await toggle.click();
       await number.fill(value);
@@ -220,25 +208,8 @@ async function checkReleaseGallery(page, base) {
       const viewer = page.getByRole('dialog');
       assert.equal(await viewer.locator('.frame-id').innerText(), id);
       assert.equal(await viewer.locator('.privacy-note').isVisible(), Boolean(photo.protected));
-      const details = viewer.locator('.pswp__photo-caption details');
-      const original = viewer.locator('.pswp__original');
-      assert.equal(await original.isVisible(), Boolean(photo.originalUrl));
-      if (photo.originalUrl) assert.equal(await original.getAttribute('href'), photo.originalUrl);
-      assert.equal(await details.isVisible(), Boolean(photo.originalName));
-      if (photo.originalName) {
-        await details.locator('summary').click();
-        assert.equal(await details.locator('.original-name').innerText(), photo.originalName);
-        assert.equal(await details.locator('a').getAttribute('href'), 'https://disk.yandex.ru/d/r5fUaxpLxL5I6Q');
-        await page.evaluate(() => {
-          // Keep the workstation clipboard untouched, while inspecting the exact value sent by the control.
-          Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
-            writeText(value) { window.galleryCopiedName = value; return Promise.resolve(); }
-          } });
-        });
-        await details.getByRole('button').click();
-        assert.equal(await page.evaluate(() => window.galleryCopiedName), photo.originalName);
-        if (id === 'photo-315') assert.equal(photo.originalName, '320');
-      }
+      assert.equal(await viewer.locator('details, .pswp__original').count(), 0);
+      assert.ok(await viewer.locator('.suggest').isVisible());
       await page.keyboard.press('Escape');
       await viewer.waitFor({ state: 'detached' });
     }
