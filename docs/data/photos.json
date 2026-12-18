@@ -9981,7 +9981,7 @@
     "id": "photo-1569",
     "src": "assets/photos/1569.webp",
     "thumb": "assets/thumbs/1569.webp",
-    "alt": "Ведущая в банкетном зале · кадр 569",
+    "alt": "Ведущая со свечой в банкетном зале · кадр 569",
     "albumIds": [
       "reception"
     ],
@@ -9990,8 +9990,8 @@
     "thumbWidth": 373,
     "thumbHeight": 560,
     "large": "assets/large/1569.webp",
-    "largeWidth": 2560,
-    "largeHeight": 3840,
+    "largeWidth": 1616,
+    "largeHeight": 2424,
     "frame": 569
   },
   {

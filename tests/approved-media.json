@@ -6945,10 +6945,10 @@
       "albumIds": [
         "reception"
       ],
-      "srcSha256": "32a6efd88dc1cb1a27d2bc825b842951a62628642b0156ca26396844e02479eb",
-      "thumbSha256": "f417ce2169e74fb895fc185592fd140adea3b75a4bcc7cdb9a3c37ab1571161c",
+      "srcSha256": "4c8df7fb9a01fd042fb5923c130ba8e2b5827bc931a9c312e16ec52b242f6bbc",
+      "thumbSha256": "ee8af44b0da590cc77353b0488f53f569656a6969ebe71ffc2f34b28f672af95",
       "large": "assets/large/1569.webp",
-      "largeSha256": "c2130b9e23d0dae0d6e457419746b147eea7961320dba97b7b4a152b4606de9a"
+      "largeSha256": "5a94a8b7ed7b85aeb9a755dc5dca5efe1a6826cc07cc5b4237ba68035e6203a8"
     },
     {
       "id": "photo-1570",
