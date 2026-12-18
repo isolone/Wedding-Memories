@@ -336,8 +336,10 @@ async function start() {
   jump.addEventListener('submit', event => {
     event.preventDefault();
     const raw = number.value.trim();
-    const byFrame = /^\d+$/.test(raw) && [...photos.values()].find(p => p.frame === Number(raw));
-    const target = byFrame || resolveFrame(raw, photos);
+    const seriesNumber = /^\d+$/.test(raw) && Number(raw) <= 776;
+    const target = seriesNumber
+      ? [...photos.values()].find(p => p.frame === Number(raw))
+      : resolveFrame(raw, photos);
     if (!target) {
       number.setAttribute('aria-invalid', 'true');
       byId('jump-result').textContent = 'Фотография не найдена. Проверьте номер кадра.';

@@ -127,8 +127,8 @@ async function run(browser, base) {
       await page.goto(base + 'gallery.html#' + id);
       const link = page.locator('#' + id), item = photos.find(p => p.id === id);
       await link.focus();
-      assert.equal(Number(await link.getAttribute('data-pswp-width')),item.width);
-      assert.equal(Number(await link.getAttribute('data-pswp-height')),item.height);
+      assert.equal(Number(await link.getAttribute('data-pswp-width')),item.maskedLarge ? item.largeWidth : item.width);
+      assert.equal(Number(await link.getAttribute('data-pswp-height')),item.maskedLarge ? item.largeHeight : item.height);
       await page.keyboard.press('Enter');
       await page.locator('.pswp__photo-caption .privacy-note').waitFor();
       assert.equal(await page.locator('.pswp__photo-caption .frame-id').innerText(),id);

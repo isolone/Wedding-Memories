@@ -65,6 +65,7 @@ export function validSize(value) {
 
 // These approved web copies conceal private information on documents.
 const protectedFrames = new Set(['photo-036', 'photo-037', 'photo-038', 'photo-039', 'photo-061', 'photo-062']);
+const maskedCopies = new Set(['photo-036', 'photo-037', 'photo-038', 'photo-039', 'photo-1406', 'photo-1407']);
 
 export function photoCatalog(rows, allowedHosts, base = document.baseURI) {
   const photos = new Map();
@@ -75,8 +76,9 @@ export function photoCatalog(rows, allowedHosts, base = document.baseURI) {
     const alt = text(row.alt);
     if (!id || photos.has(id) || !src || !alt || !validSize(row.width) || !validSize(row.height)) continue;
     const hasThumbSize = validSize(row.thumbWidth) && validSize(row.thumbHeight);
-    const protectedOriginal = row.protected === true || protectedFrames.has(id);
-    const large = !protectedOriginal && validSize(row.largeWidth) && validSize(row.largeHeight)
+    const protectedOriginal = row.protected === true || protectedFrames.has(id) || maskedCopies.has(id);
+    const masked = row.maskedLarge === true && maskedCopies.has(id) && row.large === 'assets/large/' + id.slice(6) + '.webp';
+    const large = (!protectedOriginal || masked) && validSize(row.largeWidth) && validSize(row.largeHeight)
       && row.largeWidth > row.width && /^assets\/large\/(extra-)?\d+\.webp$/.test(row.large)
       ? imageURL(row.large, base) : null;
     photos.set(id, {
@@ -86,6 +88,7 @@ export function photoCatalog(rows, allowedHosts, base = document.baseURI) {
       thumbHeight: hasThumbSize ? row.thumbHeight : row.height,
       albumIds: Array.isArray(row.albumIds) ? row.albumIds.map(text).filter(Boolean) : [],
       protected: protectedOriginal,
+      extended: row.extended === true,
       originalName: !protectedOriginal && typeof row.originalName === 'string' && /^(?!\.{1,2}$)[^\\/:*?"<>|\u0000-\u001f]{1,255}$/.test(row.originalName)
         ? row.originalName : null,
       originalUrl: protectedOriginal ? null : downloadURL(row.originalUrl, allowedHosts, base)

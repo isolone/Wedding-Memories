@@ -26,6 +26,11 @@ async function checkWebDownloads(browser, base) {
           const record = approved.photos.find(photo => photo.id === currentId);
           const high = !approved.protectedPhotoIds.includes(currentId) && record.large;
           const link = viewer.getByRole('link', { name: /^Скачать (4K|· \d+ px)$/ });
+          if (approved.protectedPhotoIds.includes(currentId)) {
+            assert.equal(await link.count(), 0);
+            assert.ok(await viewer.locator('.privacy-note').isVisible());
+            continue;
+          }
           await link.waitFor({ timeout: 5000 });
           assert.equal(await link.getAttribute('href'), base + (high || record.src));
           const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);

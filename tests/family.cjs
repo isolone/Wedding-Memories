@@ -9,7 +9,13 @@ const photos = require('../docs/data/photos.json');
 const compare = require('../docs/data/compare.json').photos;
 const fake = 'https://script.google.com/macros/s/test/exec';
 const js = fs.readFileSync(docs + '/assets/js/delivery.js','utf8').replace(/const endpoint = .*?;/,"const endpoint = '" + fake + "';");
-assert.equal(new Set(photos.map(r=>r.id)).size,689);
+assert.equal(new Set(photos.map(r=>r.id)).size,745);
+assert.equal(photos.filter(r=>r.extended).length,56);
+assert.equal(new Set(photos.map(r=>r.frame).filter(Number.isInteger)).size,721);
+for(const n of [538,539,540,722,723,724,766]) {
+  const row=photos.find(r=>r.frame===n);
+  assert(row.albumIds.includes('congratulations') && row.albumIds.includes('reception'));
+}
 assert.equal(compare.length,670);
 for(const c of compare) {
   const id = c.key.startsWith('extra-') ? c.key : 'photo-'+c.key;
@@ -42,13 +48,13 @@ async function check(browser, device, prefix) {
     let start=Date.now();
     await go('gallery.html');
     await wait('#photo-grid[aria-busy=false] .photo-link');
-    assert.equal(await p.locator('#photo-grid a').count(),689);
+    assert.equal(await p.locator('#photo-grid a').count(),photos.length);
     await noOverflow();
     console.log(device, prefix, 'grid ms',Date.now()-start,'thumbnails',loads.length);
     assert(loads.length<100);
     await go('gallery.html?view=albums');
     await wait('#album-index a');
-    assert.equal(await p.locator('#album-index a').count(),7);
+    assert.equal(await p.locator('#album-index a').count(),albums.length);
     for(const album of device==='Desktop'?albums:albums.slice(-1)) {
       await go('gallery.html?album='+album.id);
       await wait('#photo-grid[aria-busy=false] .photo-link');
@@ -114,6 +120,18 @@ async function check(browser, device, prefix) {
     await wait('.letter-status:has-text("подтверждено")');
     assert.equal(sent[0][0].key,sent[1][0].key);
     assert.equal(sent[0][0].id,'photo-1324');
+    await click('.letter-head button');
+    await click('.pswp__button--close');
+    await go('gallery.html?open=1#photo-1722');
+    await click('.suggest');
+    await p.fill('.letter-label textarea','Проверка нового кадра');
+    await click('.letter-submit');
+    await wait('.letter-status:has-text("подтверждено")');
+    const entry = sent.at(-1)[0];
+    assert.equal(entry.type,'general');
+    assert.equal(entry.id,'');
+    assert.equal(entry.photoId,'photo-1722');
+    assert.equal(entry.text,'Кадр 722 · photo-1722\n'+server.base+'gallery.html?open=1#photo-1722\nПроверка нового кадра');
     await click('.letter-head button');
     await click('.pswp__button--close');
     await go('index.html#feedback');

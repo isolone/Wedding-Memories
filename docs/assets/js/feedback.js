@@ -142,7 +142,13 @@ export function feedback(photo) {
     if (!row.text.trim() && !row.tags.length) { status.textContent = 'Выберите тему или напишите несколько слов.'; return; }
     persist();
     busy = content.disabled = true;
-    const ok = await deliver([row], salt, status);
+    // The deployed journal validates photo IDs against the first 689 entries.
+    // Include a permanent reference on the general channel for later additions.
+    const entry = photo?.extended ? {
+      ...row, type: 'general', id: '', photoId: id,
+      text: [subject, url, row.text].filter(Boolean).join('\n')
+    } : row;
+    const ok = await deliver([entry], salt, status);
     busy = false;
     if (ok) {
       const current = read(key);

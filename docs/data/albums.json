@@ -33,5 +33,10 @@
     "id": "park-portraits",
     "title": "Совместные портреты в парке",
     "coverPhotoId": "photo-300"
+  },
+  {
+    "id": "reception",
+    "title": "Банкет и танцы",
+    "coverPhotoId": "photo-1608"
   }
 ]
