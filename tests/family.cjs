@@ -156,7 +156,7 @@ async function check(browser, device, prefix) {
       await wait('.video-dialog iframe');
       await click('.video-close');
     }
-    assert.equal(await p.locator('a[href*="disk.yandex"], a[href*="compare.html"], a[href*="downloads"]').count(),0);
+    assert.equal(await p.locator('a[href*="disk.yandex"]:not([data-archive]), a[href*="compare.html"], a[download$=".webp"]').count(),0);
     await p.evaluate(()=>localStorage.setItem('wm-family-v1/324',JSON.stringify({vote:'before',note:'Прежняя запись'})));
     await go('compare.html#324');
     await wait('#after img');

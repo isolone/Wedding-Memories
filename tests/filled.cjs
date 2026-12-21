@@ -1,7 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { createHash } = require('node:crypto');
-const { readFile } = require('node:fs/promises');
+const release = require('../docs/data/full.json');
 const { chromium } = require('playwright');
 const { serve } = require('./host.cjs');
 const photos = require('../docs/data/photos.json');
@@ -23,25 +22,17 @@ async function checkWebDownloads(browser, base) {
         for (const currentId of id === 'photo-001' ? [id, 'photo-002'] : [id]) {
           if (currentId !== id) await page.keyboard.press('ArrowRight');
           await viewer.locator('.frame-id').filter({ hasText: currentId }).waitFor();
-          const record = approved.photos.find(photo => photo.id === currentId);
-          const high = !approved.protectedPhotoIds.includes(currentId) && record.large;
-          const link = viewer.getByRole('link', { name: /^Скачать (4K|· \d+ px)$/ });
-          if (approved.protectedPhotoIds.includes(currentId)) {
-            assert.equal(await link.count(), 0);
-            assert.ok(await viewer.locator('.privacy-note').isVisible());
-            continue;
-          }
-          await link.waitFor({ timeout: 5000 });
-          assert.equal(await link.getAttribute('href'), base + (high || record.src));
-          const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
-          assert.equal(download.suggestedFilename(), currentId + '.webp');
-          const bytes = await readFile(await download.path());
-          assert.equal(createHash('sha256').update(bytes).digest('hex'), high ? record.largeSha256 : record.srcSha256, currentId);
+          const link = viewer.locator('a.full-download');
+          assert.equal(await link.getAttribute('href'), release.files[currentId] || null);
+          assert.equal(await link.isVisible(), Boolean(release.files[currentId]));
+          assert.equal(await link.textContent(), 'Скачать в максимальном качестве');
+          assert.equal(await link.getAttribute('download'), null);
+          assert.equal(await viewer.locator('.privacy-note').isVisible(),approved.protectedPhotoIds.includes(currentId));
         }
         assert.equal(await viewer.locator('.pswp__original, .pswp__photo-caption details').count(), 0);
         assert.ok(await viewer.locator('.suggest').isVisible());
       }
-      console.log('PASS WebP downloads:', width + '×' + height, base);
+      console.log('PASS full JPEG links:', width + '×' + height, base);
     } finally { await page.close(); }
   }
 }
@@ -67,7 +58,7 @@ async function run(browser, base) {
       const u = new URL(href);
       assert.ok(u.searchParams.get('album') && u.hash);
     }
-    assert.equal(await page.locator('#downloads-content, a[href*="disk.yandex"]').count(), 0);
+    assert.equal(await page.locator('#downloads-content, a[href*="disk.yandex"]:not([data-archive])').count(), 0);
     assert.equal(await page.locator('#feedback [data-letter]').count(), 1);
     const play = page.locator('#film .video-play');
     for (const width of [320,360,390,430,560,561,600,710,760,761,768,1024,1280,1440,1920,2560,844]) {

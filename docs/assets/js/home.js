@@ -1,4 +1,6 @@
 import './feedback.js';
+import { fullDownloads } from './full.js';
+fullDownloads();
 import {
   albumCatalog, element, imageURL, isRecord, photoCatalog, readCatalog,
   showIssue, text, thumbnail, validSize

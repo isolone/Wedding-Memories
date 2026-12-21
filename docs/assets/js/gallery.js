@@ -1,4 +1,5 @@
 import { feedback } from './feedback.js';
+import { fullDownloads, setDownload } from './full.js';
 import {
   albumCatalog, counted, element, handleThumbnailError, isRecord,
   photoCatalog, readCatalog, text, thumbnail
@@ -53,7 +54,8 @@ function viewerCaption(caption, pswp, currentPhoto) {
   const suggest = element('button', 'suggest', 'Предложить исправление');
   suggest.type = 'button';
   suggest.onclick = () => feedback(currentPhoto());
-  const download = element('a');
+  const download = element('a', 'full-download', 'Скачать в максимальном качестве');
+  download.hidden = true;
   const actions = element('div', 'web-actions');
   actions.append(suggest, download);
   caption.append(description, actions, privacy);
@@ -63,10 +65,7 @@ function viewerCaption(caption, pswp, currentPhoto) {
     updateFrameUrl(photo.id);
     description.replaceChildren('Кадр ' + photo.frame + ' · ', element('span', 'frame-id', photo.id));
     privacy.hidden = !photo.protected;
-    download.hidden = photo.protected || !photo.src.startsWith(new URL('assets/photos/', document.baseURI).href);
-    download.href = photo.large || photo.src;
-    download.download = photo.id + '.webp';
-    download.textContent = Math.max(photo.largeWidth, photo.largeHeight) === 3840 ? 'Скачать 4K' : 'Скачать · ' + Math.max(photo.largeWidth, photo.largeHeight) + ' px';
+    setDownload(download, photo.fullJPEG);
   });
 }
 
@@ -89,7 +88,7 @@ async function enableViewer(photos) {
     arrowPrevTitle: 'Предыдущая фотография', arrowNextTitle: 'Следующая фотография',
     errorMsg: 'Не удалось загрузить фотографию.', indexIndicatorSep: ' из ',
     returnFocus: false, bgOpacity: 0.97, showHideAnimationType: 'none',
-    paddingFn: viewport => ({ top: 54, bottom: viewport.y < 480 ? 52 : 96, left: 0, right: 0 })
+    paddingFn: viewport => ({ top: 54, bottom: viewport.y < 480 ? 60 : viewport.x < 600 ? 128 : 96, left: 0, right: 0 })
   });
   let trigger, scrollX, scrollY;
   grid.addEventListener('click', event => {
@@ -189,10 +188,11 @@ function photoLink(photo, priority, observer) {
 
 async function start() {
   let openingLinks = [...grid.children];
-  const [rows, albumRows, site] = await Promise.all([
-    readCatalog('photos', Array.isArray), readCatalog('albums', Array.isArray), readCatalog('site', isRecord)
+  const [rows, albumRows, site, full] = await Promise.all([
+    readCatalog('photos', Array.isArray), readCatalog('albums', Array.isArray), readCatalog('site', isRecord), fullDownloads()
   ]);
   const photos = photoCatalog(rows, site?.allowedDownloadHosts);
+  for (const photo of photos.values()) photo.fullJPEG = full.get(photo.id);
   const albums = albumCatalog(albumRows);
   const photoError = rows === null || (rows.length > 0 && !photos.size);
   let visible = [];
