@@ -23,7 +23,9 @@ async function checkWebDownloads(browser, base) {
           if (currentId !== id) await page.keyboard.press('ArrowRight');
           await viewer.locator('.frame-id').filter({ hasText: currentId }).waitFor();
           const link = viewer.locator('a.full-download');
-          assert.equal(await link.getAttribute('href'), release.files[currentId] || null);
+          const target = release.files[currentId];
+          const googleId = target?.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/view$/)?.[1];
+          assert.equal(await link.getAttribute('href'), googleId ? 'https://drive.usercontent.google.com/download?export=download&id=' + googleId : target || null);
           assert.equal(await link.isVisible(), Boolean(release.files[currentId]));
           assert.equal(await link.textContent(), 'Скачать в максимальном качестве');
           assert.equal(await link.getAttribute('download'), null);

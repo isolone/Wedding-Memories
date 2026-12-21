@@ -8,6 +8,7 @@ const label = 'Скачать в максимальном качестве';
 const archive = 'https://disk.yandex.ru/d/test-directory';
 const fixtures = Object.fromEntries(photos.map(p=>[p.id, archive + '/test/' + p.id + '.jpg']));
 async function check(browser, device, base, expected) {
+  const {downloadTarget}=await import('../docs/assets/js/full.js');
   const page = await browser.newPage({...(devices[device]||{viewport:device==='Small'?{width:320,height:568}:{width:1400,height:900}}),reducedMotion:'reduce'});
   page.setDefaultTimeout(9000);
   const errors=[];
@@ -15,16 +16,26 @@ async function check(browser, device, base, expected) {
   try {
     await page.goto(base+'index.html');
     await page.waitForSelector('[data-archive][href]');
-    assert.equal(await page.locator('[data-archive]').getAttribute('href'), expected.archive);
+    const target=expected.parts?.length>1?'download.html':expected.archive;
+    assert.equal(await page.locator('[data-archive]').getAttribute('href'), target);
     assert.ok((await page.locator('#feedback').innerText()).includes('до 26 декабря включительно'));
+    if(target==='download.html'){
+      await page.goto(base+target);
+      await page.waitForSelector('#parts a');
+      assert.deepEqual(await page.locator('#parts a').evaluateAll(as=>as.map(a=>a.href)),expected.parts.map(p=>p.href));
+      assert.equal(await page.locator('#parts li').count(),expected.parts.reduce((n,p)=>n+p.albums.length,0));
+      assert.match(await page.locator('#help').innerText(),/745 фотографий/);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      if(device==='iPhone 13'&&process.env.WM_SHOTS)await page.screenshot({path:process.env.WM_SHOTS+'/parts.jpg',quality:90,fullPage:true,scale:'css'});
+    }
     for (const id of ['photo-001','photo-1569','photo-1406','photo-1722','photo-1324']) {
       await page.goto(base+'gallery.html?open=1#'+id,{waitUntil:'domcontentloaded'});
       await page.waitForSelector('.pswp__photo-caption .frame-id');
       const link=page.locator('.full-download');
       assert.equal(await link.textContent(),label);
-      assert.equal(await link.getAttribute('href'),expected.files[id] || null);
+      assert.equal(await link.getAttribute('href'),downloadTarget(expected.files[id]) || null);
       assert.equal(await link.isVisible(),!!expected.files[id]);
-      assert.equal(await page.locator('[data-archive]').getAttribute('href'),expected.archive);
+      assert.equal(await page.locator('[data-archive]').getAttribute('href'),target);
       assert.equal(await page.locator('a[download$=".webp"]').count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
         [...document.querySelectorAll('.web-actions, .pswp__photo-caption, .gallery-actions')].every(e=>e.scrollWidth<=e.clientWidth+1)));
@@ -36,7 +47,7 @@ async function check(browser, device, base, expected) {
       if(id==='photo-001'){
         await page.keyboard.press('ArrowRight');
         await page.locator('.frame-id').filter({hasText:'photo-002'}).waitFor();
-        assert.equal(await link.getAttribute('href'),expected.files['photo-002']||null);
+        assert.equal(await link.getAttribute('href'),downloadTarget(expected.files['photo-002'])||null);
       }
     }
     assert.deepEqual(errors,[]);
@@ -44,8 +55,11 @@ async function check(browser, device, base, expected) {
   } finally { await page.close(); }
 }
 (async()=>{
-  const ready=!!live.archive;
-  const data=ready ? live : {archive,files:{...fixtures}};
+  const ready=!!live.archive||!!live.parts?.length;
+  const data=ready ? live : {parts:[
+    {href:archive,albums:['Поздравления и общие фото'],count:218,bytes:5217737804},
+    {href:'https://drive.google.com/drive/folders/test',albums:['Портреты и детали','Регистрация брака','Прогулка молодожёнов','Гости на прогулке','Весёлые моменты в парке','Совместные портреты в парке','Банкет и танцы'],count:527,bytes:10737964108}
+  ],files:{...fixtures}};
   if(!ready)delete data.files['photo-002'];
   const overlay=new Map([['data/full.json',JSON.stringify(data)]]);
   const server=await serve('/Wedding-Memories/',overlay);

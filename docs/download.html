@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Скачать фотографии — Виталий &amp; Дарья</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <style>
+    main { max-width: 880px; padding-block: clamp(32px,8vh,96px); text-align: center; }
+    .signature { margin-bottom: 32px; }
+    h1 { font-size: clamp(2.4rem,6vw,4rem); line-height: 1; }
+    p { margin: 18px auto; max-width: 54ch; color: var(--soft); }
+    #parts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr)); gap: 20px; margin-block: 34px; }
+    #parts a { display: flex; flex-direction: column; padding: 26px 18px; background: var(--paper); color: var(--ink); }
+    #parts a:hover { background: var(--milk); }
+    h2 { font-size: 2rem; line-height: 1.1; color: var(--wine); }
+    ul { padding: 0; list-style: none; line-height: 1.65; flex: 1; }
+    strong { font-weight: 500; background: var(--wine); padding: 12px 8px; color: var(--milk); }
+    #parts span { margin-top: 6px; color: var(--paper-text); }
+    .return { display: inline-block; padding: 12px; text-decoration: underline; text-underline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="signature" href="index.html" aria-label="На главную"><span class="monogram">В <i>&amp;</i> Д</span><span class="wordmark">Wedding Memories</span></a>
+    <h1>Скачать все фотографии</h1>
+    <p id="help" role="status">Проверяем доступность альбомов…</p>
+    <div id="parts"></div>
+    <noscript>Включите JavaScript для просмотра альбомов.</noscript>
+    <a class="return" href="gallery.html">Вернуться в фотогалерею</a>
+  </main>
+  <script type="module">
+    import { readCatalog, isRecord } from './assets/js/catalog.js';
+    import { archiveParts, setDownload } from './assets/js/full.js';
+    const parts = archiveParts(await readCatalog('full', isRecord));
+    const total = parts.reduce((n, p) => n + p.count, 0);
+    document.querySelector('#help').textContent = parts.length
+      ? 'В архиве ' + total + ' фотографий в полном разрешении. Скачайте обе части по очереди. Для второй части выберите «Скачать» в меню папки. Один кадр можно сохранить из фотогалереи.'
+      : 'Ссылки на альбомы временно недоступны. Попробуйте обновить страницу позже.';
+    function append(parent, tag, value) {
+      const el = document.createElement(tag);
+      el.textContent = value;
+      parent.append(el);
+      return el;
+    }
+    parts.forEach((p, i) => {
+      const link = append(document.querySelector('#parts'), 'a', '');
+      setDownload(link, p.href);
+      append(link, 'h2', 'Часть ' + (i + 1));
+      append(link, 'span', p.count + ' фото · ' + (p.bytes / 1e9).toLocaleString('ru', { maximumFractionDigits: 2 }) + ' ГБ');
+      const list = append(link, 'ul', '');
+      for (const album of p.albums) append(list, 'li', album);
+      append(link, 'strong', i === 0 ? 'Скачать часть 1' : 'Открыть часть 2 ↗');
+    });
+  </script>
+</body>
+</html>
