@@ -38,7 +38,7 @@
     const parts = archiveParts(await readCatalog('full', isRecord));
     const total = parts.reduce((n, p) => n + p.count, 0);
     document.querySelector('#help').textContent = parts.length
-      ? 'В архиве ' + total + ' фотографий в полном разрешении. Скачайте обе части по очереди. Для второй части выберите «Скачать» в меню папки. Один кадр можно сохранить из фотогалереи.'
+      ? 'В архиве ' + total + ' фотографий в полном разрешении. Скачайте все части по очереди. Если открылась папка, выберите «Скачать» в меню папки. Один кадр можно сохранить из фотогалереи.'
       : 'Ссылки на альбомы временно недоступны. Попробуйте обновить страницу позже.';
     function append(parent, tag, value) {
       const el = document.createElement(tag);
@@ -53,7 +53,7 @@
       append(link, 'span', p.count + ' фото · ' + (p.bytes / 1e9).toLocaleString('ru', { maximumFractionDigits: 2 }) + ' ГБ');
       const list = append(link, 'ul', '');
       for (const album of p.albums) append(list, 'li', album);
-      append(link, 'strong', i === 0 ? 'Скачать часть 1' : 'Открыть часть 2 ↗');
+      append(link, 'strong', p.href.includes('disk.yandex.ru') ? 'Скачать часть ' + (i + 1) : 'Открыть часть ' + (i + 1) + ' ↗');
     });
   </script>
 </body>

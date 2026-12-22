@@ -88,16 +88,24 @@ test('only published photos have full JPEG links, including in the comparison se
   const comparison = await data('compare');
   assert.deepEqual(new Set(Object.keys(files)), new Set(photoById.keys()));
   assert.equal(new Set(Object.values(files)).size, photos.length);
-  for (const part of parts) {
+    const assigned = new Set();
+    for (const part of parts) {
     const root = new URL(part.href);
-    const links = Object.values(files).filter(url => new URL(url).hostname === root.hostname);
+      const ids = part.ids ?? Object.keys(files).filter(id => new URL(files[id]).hostname === root.hostname);
+      const links = ids.map(id => {
+        assert.ok(Object.hasOwn(files,id) && !assigned.has(id), id);
+        assigned.add(id);
+        assert.equal(new URL(files[id]).hostname,root.hostname);
+        return files[id];
+      });
     assert.equal(links.length, part.count);
     for (const link of links) {
       if (root.hostname === 'drive.google.com') assert.match(link, /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/);
       else assert.ok(link.startsWith(part.href + '/') && link.endsWith('.jpg'));
     }
   }
-  assert.equal(parts.reduce((sum, p) => sum + p.count, 0), photos.length);
+    assert.deepEqual(assigned, new Set(Object.keys(files)));
+    assert.equal(parts.reduce((sum, p) => sum + p.count, 0), photos.length);
   for (const {key, n} of comparison.photos) {
     const id = key.startsWith('extra-') ? key : 'photo-' + key;
     assert.equal(photoById.get(id)?.frame, n);
