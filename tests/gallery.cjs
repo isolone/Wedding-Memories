@@ -189,12 +189,12 @@ async function checkReleaseGallery(page, base) {
     assert.match(await page.locator('#jump-result').innerText(), /не найдена/);
     await number.press('Escape');
     assert.ok(await toggle.evaluate(el => el === document.activeElement));
-    // Two archival documents now use the photographer's main-series references.
-    for (const code of ['061', '062']) {
+    // Neither withdrawn document frames nor their former aliases may reappear.
+    for (const code of ['036', '037', '038', '039', '061', '062', '1406', '1407']) {
       assert.ok(!photos.some(row => row.id === 'photo-' + code));
       assert.equal(await page.locator('#photo-' + code).count(), 0);
     }
-    for (const [value, id] of [['119', 'photo-190'], ['324', 'photo-1324'], ['EXTRA-010', 'extra-010'], ['photo-315', 'photo-315'], ['1757', 'photo-1757'], ['722','photo-1722'], ['766','photo-1766'], ['photo-036','photo-036'], ['406','photo-1406']]) {
+    for (const [value, id] of [['119', 'photo-190'], ['324', 'photo-1324'], ['EXTRA-010', 'extra-010'], ['photo-315', 'photo-315'], ['1757', 'photo-1757'], ['722','photo-1722'], ['766','photo-1766'], ['36','photo-108'], ['39','photo-111']]) {
       const photo = photos.find(row => row.id === id);
       await toggle.click();
       await number.fill(value);

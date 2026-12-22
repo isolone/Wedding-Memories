@@ -22,7 +22,6 @@ export function downloadTarget(href) {
 // Keep the public path in the catalogue. The CDN URL is temporary and is
 // requested without account credentials only when the guest clicks.
 async function downloadPublic(event) {
-  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const a = event.currentTarget;
   if (a.hasAttribute('aria-busy')) return;
@@ -48,7 +47,12 @@ async function downloadPublic(event) {
       request.click();
     }
   } catch {
-    if (a.href === url.href) window.location.assign(url.href);
+    if (a.href === url.href) {
+      const label = a.querySelector('strong') || a;
+      const original = label.textContent;
+      label.textContent = 'Не удалось скачать. Повторите попытку';
+      setTimeout(() => { if (label.textContent === 'Не удалось скачать. Повторите попытку') label.textContent = original; }, 4000);
+    }
   } finally {
     clearTimeout(timer);
     if (a.href === url.href) a.removeAttribute('aria-busy');
@@ -65,7 +69,7 @@ export function setDownload(link, href) {
   }
   link.href = downloadTarget(href);
   if (/^https:\/\/(?:disk\.yandex\.(?:ru|com)|yadi\.sk)\/d\//.test(href)) link.addEventListener('click', downloadPublic);
-  link.target = '_blank';
+  link.target = href.includes('/file/d/') ? '_self' : '_blank';
   link.rel = 'noopener noreferrer';
 }
 

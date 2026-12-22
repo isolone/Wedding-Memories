@@ -66,7 +66,8 @@ test('document protection suppresses originals even when a catalog supplies them
     assert.equal(record.originalName, null);
     assert.equal(record.originalUrl, null);
   }
-  assert.equal(records.size, 2);
+  assert.equal(records.size, 1);
+  assert.equal(records.has('photo-036'), false);
 });
 
 const docs = new URL('../docs/', import.meta.url);
@@ -81,6 +82,30 @@ const originalLinks = photos.filter(row => row.originalUrl);
 const requiredProtection = new Set(approved.protectedPhotoIds);
 const catalogPhotoId = /^(photo|extra)-\d{3,}$/;
 const idFromVideo = url => new URL(url).pathname.split('/').filter(Boolean).at(-1);
+
+test('only published photos have full JPEG links, including in the comparison set', async () => {
+  const { files, parts } = await data('full');
+  const comparison = await data('compare');
+  assert.deepEqual(new Set(Object.keys(files)), new Set(photoById.keys()));
+  assert.equal(new Set(Object.values(files)).size, photos.length);
+  for (const part of parts) {
+    const root = new URL(part.href);
+    const links = Object.values(files).filter(url => new URL(url).hostname === root.hostname);
+    assert.equal(links.length, part.count);
+    for (const link of links) {
+      if (root.hostname === 'drive.google.com') assert.match(link, /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/);
+      else assert.ok(link.startsWith(part.href + '/') && link.endsWith('.jpg'));
+    }
+  }
+  assert.equal(parts.reduce((sum, p) => sum + p.count, 0), photos.length);
+  for (const {key, n} of comparison.photos) {
+    const id = key.startsWith('extra-') ? key : 'photo-' + key;
+    assert.equal(photoById.get(id)?.frame, n);
+  }
+  for (const id of ['photo-036','photo-037','photo-038','photo-039','photo-1406','photo-1407']) {
+    assert.equal(photoById.has(id), false);
+  }
+});
 
 async function localAsset(file, label) {
   const url = imageURL(file, base);

@@ -63,22 +63,22 @@ export function validSize(value) {
   return Number.isSafeInteger(value) && value > 0;
 }
 
-// These approved web copies conceal private information on documents.
-const protectedFrames = new Set(['photo-036', 'photo-037', 'photo-038', 'photo-039', 'photo-061', 'photo-062']);
-const maskedCopies = new Set(['photo-036', 'photo-037', 'photo-038', 'photo-039', 'photo-1406', 'photo-1407']);
+// Never display withdrawn document photos, including from cached catalogues.
+const withdrawn = new Set(['photo-036', 'photo-037', 'photo-038', 'photo-039', 'photo-1406', 'photo-1407']);
+const protectedFrames = new Set(['photo-061', 'photo-062']);
 
 export function photoCatalog(rows, allowedHosts, base = document.baseURI) {
   const photos = new Map();
   for (const row of rows ?? []) {
     if (!isRecord(row)) continue;
     const id = text(row.id);
+    if (withdrawn.has(id) || row.maskedLarge === true) continue;
     const src = imageURL(row.src, base);
     const alt = text(row.alt);
     if (!id || photos.has(id) || !src || !alt || !validSize(row.width) || !validSize(row.height)) continue;
     const hasThumbSize = validSize(row.thumbWidth) && validSize(row.thumbHeight);
-    const protectedOriginal = row.protected === true || protectedFrames.has(id) || maskedCopies.has(id);
-    const masked = row.maskedLarge === true && maskedCopies.has(id) && row.large === 'assets/large/' + id.slice(6) + '.webp';
-    const large = (!protectedOriginal || masked) && validSize(row.largeWidth) && validSize(row.largeHeight)
+    const protectedOriginal = row.protected === true || protectedFrames.has(id);
+    const large = !protectedOriginal && validSize(row.largeWidth) && validSize(row.largeHeight)
       && row.largeWidth > row.width && /^assets\/large\/(extra-)?\d+\.webp$/.test(row.large)
       ? imageURL(row.large, base) : null;
     photos.set(id, {

@@ -9,9 +9,9 @@ const photos = require('../docs/data/photos.json');
 const compare = require('../docs/data/compare.json').photos;
 const fake = 'https://script.google.com/macros/s/test/exec';
 const js = fs.readFileSync(docs + '/assets/js/delivery.js','utf8').replace(/const endpoint = .*?;/,"const endpoint = '" + fake + "';");
-assert.equal(new Set(photos.map(r=>r.id)).size,745);
-assert.equal(photos.filter(r=>r.extended).length,56);
-assert.equal(new Set(photos.map(r=>r.frame).filter(Number.isInteger)).size,721);
+assert.equal(new Set(photos.map(r=>r.id)).size,739);
+assert.equal(photos.filter(r=>r.extended).length,50);
+assert.equal(new Set(photos.map(r=>r.frame).filter(Number.isInteger)).size,719);
 for(const n of [538,539,540,722,723,724,766]) {
   const row=photos.find(r=>r.frame===n);
   assert(row.albumIds.includes('congratulations') && row.albumIds.includes('reception'));

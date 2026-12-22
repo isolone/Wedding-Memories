@@ -1,13 +1,6 @@
 {
   "baseline": "bf202add6c42ddbca11273d953a8d6566b90bc48",
-  "protectedPhotoIds": [
-    "photo-036",
-    "photo-037",
-    "photo-038",
-    "photo-039",
-    "photo-1406",
-    "photo-1407"
-  ],
+  "protectedPhotoIds": [],
   "albums": [
     "portraits-details",
     "registration",
@@ -449,54 +442,6 @@
       "largeSha256": "3f0768e0ba75717643ab8e5e3f7875d731546c6492e8e15c3368ac9f46acd124"
     },
     {
-      "id": "photo-036",
-      "src": "assets/photos/036.webp",
-      "srcSha256": "3ca0e81686d3585c82d5b2191bdda8dc128103eb74c4c64545d9ba61dda29c0d",
-      "thumb": "assets/thumbs/036.webp",
-      "thumbSha256": "6627f2ea5d931de57456f5756653140c272a0f9e0c710537b4fd082e87f0d0df",
-      "large": "assets/large/036.webp",
-      "largeSha256": "ec75d8d634d0d247ff4c17af2d65ba76d1d7391ffd5b5587923d54c13675d1f4",
-      "albumIds": [
-        "registration"
-      ]
-    },
-    {
-      "id": "photo-037",
-      "src": "assets/photos/037.webp",
-      "srcSha256": "bbbbfba380e8b1d77145516c8e28d1fc983cfaae6f6e1a3b0fee1b4d523cc6f8",
-      "thumb": "assets/thumbs/037.webp",
-      "thumbSha256": "9ad8bff4845933019d90d94b1178b881920a53e49ee53b62202319c157706866",
-      "large": "assets/large/037.webp",
-      "largeSha256": "1851a8a50fbd96d25c0532ac2a627601875638fa8efa4cce53f24073bc1cc61d",
-      "albumIds": [
-        "registration"
-      ]
-    },
-    {
-      "id": "photo-038",
-      "src": "assets/photos/038.webp",
-      "srcSha256": "c0fa264164dc381acf83b658de9c1eb096c7b101d62d63d51a1bdb0d39dc2cc3",
-      "thumb": "assets/thumbs/038.webp",
-      "thumbSha256": "52209abc494962deaa9a4129d1ea56f18fb7cde02d74d41a13f12ca106aafdb8",
-      "large": "assets/large/038.webp",
-      "largeSha256": "afd2f9886ca9e5af477b1d7fea69716a867432282ee1455a29b7ca8ddc38bbc8",
-      "albumIds": [
-        "registration"
-      ]
-    },
-    {
-      "id": "photo-039",
-      "src": "assets/photos/039.webp",
-      "srcSha256": "6d174799b06ecb8b27fb0abcc85ae6d0fe62d0bdd7d41da2d79af8554a1b1531",
-      "thumb": "assets/thumbs/039.webp",
-      "thumbSha256": "68113b40a853e69bf493236a803d4d2c71d8ec52cde44c86761721526689d655",
-      "large": "assets/large/039.webp",
-      "largeSha256": "f6099d705d6b15ec1c7f991d5587a4fce9d8ad265f224c82fae341f8fb4009c9",
-      "albumIds": [
-        "registration"
-      ]
-    },
-    {
       "id": "photo-040",
       "src": "assets/photos/040.webp",
       "thumb": "assets/thumbs/040.webp",
@@ -744,30 +689,6 @@
       "thumbSha256": "13f7b4b776d391977595a50945d5cd934188a023905343a29359fe12570c97e7",
       "large": "assets/large/1405.webp",
       "largeSha256": "b459df9090823d40640b1a7a529f3c723335467b1a035d132b7bc14758a0ec51",
-      "albumIds": [
-        "registration"
-      ]
-    },
-    {
-      "id": "photo-1406",
-      "src": "assets/photos/1406.webp",
-      "srcSha256": "44f04d220a33374f9b259c156d466c58acd6726612b0baa8b178389aebec7a62",
-      "thumb": "assets/thumbs/1406.webp",
-      "thumbSha256": "a7ae7262774b01b80353544373eb64b4cc912836de2e179b0d6186eb3c1da644",
-      "large": "assets/large/1406.webp",
-      "largeSha256": "60b17f80ce65b0d46bd3ad5ba2280d76a4b10449cca4628c5b2badae521287f0",
-      "albumIds": [
-        "registration"
-      ]
-    },
-    {
-      "id": "photo-1407",
-      "src": "assets/photos/1407.webp",
-      "srcSha256": "d7b137dff37bd22d2d6333cecf849b757241fefc9af81ed4c0af23fb467dd4ba",
-      "thumb": "assets/thumbs/1407.webp",
-      "thumbSha256": "3cc3d3bb2bd3434d71b7e867c9bfee5b08447599a9c8a74a3a27351bfff51743",
-      "large": "assets/large/1407.webp",
-      "largeSha256": "e8e8ca9e0a52257dd68a06204d0f79f8a1f731909da858c4102df5965b52846c",
       "albumIds": [
         "registration"
       ]

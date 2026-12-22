@@ -582,86 +582,6 @@
     "frame": "Арх. 35"
   },
   {
-    "id": "photo-036",
-    "frame": "Арх. 36",
-    "protected": true,
-    "large": "assets/large/036.webp",
-    "largeWidth": 2560,
-    "largeHeight": 3840,
-    "src": "assets/photos/036.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumb": "assets/thumbs/036.webp",
-    "thumbWidth": 373,
-    "thumbHeight": 560,
-    "extended": true,
-    "maskedLarge": true,
-    "alt": "Молодожёны расписываются в зале регистрации · Арх. 36",
-    "albumIds": [
-      "registration"
-    ]
-  },
-  {
-    "id": "photo-037",
-    "frame": "Арх. 37",
-    "protected": true,
-    "large": "assets/large/037.webp",
-    "largeWidth": 2560,
-    "largeHeight": 3840,
-    "src": "assets/photos/037.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumb": "assets/thumbs/037.webp",
-    "thumbWidth": 373,
-    "thumbHeight": 560,
-    "extended": true,
-    "maskedLarge": true,
-    "alt": "Молодожёны расписываются в зале регистрации · Арх. 37",
-    "albumIds": [
-      "registration"
-    ]
-  },
-  {
-    "id": "photo-038",
-    "frame": "Арх. 38",
-    "protected": true,
-    "large": "assets/large/038.webp",
-    "largeWidth": 2560,
-    "largeHeight": 3840,
-    "src": "assets/photos/038.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumb": "assets/thumbs/038.webp",
-    "thumbWidth": 373,
-    "thumbHeight": 560,
-    "extended": true,
-    "maskedLarge": true,
-    "alt": "Молодожёны расписываются в зале регистрации · Арх. 38",
-    "albumIds": [
-      "registration"
-    ]
-  },
-  {
-    "id": "photo-039",
-    "frame": "Арх. 39",
-    "protected": true,
-    "large": "assets/large/039.webp",
-    "largeWidth": 2560,
-    "largeHeight": 3840,
-    "src": "assets/photos/039.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumb": "assets/thumbs/039.webp",
-    "thumbWidth": 373,
-    "thumbHeight": 560,
-    "extended": true,
-    "maskedLarge": true,
-    "alt": "Молодожёны расписываются в зале регистрации · Арх. 39",
-    "albumIds": [
-      "registration"
-    ]
-  },
-  {
     "id": "photo-040",
     "src": "assets/photos/040.webp",
     "thumb": "assets/thumbs/040.webp",
@@ -1035,46 +955,6 @@
     "thumbHeight": 560,
     "extended": true,
     "alt": "Молодожёны на церемонии у витража · кадр 405",
-    "albumIds": [
-      "registration"
-    ]
-  },
-  {
-    "id": "photo-1406",
-    "frame": 406,
-    "protected": true,
-    "large": "assets/large/1406.webp",
-    "largeWidth": 2560,
-    "largeHeight": 3840,
-    "src": "assets/photos/1406.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumb": "assets/thumbs/1406.webp",
-    "thumbWidth": 373,
-    "thumbHeight": 560,
-    "extended": true,
-    "maskedLarge": true,
-    "alt": "Молодожёны на церемонии у витража · кадр 406",
-    "albumIds": [
-      "registration"
-    ]
-  },
-  {
-    "id": "photo-1407",
-    "frame": 407,
-    "protected": true,
-    "large": "assets/large/1407.webp",
-    "largeWidth": 2560,
-    "largeHeight": 3840,
-    "src": "assets/photos/1407.webp",
-    "width": 1067,
-    "height": 1600,
-    "thumb": "assets/thumbs/1407.webp",
-    "thumbWidth": 373,
-    "thumbHeight": 560,
-    "extended": true,
-    "maskedLarge": true,
-    "alt": "Молодожёны на церемонии у витража · кадр 407",
     "albumIds": [
       "registration"
     ]
